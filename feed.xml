@@ -6,7 +6,7 @@
     <description>Fresh posts from the Planet Ubuntu</description>
     <language>en</language>
     <generator>json-to-rss (GitHub Actions)</generator>
-    <lastBuildDate>Sat, 28 Nov 2026 06:46:43 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 06:07:55 GMT</lastBuildDate>
     <ttl>60</ttl>
     <atom:link href="https://ubuntu-community-team.github.io/terra//feed.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -853,67 +853,6 @@ O website é produzido por Tiago Carrondo e o <a href="https://gitlab.com/podcas
 Os separadores de péssima qualidade foram tocados ao vivo e sem rede pelo Miguel, pelo que pedimos desculpa pelos incómodos causados. Os efeitos sonoros têm os seguintes créditos: Magic Christmas by lena_orsa &ndash; <a href="https://freesound.org/s/442791/">https://freesound.org/s/442791/</a> &ndash; License: Attribution NonCommercial 4.0; Breaking news intro music by humanoide9000 &ndash; <a href="https://freesound.org/s/760770/">https://freesound.org/s/760770/</a> &ndash; License: Attribution 4.0; Protest chant FX by mondofred &ndash; <a href="https://freesound.org/s/321577/">https://freesound.org/s/321577/</a> &ndash; License: Creative Commons 0.
 A arte de episódio foi criada por encomenda pela Shizamura - artista, ilustradora e autora de BD. Podem ficar a conhecer melhor a <a href="https://ciberlandia.pt/@shizamura">Shizamura na Ciberlândia</a> e no <a href="https://sarilho.net/">seu sítio web</a>.</p>]]></description>
       <source url="https://podcastubuntuportugal.org/feed/podcast/index.xml">Podcast Ubuntu Portugal</source>
-    </item>
-    <item>
-      <title>Ohme knows when I’m in. Its “never sell” promise is out</title>
-      <link>https://blog.popey.com/2026/11/ohme-knows-when-im-in-its-never-sell-promise-is-out/</link>
-      <guid isPermaLink="true">https://blog.popey.com/2026/11/ohme-knows-when-im-in-its-never-sell-promise-is-out/</guid>
-      <pubDate>Mon, 09 Nov 2026 22:58:00 GMT</pubDate>
-      <description><![CDATA[<p><a href="https://ohme-ev.com/">Ohme</a> emailed me today to say they&rsquo;ve updated their <a href="https://ohme-ev.com/privacy-policy/">privacy policy</a>. I&rsquo;ve never read it. Not the one I implicitly agreed to in 2021, nor the 2024 revision, and I certainly wasn&rsquo;t planning on reading this one.</p>
-<p><a href="https://ohme-ev.com/privacy-policy/"><img src="https://blog.popey.com/images/2026-11-09/ohme-email-banner_50.png" alt="Ohme Email Banner"></a></p>
-<p>Then I thought about what&rsquo;s actually on the other end of that policy. It&rsquo;s a box bolted to the side of my house that I touch most days and think about almost never. So I read the <a href="https://ohme-ev.com/privacy-policy">new policy</a>, dug the <a href="https://web.archive.org/web/20260712210423/ohme-ev.com/privacy-policy/">previous version</a> out of the Internet Archive, and compared the two. Living the dream, me.</p>
-<h2 id="the-charger">The charger</h2>
-<p><a href="https://blog.popey.com/images/2026-11-09/ohme-pro-1-with-cable_50.png"><img src="https://blog.popey.com/images/2026-11-09/ohme-pro-1-with-cable_50.png" alt="Ohme Home Pro"></a></p>
-<p><em>Image from <a href="https://ohme-ev.com/product/ohme-home-pro/">Ohme Home Pro</a></em></p>
-<p>I had an <a href="https://ohme-ev.com/product/ohme-home-pro/">Ohme Home Pro</a> fitted on 3rd December 2021, a few days before my first EV, a Mini, turned up. I wrote about that car, and a bit about the charger, in <a href="https://blog.popey.com/2024/03/mini-electric-two-years-on/">Mini EV: Two Years On</a>. The charger came free as an incentive with the car. I didn&rsquo;t choose Ohme. Ohme came in the box, more or less. Hold that thought.</p>
-<p><a href="https://blog.popey.com/images/2024-03-03/church.jpg"><img src="https://blog.popey.com/images/2024-03-03/church_50.jpg" alt="The old Mini"></a></p>
-<p>In December 2024 I got rid of that Mini and got a new one. It plugs into the same charger.</p>
-<p><a href="https://blog.popey.com/images/2026-11-09/new_mini.jpg"><img src="https://blog.popey.com/images/2026-11-09/new_mini_50.jpg" alt="The new Mini"></a></p>
-<p>The charger is hooked up to my <a href="https://share.octopus.energy/brass-pug-59">Octopus Energy</a> account, so it knows when electricity is cheap and charges the car then. That&rsquo;s the whole point of it, and it works. I plug the car in most days and walk away. The Ohme app is on my phone, but I barely open it, unless I need to override the charge plan.</p>
-<p>I&rsquo;m on Intelligent Octopus Go, which is 36.39p/kWh during the day and 6.60p/kWh off-peak. The current Mini is a Cooper SE with a 54.2kWh battery, of which <a href="https://ev-database.org/imp/car/1998/Mini-Cooper-SE">about 49kWh is usable</a>. Filling it from empty overnight costs about £3.25. Call it £3.60 once you allow for the bit that gets lost as heat while charging. Do the same at the daytime rate and it&rsquo;s nearer £18.</p>
-<p>So the box earns its keep. Which is exactly why I&rsquo;ve never bothered to wonder what else it&rsquo;s up to.</p>
-<h2 id="what-it-knows">What it knows</h2>
-<p>Have a think about what a smart charger needs to do its job, and you&rsquo;ve got a fair idea of what it knows about you. Going by the policy, that includes:</p>
-<ul>
-<li><strong>When I&rsquo;m home.</strong> The car is either plugged in or it isn&rsquo;t. Five years of that is a pretty decent record of when I&rsquo;m in, when I&rsquo;m away, and how boringly predictable I am about it. They also collect &ldquo;the location of your Ohme cable when it is plugged in&rdquo;. It&rsquo;s bolted to my house. I can save them the trouble.</li>
-<li><strong>What I drive.</strong> Make, model and VIN, for both Minis.</li>
-<li><strong>My car account.</strong> Where the car supports it, Ohme logs into the manufacturer&rsquo;s service with my credentials to read the charging status. This never actually worked with the first Mini, despite several calls and emails, but they&rsquo;d have been holding the login all the same.</li>
-<li><strong>My electricity.</strong> Supplier, tariff, meter numbers and, where available, half-hourly consumption from the smart meter. That&rsquo;s the whole house, not just the car. Every kettle, every load of washing, every time I leave the telly on.</li>
-<li><strong>My phone.</strong> IP addresses, device identifiers and, new in this version, the advertising IDs Apple and Google stamp on every phone.</li>
-</ul>
-<p>Mileage isn&rsquo;t listed. But with five years of charging history and a login to the car, I&rsquo;d be surprised if they couldn&rsquo;t work it out.</p>
-<p>None of that is sinister on its own. It&rsquo;s roughly what you&rsquo;d expect a smart charger to need. Add it all up though, and it&rsquo;s a detailed picture of my household, held by a company I ended up with because it came bundled with a car.</p>
-<h2 id="what-changed">What changed</h2>
-<p>The <a href="https://web.archive.org/web/20260712210423/ohme-ev.com/privacy-policy/">previous policy</a> was dated 4th July 2024. The <a href="https://ohme-ev.com/privacy-policy">new one</a> is dated 9th November 2026, and it&rsquo;s a complete rewrite. Most of it is the same stuff shuffled into tables, with Ireland moved out into its own addendum. Here&rsquo;s what actually changed.</p>
-<h3 id="gone">Gone</h3>
-<ul>
-<li><strong>The promise not to sell.</strong> The old policy said: &ldquo;We will never share or sell your personal data to third parties for marketing purposes.&rdquo; That sentence has vanished. The new one doesn&rsquo;t say they <em>will</em> sell your data. It just doesn&rsquo;t say they won&rsquo;t any more, which isn&rsquo;t quite the same thing.</li>
-<li><strong>A number for how long they keep it.</strong> Previously, if your account was closed or went inactive, they kept your data for seven years and then deleted it. Now it&rsquo;s &ldquo;a reasonable period after the end of the relationship&rdquo;. No number, and nothing about deleting it at the end. Reasonable to whom?</li>
-<li><strong>Limits on suppliers.</strong> The old version said suppliers only got the data they needed and weren&rsquo;t allowed to use it for anything else. That&rsquo;s gone too.</li>
-<li><strong>Telling you about changes.</strong> Previously any change would be notified. Now they can amend the policy &ldquo;at our sole discretion&rdquo; and only have to tell you if they start using your data in a way that&rsquo;s &ldquo;significantly different&rdquo;. To be fair, they did email me this time. Which is how we got here.</li>
-</ul>
-<h3 id="new">New</h3>
-<ul>
-<li><strong>AI.</strong> Of course there&rsquo;s AI. A whole section on it. They use AI tools for document processing, data analysis, customer service routing and chatbots, and third-party AI providers &ldquo;may process your personal data&rdquo;. You can ask for a human to review a decision, but only where it &ldquo;significantly affects you&rdquo;. Who decides what&rsquo;s significant isn&rsquo;t spelled out.</li>
-<li><strong>Marketing without asking.</strong> Email marketing used to need consent. Now existing customers can get SMS or email marketing on &ldquo;legitimate interests&rdquo; grounds, which means opt-out rather than opt-in. Post and automated calls are new channels too. Robocalls about my car charger. Lovely. There&rsquo;s also a paragraph about marketing to people who started signing up and didn&rsquo;t finish, which manages to say they haven&rsquo;t consented, and that the legal basis is explicit consent, in the same sentence.</li>
-<li><strong>Advertising IDs.</strong> IDFA and AAID, the identifiers used to track you across apps for ads, are now on the list. I&rsquo;m struggling to think why my car charger needs to follow me around Instagram.</li>
-<li><strong>My car login, used for flexibility services.</strong> Flexibility services are where Ohme shifts when its chargers draw power, and sells that flexibility to grid operators and energy markets. In 2024 that used my address, location, meter number and tariff. The 2026 list adds car login data, charging data and vehicle information.</li>
-<li><strong>More stuff, mostly from installation.</strong> Photos and videos of the property and fuse box, the electrical installation certificate, the ENA application, meter IDs, crash reports, plus Apple Pay, Google Pay and PayPal details.</li>
-<li><strong>New places it comes from and goes to.</strong> Car manufacturers are now a source. Microsoft 365, ECOES, &ldquo;flexibility energy markets&rdquo;, grant administrators such as OZEV, and due-diligence providers in a sale of the company are now named recipients. That last one is worth a moment&rsquo;s thought.</li>
-</ul>
-<p>My favourite bit: section 4.1 tells you which Ohme company is responsible for your data &ldquo;at [LINK]&rdquo;. Someone forgot to put the link in before hitting publish. We&rsquo;ve all been there.</p>
-<h2 id="what-im-doing-about-it">What I&rsquo;m doing about it</h2>
-<p>Nothing dramatic. The charger works, the £3-ish fill-ups are the reason I have it, and ripping it off the wall over a privacy policy would be daft. But a few things are easy:</p>
-<ul>
-<li><strong>Opting out of marketing.</strong> One unsubscribe link, or an email to <a href="mailto:help@ohme-ev.com">help@ohme-ev.com</a>. Done before the kettle boiled.</li>
-<li><strong>Turning off ad tracking on my phone.</strong> On iOS, stop apps asking to track. On Android, delete the advertising ID. That deals with the IDFA/AAID collection for every app, not just Ohme&rsquo;s.</li>
-<li><strong>Sending a subject access request.</strong> Under UK GDPR I can ask Ohme for a copy of everything they hold on me. It&rsquo;s free, and they have a month to reply. I&rsquo;m genuinely curious what nearly five years of plugging in a car looks like from their side.</li>
-</ul>
-<p>I could also object to the flexibility services processing, but I suspect the answer would be that it&rsquo;s part of how the smart charging works. I&rsquo;ll see what the subject access request turns up first, and write that up when it arrives.</p>
-<p>The box has been on the side of the house since 2021. It&rsquo;s about time I found out what it&rsquo;s been saying about me.</p>
-<hr>
-<p><em>Fancy switching to Octopus? Here&rsquo;s my <a href="https://share.octopus.energy/brass-pug-59">referral link</a>. If you sign up we can split £100 with with this link. Or £150 if you&rsquo;re signing up a business.</em></p>]]></description>
-      <source url="https://popey.com/blog/post/index.xml">Alan Pope</source>
     </item>
     <item>
       <title>Introducing the new Launchpad blog</title>
@@ -2826,6 +2765,140 @@ ubuntu@security-sshkeysignpwn:~/ssh-keysign-pwn$ </code></pre>
 
 <p class="wp-block-paragraph">I attempted to use new API additions in recent Qt 6 versions to interact with a few real-world REST services. The additions are valuable, but it seems that there are a few places where improvements might be possible. My attempt to make the API feel closer to what developers in other environments might be accustomed to had some success, but I&#8217;m not sure <code>QFuture</code> is really intended to be used this way.<br>Do readers have any feedback? Would using QCoro improve the coroutine experience? Is it very unusual to create an application with QWidgets instead of QML these days? Should I have used PyQt and the python networking APIs?</p>]]></description>
       <source url="https://steveire.wordpress.com/feed/?mrss=off">Stephen Kelly</source>
+    </item>
+    <item>
+      <title>Free software activity in November 2025</title>
+      <link>https://www.chiark.greenend.org.uk/~cjwatson/blog/activity-2025-11.html</link>
+      <guid isPermaLink="true">https://www.chiark.greenend.org.uk/~cjwatson/blog/activity-2025-11.html</guid>
+      <pubDate>Thu, 04 Dec 2025 17:55:59 GMT</pubDate>
+      <description><![CDATA[<p>My Debian contributions this month were all
+<a href="https://www.freexian.com/about/debian-contributions/">sponsored</a> by
+Freexian.  I had a bit less time than usual, because Freexian collaborators
+gathered in Marseille this month for our yearly sprint, doing some planning
+for next&nbsp;year.</p>
+<p>You can also support my work directly via
+<a href="https://liberapay.com/cjwatson">Liberapay</a> or <a href="https://github.com/sponsors/cjwatson">GitHub
+Sponsors</a>.</p>
+<h2>OpenSSH</h2>
+<p>I began preparing for the second stage of the <a href="https://lists.debian.org/debian-devel/2024/04/msg00044.html"><span class="caps">GSS</span>-<span class="caps">API</span> key exchange package
+split</a> (some
+details have changed since that message).  It seems that we&#8217;ll need to wait
+until Ubuntu 26.04 <span class="caps">LTS</span> has been released, but that&#8217;s close enough that it&#8217;s
+worth making sure we&#8217;re ready.  This month I just did some packaging
+cleanups that would otherwise have been annoying to copy, such as removing
+support for direct upgrades from pre-bookworm.  I&#8217;m considering some other
+package rearrangements to make the split easier to manage, but haven&#8217;t made
+any decisions here&nbsp;yet.</p>
+<p>This also led me to start on a long-overdue bug triage pass, mainly
+consisting of applying usertags to lots of our open bugs to sort them by
+which program they apply to, and also closing a few that have been fixed,
+since some bugs will eventually need to be reassigned to <span class="caps">GSS</span>-<span class="caps">API</span> packages
+and it would be helpful to make them easier to find.  At the time of
+writing, about 30% of the bug list remains to be categorized this&nbsp;way.</p>
+<h2>Python&nbsp;packaging</h2>
+<p>I upgraded these packages to new upstream&nbsp;versions:</p>
+<ul>
+<li>aioftp</li>
+<li>basemap (fixing <a href="https://bugs.debian.org/1119728">Cython 3.1
+  compatibility</a>)</li>
+<li>billiard</li>
+<li>black</li>
+<li>django-phonenumber-field</li>
+<li>flask-security</li>
+<li>flufl.i18n</li>
+<li>langtable</li>
+<li>mariadb-connector-python</li>
+<li>peewee (fixing <a href="https://bugs.debian.org/1119757">Cython 3.1
+  compatibility</a>)</li>
+<li>pydantic</li>
+<li>pydantic-core</li>
+<li>pydantic-settings</li>
+<li>pylsqpack</li>
+<li>pymongo</li>
+<li>pymssql</li>
+<li>pyodbc</li>
+<li>python-auditwheel (<a href="https://github.com/pypa/auditwheel/pull/640">contributed follow-up fix
+  upstream</a>)</li>
+<li>python-avro</li>
+<li>python-bleach</li>
+<li>python-btrees</li>
+<li>python-certifi</li>
+<li>python-charset-normalizer</li>
+<li>python-colorlog</li>
+<li>python-django-channels</li>
+<li>python-django-constance</li>
+<li>python-django-contact-form</li>
+<li>python-django-hashids</li>
+<li>python-djvulibre (fixing <a href="https://bugs.debian.org/1119766">Cython 3.1
+  compatibility</a>)</li>
+<li>python-evalidate</li>
+<li>python-legacy-cgi</li>
+<li>python-openstep-plist (fixing <a href="https://bugs.debian.org/1119767">Cython 3.1
+  compatibility</a>)</li>
+<li>python-pytest-run-parallel</li>
+<li>python-pytokens</li>
+<li>python-tblib</li>
+<li>python-webargs</li>
+<li>pyupgrade</li>
+<li>sqlfluff</li>
+<li>trove-classifiers</li>
+<li>ttconv</li>
+<li>wcwidth</li>
+<li>zope.hookable</li>
+<li>zope.i18nmessageid (removing <a href="https://bugs.debian.org/1084014">run-time dependency on
+  setuptools</a>)</li>
+<li>zope.interface</li>
+<li>zope.proxy</li>
+<li>zope.security (removing <a href="https://bugs.debian.org/1084018">run-time dependency on
+  setuptools</a>)</li>
+<li>zope.sqlalchemy</li>
+</ul>
+<p>I packaged <a href="https://bugs.debian.org/1120507">django-pgtransaction</a> and
+backported it to trixie, since we plan to use it in Debusine; and I adopted
+python-certifi for the Python&nbsp;team.</p>
+<p>I fixed or helped to fix several other build/test&nbsp;failures:</p>
+<ul>
+<li><a href="https://bugs.debian.org/1119744">kivy</a></li>
+<li><a href="https://bugs.debian.org/1120242">mypy</a></li>
+<li><a href="https://bugs.debian.org/1114284">pytest-mypy-testing</a> (<a href="https://github.com/davidfritzsche/pytest-mypy-testing/pull/57">contributed
+  upstream</a>)</li>
+<li><a href="https://salsa.debian.org/python-team/packages/python-cytoolz/-/commit/52856c4c1d1bc9fab0241e4c1b0d20d75bdaa99a">python-cytoolz</a></li>
+<li><a href="https://bugs.debian.org/1120725">python-discord</a></li>
+<li><a href="https://bugs.debian.org/1120469">python-ncls</a>, fixing some failures in&nbsp;pyranges</li>
+<li><a href="https://bugs.debian.org/1121095">pyxdg</a></li>
+<li><a href="https://bugs.debian.org/1114415">traitlets</a></li>
+<li><a href="https://bugs.debian.org/1120228">twine</a></li>
+</ul>
+<p>I fixed a couple of other&nbsp;bugs:</p>
+<ul>
+<li><a href="https://bugs.debian.org/1119801">pmix: B-D on python3-all-dev, but not built for all supported Python3&nbsp;versions</a></li>
+<li><a href="https://bugs.debian.org/1064621">python-certifi: Package not compatible with&nbsp;multiarch</a></li>
+</ul>
+<h2>Other bits and&nbsp;pieces</h2>
+<ul>
+<li><a href="https://bugs.debian.org/1087524">cdebconf: Move to&nbsp;/usr/lib/apt/apt-extracttemplates</a></li>
+<li><a href="https://salsa.debian.org/debian/devscripts/-/merge_requests/588">devscripts: Restore dpkg-dev&nbsp;dependency</a></li>
+<li><a href="https://bugs.debian.org/1121577">groff: Missing information about some utilities in the &#8220;contrib&#8221;&nbsp;directory</a></li>
+</ul>
+<h2>Code&nbsp;reviews</h2>
+<ul>
+<li><a href="https://bugs.debian.org/1119914">base-passwd: French translation</a> (merged
+  and&nbsp;uploaded)</li>
+<li><a href="https://salsa.debian.org/installer-team/cdebconf/-/merge_requests/23">cdebconf: Consider using the standard dh sequence in
+  d/rules</a>
+  (merged and&nbsp;uploaded)</li>
+<li><a href="https://bugs.debian.org/430151">cdebconf: Multiple select is not right aligned in
+  Hebrew</a> (patch fails to build; asked
+  reporter for an&nbsp;update)</li>
+<li><a href="https://bugs.debian.org/1078936">cdebconf: Allow building without
+  libglib2.0-dev</a> (merged and&nbsp;uploaded)</li>
+<li><a href="https://bugs.debian.org/1121035">pydantic-core</a> (merged and&nbsp;uploaded)</li>
+<li>pymongo (sponsored adoption by Aryan&nbsp;Karamtoth)</li>
+<li><a href="https://salsa.debian.org/python-team/packages/maturin/-/merge_requests/1">python-maturin: Add missing build
+  dependencies</a>
+  (merged and&nbsp;uploaded)</li>
+</ul>]]></description>
+      <source url="https://www.chiark.greenend.org.uk/~cjwatson/blog/feeds/tag/planet-ubuntu.atom.xml">Colin Watson</source>
     </item>
     <item>
       <title>Why I Won’t Be Attending or Speaking at Ubuntu Summit 25.10</title>
