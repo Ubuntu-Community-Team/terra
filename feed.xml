@@ -6,46 +6,9 @@
     <description>Fresh posts from the Planet Ubuntu</description>
     <language>en</language>
     <generator>json-to-rss (GitHub Actions)</generator>
-    <lastBuildDate>Fri, 04 Dec 2026 00:18:39 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 06:42:54 GMT</lastBuildDate>
     <ttl>60</ttl>
     <atom:link href="https://ubuntu-community-team.github.io/terra//feed.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Install Ubuntu on NVIDIA RTX Spark</title>
-      <link>https://ubuntu.com//blog/ubuntu-on-nvidia-rtx-spark</link>
-      <guid isPermaLink="true">https://ubuntu.com//blog/ubuntu-on-nvidia-rtx-spark</guid>
-      <pubDate>Tue, 01 Dec 2026 09:59:16 GMT</pubDate>
-      <description><![CDATA[<p>Canonical has released an Ubuntu concept image for developers to run Linux on NVIDIA RTX Spark – NVIDIA’s new Superchip designed for laptops and compact desktops.</p>
-<p>Last year, NVIDIA DGX Spark brought large-model experimentation to a compact desktop, <a href="https://ubuntu.com/blog/nvidia-dgx-spark-ubuntu-base">with Ubuntu providing the foundation for DGX OS</a>. DGX Spark demonstrated that AI computing can happen close to the developer, on local hardware.</p>
-<p>Now, NVIDIA RTX Spark brings these local AI capabilities to laptops and compact desktops built for creators, gamers, and developers – and the Ubuntu concept image enables adopters to explore the platform in a familiar Linux development environment. </p>
-<h2 class="wp-block-heading">Made for local AI</h2>
-<p>RTX Spark combines a Grace CPU with up to 20 cores, an RTX Blackwell GPU delivering up to 1 petaflop of FP4 AI performance, and up to 128 GB of unified memory. These capabilities bring a compelling opportunity for developers working with increasingly demanding local AI workloads. Memory decides what you can actually run, but a model is only one part of an AI Application.  The runtime, context, and external processes have to all fit at the same time.  With 128GB shared by the CPU and GPU, RTX Spark can hold it all in memory, maintaining high performance.  Because RTX Spark is built around the same Linux + CUDA stack you would deploy in the cloud, the apps you build on RTX Spark scale anywhere as your demand grows.</p>
-<p>For someone building an AI application, that means more opportunities to investigate how models interact with application tools, how memory use changes with longer contexts, and which tasks make sense to run locally all while shortening the iteration loop between experiments.</p>
-<h2 class="wp-block-heading">A familiar Ubuntu development environment</h2>
-<p>Ubuntu already connects development on personal machines with work on servers and in the cloud. Its package repositories, Linux development tools, and long-standing Arm support give developers a familiar starting point when new hardware arrives.</p>
-<p>Today, the Ubuntu concept image brings that approach to RTX Spark. It gives early adopters a way to explore native Linux development on the platform and contribute feedback as hardware enablement evolves. For developers who already use Ubuntu for CUDA-based projects, that familiarity with the operating system, package management, and Linux development workflows will enable a seamless experience on RTX Spark. </p>
-<h2 class="wp-block-heading">Using Ubuntu on NVIDIA RTX Spark</h2>
-<p>Get started today by upgrading your RTX Spark to the latest firmware.  Then go to <a href="https://ubuntu.com/docs/nvidia-workstation/how-to/rtx-spark/">the RTX Spark page</a> to download the Ubuntu Concept image.<br/></p>
-<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
-<div class="wp-block-button has-custom-width wp-block-button__width-50"><a class="wp-block-button__link wp-element-button" href="https://ubuntu.com/docs/nvidia-workstation/how-to/rtx-spark/">Download the image</a></div>
-</div>
-<p><strong>This concept image is intended for experimentation and evaluation. It is not a production-ready Ubuntu release. </strong>We recommend you preserve the existing OS while Ubuntu support develops. Before making changes to storage, back up your data and prepare a recovery option using the device manufacturer’s guidance.</p>
-<p>Read the <a href="https://ubuntu.com/docs/nvidia-workstation/how-to/rtx-spark/">Ubuntu concept  installation guide</a> for device compatibility, <a href="https://ubuntu.com/docs/nvidia-workstation/reference/rtx-spark-known-issues/">known limitations</a>, and download instructions. Share your findings through the <a href="https://discourse.ubuntu.com/">Ubuntu Discourse</a>.</p>
-<h2 class="wp-block-heading">Experiment with local agents using Nemotron Bolt, optimized for RTX Spark</h2>
-<p>As part of the AI workload testing, Canonical also brings NVIDIA Nemotron Bolt to Ubuntu as an inference snap optimized for RTX Spark. Designed for local AI agents, this open model supports multi-step reasoning, tool calling, and tasks such as browsing, managing files, and interacting with applications. Its mixture-of-experts architecture activates 9 billion of its 74 billion parameters, balancing capability with efficient inference. The snap packages the model and its inference runtime together, simplifying installation so developers can focus on building applications. Combined with RTX Spark’s hardware, it provides a practical starting point for experimenting with personal agents   running locally on Ubuntu.  </p>
-<p>NVIDIA also introduced <a href="https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-E4B-4GB/">Nemotron 3.5 Bolt E4B 4GB,</a> which brings natural conversation and multi-turn agent capabilities to RTX Spark in as little as 4GB of memory. Its compact footprint gives developers room to run the model alongside other applications and models, enabling experiences such as local voice assistants and interactive game characters.</p>
-<p>Try it now: </p>
-<pre class="wp-block-code"><code>sudo snap install nemotron-3-5-bolt
-</code></pre>
-<h2 class="wp-block-heading">Related resources</h2>
-<ul class="wp-block-list">
-<li>Find out more about Canonical’s <a href="https://ubuntu.com/nvidia">collaboration with NVIDIA</a>.</li>
-</ul>
-<ul class="wp-block-list">
-<li>Learn more about <a href="https://ubuntu.com/ai/inference-snaps">inference snaps</a>.</li>
-</ul>
-<p></p>]]></description>
-      <source url="https://ubuntu.com/blog/feed/">Ubuntu Blog</source>
-    </item>
     <item>
       <title>Announcing Incus 7.7</title>
       <link>https://stgraber.org/2026/11/30/announcing-incus-7-7/</link>
@@ -3094,7 +3057,7 @@ python-certifi for the Python&nbsp;team.</p>
 <p class="wp-block-paragraph">Install <code>chimg</code> with:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; title: ; notranslate">
 sudo snap install chimg --classic
 </pre></div>
 
@@ -3102,7 +3065,7 @@ sudo snap install chimg --classic
 <p class="wp-block-paragraph">An example configuration (eg. <code>config.yaml</code>) to modify a rootfs chroot directory looks like this:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: yaml; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: yaml; title: ; notranslate">
 ---
 kernel: linux-aws
 debs:
@@ -3125,14 +3088,14 @@ files:
 cmds_post:
   -
     cmd: |
-      echo &quot;Everything done&quot;
+      echo "Everything done"
 </pre></div>
 
 
 <p class="wp-block-paragraph">This config (stored in <code>config.yaml</code> in this example) can be applied to a newly created (or existing) root filesystem directory. Let&#8217;s create one in <code>/tmp/chimg-noble</code>:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: bash; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: bash; title: ; notranslate">
 sudo mmdebstrap --variant=apt --verbose noble /tmp/chimg-noble
 </pre></div>
 
@@ -3140,7 +3103,7 @@ sudo mmdebstrap --variant=apt --verbose noble /tmp/chimg-noble
 <p class="wp-block-paragraph">Let&#8217;s apply the config changes now:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: bash; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: bash; title: ; notranslate">
 sudo chimg --log-console chrootfs config.yaml /tmp/chimg-noble
 </pre></div>
 
@@ -3973,7 +3936,7 @@ exited with 1
 
 
 
-<p class="wp-block-paragraph">Let us start of by looking at the architecture at large. So&#8230; there&#8217;s <a href="https://www.selenium.dev/">Selenium</a> which is an incredibly popular, albeit web-oriented, testing framework. Its main advantages for us are its popularity and that it sports a server-client split. This means we can leverage the existing client tooling available for Selenium without having to write anything ourselves, we only need to grow a server. The server component, called a <a href="https://www.w3.org/TR/webdriver/">WebDriver</a>, implements the actual interaction with UI elements and is generic enough to also apply to desktop applications. Indeed so thought others as well: there already exists <a href="https://appium.io">Appium</a> &#8211; it extends Selenium with more app-specific features and behaviors. Something for us to build upon. The clients meanwhile are completely separate and talk to the WebDriver over a well defined JSON REST protocol, meaning we can reuse the existing clients without having to write anything ourselves. They are available in a multitude of programming languages, and who knows maybe we&#8217;ll eventually get one for writing Selenium tests in QML 😉</p>
+<p class="wp-block-paragraph">Let us start of by looking at the architecture at large. So&#8230; there&#8217;s <a href="https://www.selenium.dev/">Selenium</a> which is an incredibly popular, albeit web-oriented, testing framework. Its main advantages for us are its popularity and that it sports a server-client split. This means we can leverage the existing client tooling available for Selenium without having to write anything ourselves, we only need to grow a server. The server component, called a <a href="https://www.w3.org/TR/webdriver/">WebDriver</a>, implements the actual interaction with UI elements and is generic enough to also apply to desktop applications. Indeed so thought others as well: there already exists <a href="https://appium.io">Appium</a> &#8211; it extends Selenium with more app-specific features and behaviors. Something for us to build upon. The clients meanwhile are completely separate and talk to the WebDriver over a well defined JSON REST protocol, meaning we can reuse the existing clients without having to write anything ourselves. They are available in a multitude of programming languages, and who knows maybe we&#8217;ll eventually get one for writing Selenium tests in QML <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f609.png" alt="😉" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
 
 
 
@@ -4004,7 +3967,7 @@ exited with 1
 <p class="wp-block-paragraph">Then we can start with writing our test. We will need some boilerplate setup logic. This is more or less the same for every test. For more details on the driver setup you may also check the <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi/-/wikis/writing-tests">wiki page.</a></p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
   def setup
     @appium_driver = Appium::Driver.new(
       {
@@ -4024,19 +3987,19 @@ exited with 1
 <p class="wp-block-paragraph">The driver will take care of starting the correct application and make sure that it is actually running correctly. Next we&#8217;ll write the actual test. Let&#8217;s test the search. The first order of business is using a tool called <a href="https://gitlab.gnome.org/GNOME/accerciser">Accerciser</a> to inspect the AT-SPI presentation of the application. For more information on how to use this tool please refer to the wiki. Using Accerciser I&#8217;ve located the search field and learned that it is called &#8216;Search&#8217;. So, let&#8217;s locate it and activate it, search for the CPU module:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
   def test_search
-    search = driver.find_element(:name, &#039;Search&#039;)
+    search = driver.find_element(:name, 'Search')
     search.click
-    search.send_keys(&#039;cpu&#039;)
+    search.send_keys('cpu')
 </pre></div>
 
 
 <p class="wp-block-paragraph">Next let us find the CPU list item and activate it:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
-    cpu = driver.find_element(:class_name, &#039;&#x5B;list item | CPU]&#039;)
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
+    cpu = driver.find_element(:class_name, '&#91;list item | CPU]')
     assert(cpu.displayed?)
     cpu.click
 </pre></div>
@@ -4045,8 +4008,8 @@ exited with 1
 <p class="wp-block-paragraph">And finally let&#8217;s assert that the page was actually activated:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
-    cpu_tab = driver.find_element(:class_name, &#039;&#x5B;page tab | CPU]&#039;)
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
+    cpu_tab = driver.find_element(:class_name, '&#91;page tab | CPU]')
     assert(cpu_tab.displayed?)
 </pre></div>
 
@@ -4054,12 +4017,12 @@ exited with 1
 <p class="wp-block-paragraph">To run the complete test we can use the run wrapper: <code>selenium-webdriver-at-spi-run ./kinfocentertest.rb</code> (mind that it needs to be +x). If all has gone well we should get a successful test.</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
 Finished in 1.345276s, 0.7433 runs/s, 1.4867 assertions/s.
 
 1 runs, 2 assertions, 0 failures, 0 errors, 0 skips
-I, &#x5B;2022-12-14T13:13:53.508516 #154338]  INFO -- : tests done
-I, &#x5B;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
+I, &#91;2022-12-14T13:13:53.508516 #154338]  INFO -- : tests done
+I, &#91;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
 </pre></div>
 
 
@@ -4067,14 +4030,14 @@ I, &#x5B;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
 
 
 
-<p class="wp-block-paragraph">Of course the work is not done. <code>selenium-webdriver-at-sp</code>i is very much still a work in progress and I&#8217;d be glad for others to help add features as they become needed. The <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi">gitlab project</a> is the place for that. ❤</p>
+<p class="wp-block-paragraph">Of course the work is not done. <code>selenium-webdriver-at-sp</code>i is very much still a work in progress and I&#8217;d be glad for others to help add features as they become needed. The <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi">gitlab project</a> is the place for that. <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/2764.png" alt="❤" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
 
 
 
 <p class="wp-block-paragraph">The complete code of the example above:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; title: ; notranslate">
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
@@ -4110,11 +4073,11 @@ class TestKInfoCenter &lt; Minitest::Test
     search.click
     search.send_keys(&#039;cpu&#039;)
 
-    cpu = driver.find_element(:class_name, &#039;&#x5B;list item | CPU]&#039;)
+    cpu = driver.find_element(:class_name, &#039;&#91;list item | CPU]&#039;)
     assert(cpu.displayed?)
     cpu.click
 
-    cpu_tab = driver.find_element(:class_name, &#039;&#x5B;page tab | CPU]&#039;)
+    cpu_tab = driver.find_element(:class_name, &#039;&#91;page tab | CPU]&#039;)
     assert(cpu_tab.displayed?)
   end
 end
@@ -7527,93 +7490,6 @@ Time: 3.031 secs</code></pre>]]></description>
       <source url="https://philipballew.wordpress.com/feed/?mrss=off">Philip Ballew</source>
     </item>
     <item>
-      <title>Test Android Auto – New Opel Astra [ENG]</title>
-      <link>https://www.mirkopizii.com/ubuntu-com-planet/test-android-auto-new-opel-astra-eng/</link>
-      <guid isPermaLink="true">https://www.mirkopizii.com/ubuntu-com-planet/test-android-auto-new-opel-astra-eng/</guid>
-      <pubDate>Sat, 30 Jan 2016 23:00:00 GMT</pubDate>
-      <description><![CDATA[<p>Well yes, not only reviews and tests only for products like computer but today we are also on <strong>car industry</strong> testing the new <strong>Opel Astra Elective</strong> which supports <strong>Android Auto</strong>.</p>
-<p>First of all, before I start, I want to thanks my friend Davide, who works in Opel workshop, for all of his patience and availability gave to me. Really thanks because he lets me to write this review.<br />
-Of course, I tested this all with him smartphone (OnePlus Two) and mine (Nexus 5). Screenshots made by him <img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f642.png" alt="🙂" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
-<h2><strong>Details about new Opel Astra Elective</strong></h2>
-<p>Unfortunately in this first &#8220;episode&#8221; I will focus on use of <strong>Android Auto </strong>but, if you want to see more (explained) car&#8217;s details, you can go to Opel website: <a href="http://www.opel.com/" target="_blank" rel="noopener">http://www.opel.com/</a></p>
-<h2><strong>What is Android Auto?</strong></h2>
-<p>I don&#8217;t know how to say.. Android Auto is all and nothing&#8230;</p>
-<p>What I want to say, informally, is that Android Auto is what we see on our car&#8217;s display..<br />
-It seems a common operative system where, by default, there are different separate applications installed where you may have to update them for fixing bugs and you may need to go to your trusted mechanical.</p>
-<p>No, you have not to do all these things I wrote. It&#8217;s only a sort of &#8220;Screen Mirroring&#8221; or better, you see in your car&#8217;s display, what you should see on your smartphone&#8217;s screen. You may ask &#8220;what about apps?&#8221;.<br />
-No problem with apps, they are directly to your smartphone! It sounds strange, no?</p>
-<p>So ok, you might not understand what I&#8217;m saying and of course, what you can do with Android Auto.<br />
-To give an example, you can think about using modern technology system (including functionalities of your smarphone) into every car that have Android Auto receiver.<br />
-After installing official application via Play Store, you will be able to open, through display, apps which gives support such as <strong>Spotify, WhatsApp</strong>, standard functionalities like messages, calls, <strong>Google Maps, Google Play Music</strong> and many more.<br />
-Of course to go on, you should connect your smartphone to your car using the USB cables.</p>
-<h2><strong>Exploring Android Auto</strong></h2>
-<p>If we remove the automatic access to Android Auto when we connect the phone, or we exit from this mode without disconnect it from USB, the <strong>&#8220;Trasmission&#8221;</strong> icon will be the one of Android Auto.</p>
-<p style="text-align: center;"><span id="fbPhotoSnowliftCaption" class="fbPhotosPhotoCaption" tabindex="0" data-ft="{&quot;tn&quot;:&quot;K&quot;}"><span class="hasCaption"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/1_Android_auto_opelastra.jpg" target="_blank" rel="noopener"><img fetchpriority="high" decoding="async" class="aligncenter wp-image-346 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/1_Android_auto_opelastra-300x225.jpg" alt="1_Android_auto_opelastra" width="300" height="225" /></a></span></span><em>(Click image to enlarge)</em></p>
-<hr />
-<p>After connection, you can see a short and fast tutorial which explain you how to use Android Auto.<br />
-Of course if you haven&#8217;t install &#8220;Android Auto&#8221; application, you will be required to do it through Play Store.</p>
-<p>This is the first thing that appear after the connection is this:</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/2_Android_auto_opelastra.jpg" target="_blank" rel="noopener"><img decoding="async" class="aligncenter wp-image-351 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/2_Android_auto_opelastra-300x225.jpg" alt="2_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)</em></p>
-<hr />
-<p>Here is the small tutorial where the app explain the first steps.. In this screen, Android Auto say that we can press button (available on steering wheel) to active vocal commands (and here we will use <strong>Google Now</strong> functionalities).</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/3_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-352 noopener"><img decoding="async" class="aligncenter wp-image-352 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/3_Android_auto_opelastra-300x225.jpg" alt="3_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)<br />
-</em></p>
-<hr />
-<p style="text-align: left;">We don&#8217;t like the button or it does not work anymore because we broke it? No problem, we could use the vocal commands by pressing microphone icon on the top right.</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/4_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-353 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-353 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/4_Android_auto_opelastra-300x225.jpg" alt="4_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">And here, the app shows us menu&#8217; which have the role of launcher. It lets us to access to various applications like navigator, phone, music, etc.<br />
-About navigator, by default, it&#8217;s used Google Maps, Google Play Music for our music and the default app we have for everything we want.</p>
-<p style="text-align: left;">Of course we can use different messaging apps like WhatsApp, Telegram and so on but only if they are compatible with Android Auto. (They will be more soon).</p>
-<p style="text-align: center;"><span class="fbPhotosPhotoCaption" tabindex="0" data-ft="{&quot;tn&quot;:&quot;K&quot;}"><span class="hasCaption"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/5_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-354 noopener"><img loading="lazy" decoding="async" class="wp-image-354 size-medium alignnone" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/5_Android_auto_opelastra-300x225.jpg" alt="5_Android_auto_opelastra" width="300" height="225" /></a><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/6_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-355 noopener"><img loading="lazy" decoding="async" class="wp-image-355 size-medium alignnone" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/6_Android_auto_opelastra-300x225.jpg" alt="6_Android_auto_opelastra" width="300" height="225" /></a></span></span></p>
-<p style="text-align: center;"><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">When all it&#8217;s loaded (and accepted warnings), we will be in front of first screen which is what we see into <strong>Google Now</strong> and so, what we see on our phone, we will see into car&#8217;s display..</p>
-<p style="text-align: left;">In my case, I see that I can start navigator to drive to Modena or I can choose the last address that I&#8217;ve inserted into Google Maps. Other informations displayed are traffic, and how much the trip would take, in terms of time.</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/7_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-357 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-357 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/7_Android_auto_opelastra-300x225.jpg" alt="7_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">We don&#8217;t like Google Play Music or we don&#8217;t have internet connection? No problem we can use the default radio Opel system. Here&#8217;s how it will be.<br />
-Note, we can also see the weather forecast.. It&#8217;s surely the Google Now!</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/8_Android_auto_opelastra-1.jpg" target="_blank" rel="attachment wp-att-359 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-359 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/8_Android_auto_opelastra-1-300x225.jpg" alt="8_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">Touching the <strong>&#8220;Phone&#8221;</strong> icon, we can see our address book. If we want, we can also digit phone number and start calling.<br />
-Naturally, we can use vocal commands when available by press on button on steering wheel or display.</p>
-<p style="text-align: center;"><span id="fbPhotoSnowliftCaption" class="fbPhotosPhotoCaption" tabindex="0" data-ft="{&quot;tn&quot;:&quot;K&quot;}"><span class="hasCaption"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/9_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-360 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-360 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/9_Android_auto_opelastra-300x225.jpg" alt="9_Android_auto_opelastra" width="300" height="225" /></a></span></span><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">Starting navigation, as said, we have 3D view of Google Maps and also here, we can insert address by talking (through vocal commands) or write it with touchscreen.</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/10_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-361 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-361 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/10_Android_auto_opelastra-300x225.jpg" alt="10_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">We was talking about choose different application instead of default..<br />
-When we press button on menu, if more apps are available for the selection, before the default we will be asked to select which one we want to use.<br />
-For example, pressing music icon, we will be asked if open Google Play Music or Spotify.</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/11_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-362 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-362 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/11_Android_auto_opelastra-300x225.jpg" alt="11_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">Yeah, Spotify is available (and we can see it through selections) and we choose it!<br />
-What say, we have convergence with different devices, in fact, using and installing only one application, we can have compatibility for phone and Android Auto.<br />
-Spotify of course it&#8217;s really similar to what appears on our phone.</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/12_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-363 noopener"><img loading="lazy" decoding="async" class="alignnone wp-image-363 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/12_Android_auto_opelastra-300x225.jpg" alt="12_Android_auto_opelastra" width="300" height="225" /></a><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/13_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-364 noopener"><img loading="lazy" decoding="async" class="alignnone wp-image-364 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/13_Android_auto_opelastra-300x225.jpg" alt="13_Android_auto_opelastra" width="300" height="225" /></a></p>
-<p style="text-align: center;"><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">Also WhatsApp it&#8217;s available with Android Auto and you can notice how the small notification appears when we receive message.<br />
-Touching the notification (on display), the system will read us the message via TTS (Text-To-Speech) and we can obviously reply thanks to the vocal system.</p>
-<p>Anyway, we can also send a message saying &#8220;Send Message&#8221; followed with the name of contact.</p>
-<p style="text-align: center;"><span id="fbPhotoSnowliftCaption" class="fbPhotosPhotoCaption" tabindex="0" data-ft="{&quot;tn&quot;:&quot;K&quot;}"><span class="hasCaption"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/14_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-365 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-365 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/14_Android_auto_opelastra-300x225.jpg" alt="14_Android_auto_opelastra" width="300" height="225" /></a></span></span><em>(Click image to enlarge)</em></p>
-<hr />
-<p>You received message and you have to reply without press keys on touchscreen? If available, we can answer with a fast standard reply like &#8220;I&#8217;m driving, sorry!&#8221; as WhatsApp do.</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/15_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-366 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-366 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/15_Android_auto_opelastra-300x225.jpg" alt="15_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)</em></p>
-<hr />
-<p style="text-align: left;">You don&#8217;t like or don&#8217;t want to use Android Auto anymore? You&#8217;re free to exit (also with smartphone connected).</p>
-<p style="text-align: center;"><a ref="magnificPopup" href="https://www.mirkopizii.com/wp-content/uploads/2016/01/16_Android_auto_opelastra.jpg" target="_blank" rel="attachment wp-att-367 noopener"><img loading="lazy" decoding="async" class="aligncenter wp-image-367 size-medium" src="https://www.mirkopizii.com/wp-content/uploads/2016/01/16_Android_auto_opelastra-300x225.jpg" alt="16_Android_auto_opelastra" width="300" height="225" /></a><em>(Click image to enlarge)</em></p>
-<hr />
-<h2 style="text-align: left;"><strong>Conclusions</strong></h2>
-<p style="text-align: left;">What I can say, in my honest opinion it&#8217;s really curious and nice.. Maybe if the maps of Google Maps would be more updated like &#8220;Tom Tom&#8221;, it would be really something perfect.<br />
-After all, also the possibility of developing own applications for Android Auto or using existing one for music, messages, and so on.. It&#8217;s something really nice.</p>
-<p style="text-align: left;">About me, I like it and it deverves all the best. <strong>Really congratulations to Google!</strong></p>
-<p style="text-align: left;">Of course, if you&#8217;re instered into developing apps, having more details or see who supports Android Auto, you can visit this website: <a href="https://www.android.com/intl/en/auto/" target="_blank" rel="noopener">https://www.android.com/intl/en/auto/</a>.</p>
-<p style="text-align: left;"><em>Note: if you found something incorrect about what I said or about my not best english, write into comments please.. Thank you!</em></p>]]></description>
-      <source url="http://www.mirkopizii.com/category/ubuntu-com-planet/feed/?mrss=off">Mirko Pizii</source>
-    </item>
-    <item>
       <title>How to Integrate Slack with Launchpad</title>
       <link>https://daker.me/2016/01/how-to-integrate-slack-with-launchpad.html</link>
       <guid isPermaLink="true">https://daker.me/2016/01/how-to-integrate-slack-with-launchpad.html</guid>
@@ -7668,7 +7544,7 @@ After all, also the possibility of developing own applications for Android Auto 
 <p>The general concept was inspired by <a href="https://en.wikipedia.org/wiki/Max_%28software%29">Max/MSP</a>, but AlgAudio is intended to provide a higher-level interface. It is supposed to be used by musicians, so we do our best to make it easy to work with without any programming or mathematical skills. The building blocks usually represent a more complex operation (comparing to Max or PureData), and expose a number of parameters that can be manually configured, or controlled live via an external controller.</p>
 <p>At this stage, AlgAudio is ready to be tried out. Most core features are already implemented, so you can actually build really interesting synthesizers. However, there is still a lot to be done. Most importantly, the module collections need expansion (currently only the very basic modules are available, for example there are no audio filtering blocks available ATM), the module browser needs a better hierarchical structure, we are missing a number of parameter connecting modes, the UI needs various improvements, subpatching and polyphonic features need improvements, and we need a test framework to ensure top quality.</p>
 <p>We also believe that creating external modules should be very simple, so that third-parties can provide their own module collections. The API is not quite stable yet, but we&#8217;re getting there. This is what an example module looks like:</p>
-<pre class="brush: xml; notranslate">
+<pre class="brush: xml; title: ; notranslate">
   &lt;module id=&quot;mix3&quot; name=&quot;3ch mixer&quot;&gt;
     &lt;params&gt;
       &lt;inlet id=&quot;in1&quot;/&gt;
@@ -7687,7 +7563,7 @@ Out.ar(out, sum);
 </pre>
 <p>It&#8217;s that simple!</p>
 <p>But what if you would like to inject custom features? AlgAudio has a built-in plugin system. Each module may come with custom logic. The C++ interface allows interaction with literally any other AlgAudio component (you might even get as far as to, say, get your module to modify how other modules are displayed!). Below is the source of a simple module that sums the values of two parameters, and outputs the result as a third parameter.</p>
-<pre class="brush: cpp; notranslate">
+<pre class="brush: cpp; title: ; notranslate">
 class DataSum : public AlgAudio::Module{
   void on_param_set(std::string name, float value){
     float v  = GetParamControllerByID(&quot;input1&quot;)-&gt;Get();
@@ -7697,25 +7573,25 @@ class DataSum : public AlgAudio::Module{
 };
 </pre>
 <p>This source code should be pretty self-explanatory. Does it get much more complex? Here&#8217;s a sequencer module that outputs a hard-coded sequence:</p>
-<pre class="brush: cpp; notranslate">
+<pre class="brush: cpp; title: ; notranslate">
 class SimpleSeq : public AlgAudio::Module{
 public:
   int i = 7;
-  int seq&#x5B;8] = {60, 62, 64, 65, 64, 62, 69, 67};
+  int seq[8] = {60, 62, 64, 65, 64, 62, 69, 67};
   const  float fill = 0.8;
   void on_init(){
     step();
   }
   void step(){
     i = (i+1)%8;
-    int note = seq&#x5B;i];
+    int note = seq[i];
     float period = GetParamControllerByID(&quot;period&quot;)-&gt;Get();
     GetParamControllerByID(&quot;freq&quot;)-&gt;Set( AlgAudio::Utilities::mtof(note) );
     GetParamControllerByID(&quot;gate&quot;)-&gt;Set(1.0f);
-    timerhandles += AlgAudio::Timer::Schedule(period * fill, &#x5B;this](){
+    timerhandles += AlgAudio::Timer::Schedule(period * fill, [this](){
       GetParamControllerByID(&quot;gate&quot;)-&gt;Set(0.0f);
     });
-    timerhandles += AlgAudio::Timer::Schedule(period, &#x5B;this](){
+    timerhandles += AlgAudio::Timer::Schedule(period, [this](){
       step();
     });
   }
