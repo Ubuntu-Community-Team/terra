@@ -6,9 +6,216 @@
     <description>Fresh posts from the Planet Ubuntu</description>
     <language>en</language>
     <generator>json-to-rss (GitHub Actions)</generator>
-    <lastBuildDate>Fri, 04 Dec 2026 00:09:56 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 06:33:43 GMT</lastBuildDate>
     <ttl>60</ttl>
     <atom:link href="https://ubuntu-community-team.github.io/terra//feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>My SSH Hardening Config on Debian</title>
+      <link>https://jonathancarter.org/2026/12/04/my-ssh-hardening-config-on-debian/</link>
+      <guid isPermaLink="true">https://jonathancarter.org/2026/12/04/my-ssh-hardening-config-on-debian/</guid>
+      <pubDate>Fri, 04 Dec 2026 18:32:04 GMT</pubDate>
+      <description><![CDATA[<h4 class="wp-block-heading">How SSH is vulnerable to post-quantum era attacks</h4>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;re anything like me, then you probably rely on SSH <em>a lot</em>.</p>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;ve recently (since OpenSSH 10.1, circa 2022) logged into an older host or a host that only supports algorithms that may soon be broken by quantum computing, you may have seen this message:</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<pre class="wp-block-code"><code>** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html</code></pre>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">That <a href="https://www.openssh.org/pq.html">OpenSSH page</a> provides some really useful information on why this matters. In short, Quantum computers may soon be able to infer a private key based on a public key, since the classical RSA / elliptic curve algorithms are especially prone to the algorithms like <a href="https://en.wikipedia.org/wiki/Shor%27s_algorithm">Shor&#8217;s Algorithm</a>.</p>
+
+
+
+<p class="wp-block-paragraph">The horizon for the time that quantum computers are able to smash through certain types of private keys seem to creep ever closer, and because of that, bad actors are storing any encrypted data they can find, in order to decrypt it later.</p>
+
+
+
+<p class="wp-block-paragraph">This could include anything that you have communicated over a protected link. Documents, passwords, other private keys, etc.</p>
+
+
+
+<h4 class="wp-block-heading">Are things about to escalate?</h4>
+
+
+
+<p class="wp-block-paragraph">I don&#8217;t have a crystal ball, but I don&#8217;t think there&#8217;s any reason to panic. Earlier this week, the <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA published an advisory to transition to post-quantum cryptography</a>, citing AI as another potential threat. Although, it seems like there&#8217;s nothing really in either the AI world or the quantum computing world that actually poses any significant threat right now. I came across this <a href="https://emeraldbook.org/news/nov-3026-5/">Emerald Book article</a> which does a good job of explaining the current situation.</p>
+
+
+
+<h4 class="wp-block-heading">Better to deal with this now, than later</h4>
+
+
+
+<p class="wp-block-paragraph">It seems easy enough to protect against harvest-now-decrypt-later attacks, so one might as well.</p>
+
+
+
+<p class="wp-block-paragraph">I checked my SSH server using a web utility called <a href="https://www.sshaudit.com/">sshaudit.com</a> &#8211; I have a fairly vanilla SSH config, with no additional config that should weaken my security. So I was a bit surprised when I got a big red F as a result:</p>
+
+
+
+<figure class="wp-block-image size-full"><img fetchpriority="high" decoding="async" width="997" height="320" src="https://jonathancarter.org/files/images/Screenshot-From-2026-12-04-13-53-48.png" alt="" class="wp-image-12144" srcset="https://jonathancarter.org/files/images/Screenshot-From-2026-12-04-13-53-48.png 997w, https://jonathancarter.org/files/images/Screenshot-From-2026-12-04-13-53-48-555x178.png 555w, https://jonathancarter.org/files/images/Screenshot-From-2026-12-04-13-53-48-768x246.png 768w" sizes="(max-width: 997px) 100vw, 997px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Some of the reasoning behind it&#8217;s score:</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="1000" height="309" src="https://jonathancarter.org/files/images/image-34.png" alt="" class="wp-image-12146" srcset="https://jonathancarter.org/files/images/image-34.png 1000w, https://jonathancarter.org/files/images/image-34-555x171.png 555w, https://jonathancarter.org/files/images/image-34-768x237.png 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="1001" height="474" src="https://jonathancarter.org/files/images/image-35.png" alt="" class="wp-image-12147" srcset="https://jonathancarter.org/files/images/image-35.png 1001w, https://jonathancarter.org/files/images/image-35-555x263.png 555w, https://jonathancarter.org/files/images/image-35-768x364.png 768w, https://jonathancarter.org/files/images/image-35-520x245.png 520w, https://jonathancarter.org/files/images/image-35-720x340.png 720w" sizes="(max-width: 1001px) 100vw, 1001px" /></figure>
+
+
+
+<p class="wp-block-paragraph">I would take those NIST P-curve penalties with a pinch of salt, since <a href="https://www.anthropic.com/research/ecdsa-curve-origins">Anthropic did find seeds for those curves</a>, which ended up <a href="https://www.anthropic.com/research/ecdsa-curve-origins">being simple Unix time-stamps</a>. It seems a little less unlikely that the NSA was involved in choosing a seed or planting a back-door.</p>
+
+
+
+<p class="wp-block-paragraph">For my personal machines, I don&#8217;t care too much for extreme backward compatibility. I tend to use the latest Debian release (or unstable) and SSH into similar machines, so I added an SSH config that strips away most of the gunk.</p>
+
+
+
+<p class="wp-block-paragraph">Before making any changes to YOUR ssh config. Be sure to make backups, and especially if it&#8217;s a remote machine, that you have some way to get back in if you lock yourself out (rescue mode, remote KVM, temporary ssh reverse tunnel, etc). This isn&#8217;t any kind of official Debian advice, but it&#8217;s a Works For Me<img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" /> config, so please engage your own brain. You might especially have to add another host authentication algorithm, if your keys for authenticating against that host aren&#8217;t all ed25519 yet.</p>
+
+
+
+<p class="wp-block-paragraph">I created a file on my ssh host called /etc/ssh/sshd_config.d/00-hardening.conf:</p>
+
+
+
+<pre class="wp-block-code"><code># Use Ed25519 only: 
+HostKeyAlgorithms ssh-ed25519
+
+# Use hybrid post-quantum key exchange algorithms:
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+
+# Use 128-bit-or-better tags and encrypt-then-MAC:
+MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,umac-128-etm@openssh.com</code></pre>
+
+
+
+<p class="wp-block-paragraph">On my hetzner nodes deployed with their Debian image, I found that the following line wasn&#8217;t present in /etc/ssh/sshd_config, so I had to add it:</p>
+
+
+
+<pre class="wp-block-code"><code>Include /etc/ssh/sshd_config.d/*.conf</code></pre>
+
+
+
+<p class="wp-block-paragraph">I restarted sshd, <em>et voila</em>, a big green A:</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="1004" height="324" src="https://jonathancarter.org/files/images/image-36.png" alt="" class="wp-image-12152" srcset="https://jonathancarter.org/files/images/image-36.png 1004w, https://jonathancarter.org/files/images/image-36-555x179.png 555w, https://jonathancarter.org/files/images/image-36-768x248.png 768w" sizes="(max-width: 1004px) 100vw, 1004px" /></figure>
+
+
+
+<p class="wp-block-paragraph">It deducts 5 points since I have chacha20-poly1305 enabled, which had some risks associated with it that&#8217;s already been fixed in Debian ages ago (<a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1059004">Terrapin / CVE-2023-48795 / BTS#1059004</a>), so I&#8217;m not going to remove it just to appease some online tool.</p>
+
+
+
+<h4 class="wp-block-heading">What about my website or app?</h4>
+
+
+
+<p class="wp-block-paragraph">So that&#8217;s SSH, you might also be wondering about websites and apps that use TLS.</p>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s also a website called &#8220;<a href="https://ismywebsitepostquantum.vercel.app">Is my website post-quantum?</a>&#8221; where you can enter your domain name for a quick analysis.</p>
+
+
+
+<p class="wp-block-paragraph">Modern browsers and TLS implementations are increasingly adopting <a href="https://en.wikipedia.org/wiki/ML-KEM">ML-KEM</a> for hybrid post-quantum key exchange, which prevents current known harvest-now-decrypt-later attacks.</p>
+
+
+
+<p class="wp-block-paragraph">I wrote this while struggling with the flu for more than a week, so if you find anything that looks like a hideous typo or nonsense, please let me know and I&#8217;ll fix it!</p>
+<img decoding="async" src="https://analytics.jonathancarter.org/piwik.php?idsite=1&amp;rec=1&amp;url=https%3A%2F%2Fjonathancarter.org%2F2026%2F12%2F04%2Fmy-ssh-hardening-config-on-debian%2F&amp;action_name=My%20SSH%20Hardening%20Config%20on%20Debian&amp;urlref=https%3A%2F%2Fjonathancarter.org%2Ffeed%2F" style="border:0;width:0;height:0" width="0" height="0" alt="" />]]></description>
+      <source url="https://jonathancarter.org/feed">Jonathan Carter</source>
+    </item>
+    <item>
+      <title>E391 Dinossauros Imutáveis</title>
+      <link>https://podcastubuntuportugal.org/e391/</link>
+      <guid isPermaLink="true">https://podcastubuntuportugal.org/e391/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<p>Depois de um regresso triunfal de Aveiro, de onde saiu carregado de colesterol, Diogo aborda os principais temas do momento; Ubuntu Core Desktop, Plasma com tudo em Snaps (ESCÂNDALO), gestão de inferências locais, novidades do Firefox com cantos AINDA MAIS ARREDONDADOS, criação de comunidades, assistência técnica a novos utilizadores, eventos e calendário dos centros Linux e um anúncio muito especial sobre dinossauros que vai fazer correr tinta. O Miguel disse mal dos espanhóis, precisa de e-mail mas não sabe como e ambos discutiram as broncas de segurança cibernética, frigoríficos ligados à Internet, torradeiras assassinas e muitas outras asneiras, incluindo alienar mais umas quantas comunidades, pessoas e Cylons.</p>
+<p>Já sabem: oiçam, subscrevam e partilhem!</p>
+<ul>
+<li>Centro Linux em Dezembro: <a href="https://centrolinux.pt/post/">https://centrolinux.pt/post/</a></li>
+<li>GLUA - Grupo de Linux da Universidade de Aveiro: <a href="https://glua.ua.pt/">https://glua.ua.pt/</a></li>
+<li>GLUA on Air (Ovos Moles em Aveiro): <a href="https://ciberlandia.pt/@glua/117597272588593014">https://ciberlandia.pt/@glua/117597272588593014</a></li>
+<li>Canal de tutúbaros: <a href="https://www.youtube.com/@glua.aettua">https://www.youtube.com/@glua.aettua</a></li>
+<li>DETI - Departamento de Eletrónica, Telecomunicações e Informática da Universidade de Aveiro: <a href="https://www.ua.pt/pt/deti">https://www.ua.pt/pt/deti</a></li>
+<li>Boot Repair: <a href="https://launchpad.net/~yannubuntu/+archive/ubuntu/boot-repair">https://launchpad.net/~yannubuntu/+archive/ubuntu/boot-repair</a></li>
+<li>Tutamail: <a href="https://mail.tutanota.com/">https://mail.tutanota.com/</a></li>
+<li>Protonmail: <a href="https://mail.proton.me/">https://mail.proton.me/</a></li>
+<li>Thundermail: <a href="https://www.tb.pro/">https://www.tb.pro/</a></li>
+<li>Firefox 161: <a href="https://www.firefox.com/en-US/blog/firefox-161-updates/">https://www.firefox.com/en-US/blog/firefox-161-updates/</a></li>
+<li>Inércia 2026, 4-6 de Dezembro:
+<ul>
+<li><a href="https://2026.inercia.pt/">https://2026.inercia.pt/</a></li>
+<li><a href="https://www.youtube.com/watch?v=4kPgw-MyPhw">https://www.youtube.com/watch?v=4kPgw-MyPhw</a></li>
+</ul>
+</li>
+<li>LCD Porto: <a href="https://lcdporto.org/">https://lcdporto.org/</a></li>
+<li>Ubuntu Core Desktop:
+<ul>
+<li><a href="https://discourse.ubuntu.com/t/accelerating-ubuntu-core-desktop/90547">https://discourse.ubuntu.com/t/accelerating-ubuntu-core-desktop/90547</a></li>
+<li><a href="https://www.theregister.com/os-platforms/2026/11/20/ubuntu-core-desktop-targets-2804-debut-with-default-status-in-its-sights/5310837">https://www.theregister.com/os-platforms/2026/11/20/ubuntu-core-desktop-targets-2804-debut-with-default-status-in-its-sights/5310837</a></li>
+</ul>
+</li>
+<li>Myna:
+<ul>
+<li><a href="https://github.com/canonical/myna">https://github.com/canonical/myna</a></li>
+<li><a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-myna-ai-install">https://www.omgubuntu.co.uk/2026/09/ubuntu-myna-ai-install</a></li>
+</ul>
+</li>
+<li>Gestor de Inferências (Locais ou em linha):
+<ul>
+<li><a href="https://documentation.ubuntu.com/inference-snaps/">https://documentation.ubuntu.com/inference-snaps/</a></li>
+<li><a href="https://github.com/canonical/inference">https://github.com/canonical/inference</a></li>
+<li><a href="https://snapcraft.io/inference#tab-description">https://snapcraft.io/inference#tab-description</a></li>
+<li><a href="https://addons.mozilla.org/pt-PT/firefox/addon/firefox-proton/">https://addons.mozilla.org/pt-PT/firefox/addon/firefox-proton/</a></li>
+</ul>
+</li>
+<li>Ubuntu Summit 26.10: <a href="https://www.youtube.com/watch?v=p5U_ZAoT_qw">https://www.youtube.com/watch?v=p5U_ZAoT_qw</a></li>
+<li>Viver no Fio da Navalha: <a href="https://discourse.ubuntu.com/t/how-to-enable-the-edge-archive/91771">https://discourse.ubuntu.com/t/how-to-enable-the-edge-archive/91771</a></li>
+<li>O que não tem remediation, remediated está: <a href="https://canonical.com/blog/new-edge-archive-offers-opt-in-ai-driven-security-remediation-and-backports">https://canonical.com/blog/new-edge-archive-offers-opt-in-ai-driven-security-remediation-and-backports</a></li>
+<li>A MELHOR SÉRIE DE TELEVISÃO DE SEMPRE: <a href="https://pt.wikipedia.org/wiki/Battlestar_Galactica_(2004)">https://pt.wikipedia.org/wiki/Battlestar_Galactica_(2004)</a></li>
+<li>O comandante Adama é um Ludita teimoso que é contra a IA: <a href="https://youtu.be/OPKGbg16ulU">https://youtu.be/OPKGbg16ulU</a></li>
+<li>LoCo PT: <a href="https://loco.ubuntu.com/teams/ubuntu-pt/">https://loco.ubuntu.com/teams/ubuntu-pt/</a></li>
+<li>Mastodon: <a href="https://masto.pt/@pup">https://masto.pt/@pup</a></li>
+<li>Youtube: <a href="https://youtube.com/PodcastUbuntuPortugal">https://youtube.com/PodcastUbuntuPortugal</a></li>
+</ul>
+<h3 id="atribuição-e-licenças">Atribuição e licenças</h3>
+<p>Este episódio foi produzido por Diogo Constantino, Miguel e Tiago Carrondo e editado pelo <a href="https://senhorpodcast.pt/">Senhor Podcast</a>.
+O website é produzido por Tiago Carrondo e o <a href="https://gitlab.com/podcastubuntuportugal/website">código aberto</a> está licenciado nos termos da <a href="https://gitlab.com/podcastubuntuportugal/website/main/LICENSE">Licença MIT</a>. (<a href="https://creativecommons.org/licenses/by/4.0/)">https://creativecommons.org/licenses/by/4.0/)</a>. A música do genérico é: &ldquo;Won&rsquo;t see it comin&rsquo; (Feat Aequality &amp; N&rsquo;sorte d&rsquo;autruche)&rdquo;, por Alpha Hydrae e está licenciada nos termos da <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal License</a>.
+Os separadores de péssima qualidade foram tocados ao vivo e sem rede pelo Miguel, pelo que pedimos desculpa pelos incómodos causados. Os efeitos sonoros têm os seguintes créditos: We Wish You A Merry Christmas by rhodesmas &ndash; <a href="https://freesound.org/s/322275/">https://freesound.org/s/322275/</a> &ndash; License: Attribution 4.0; Run &amp; Fall - Wooden surface by Vrymaa &ndash; <a href="https://freesound.org/s/810885/">https://freesound.org/s/810885/</a> &ndash; License: Creative Commons 0; OperationRoom_SP.wav by uniuniversal &ndash; <a href="https://freesound.org/s/631905/">https://freesound.org/s/631905/</a> &ndash; License: Attribution NonCommercial 4.0; flatline_02 by Tommy6969 &ndash; <a href="https://freesound.org/s/730279/">https://freesound.org/s/730279/</a> &ndash; License: Creative Commons 0.
+A arte para este episódio foi criada especificamente pelo Miguel, só pela graçola. Pronto, é assim, é gente com muito tempo livre&hellip;</p>]]></description>
+      <source url="https://podcastubuntuportugal.org/feed/podcast/index.xml">Podcast Ubuntu Portugal</source>
+    </item>
     <item>
       <title>When the clock is ticking: how vendor-backed OpenStack support put a cloud modernization effort back on track</title>
       <link>https://ubuntu.com//blog/openstack-support-cloud-modernization</link>
@@ -1021,55 +1228,6 @@ Varlink implementation with incredible ergonomics.</p>]]></description>
       <source url="https://nobuto-m.github.io/tag/planet-ubuntu/index.xml">Nobuto Murata</source>
     </item>
     <item>
-      <title>E390 Bili-Bili Com Dobby No Deti</title>
-      <link>https://podcastubuntuportugal.org/e390/</link>
-      <guid isPermaLink="true">https://podcastubuntuportugal.org/e390/</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[<p>É um trabalho duro, mas alguém tem de o fazer: o Diogo vai comer ovos moles. Discutimos as novidades dos sabores de Ubuntu - Edubuntu, Ubuntu Studio, Kubuntu e ainda os ambientes gráficos Cinnamon, Lomiri, Unity, o regresso do Mate&hellip; O Miguel continua a gastar dinheiro colando antenas de rádio com fita-cola para se juntar a novas comunidades livres e vai matando ratos uns atrás dos outros, sem piedade. Entretanto, começámos uma campanha de solidariedade para o Natal: ajudem-no a decidir se deve optar por Ubuntu 26.04 com Gnome, Debian com Plasma ou até, sei lá, Lomiri ou Raspberry Pi OS agora disponível para 64 bit! Percorremos todas as notícias sobre os blogues  e wiki da Canonical, demos a volta à agenda de eventos, aprender com o Terminal pode ser divertido (não, a sério!), rimos muito com a Nvidia e com a Microslop e ainda perorámos sobre GPS, sistemas de navegação inercial&hellip;e Super Tux Kart!</p>
-<p>Já sabem: oiçam, subscrevam e partilhem!</p>
-<ul>
-<li>Meshtastic: <a href="https://meshtastic.pt">https://meshtastic.pt</a></li>
-<li>Seeed Studio XIAO Esp32S3: <a href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html">https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html</a></li>
-<li>Indra: <a href="https://open-store.io/app/indra.projectmoon/">https://open-store.io/app/indra.projectmoon/</a></li>
-<li>Open Store do UBuntu Touch: <a href="https://open-store.io/">https://open-store.io/</a></li>
-<li>Centro Linux em Outubro: <a href="https://centrolinux.pt/post/2026-outubro-lx/">https://centrolinux.pt/post/2026-outubro-lx/</a></li>
-<li>Slimbook One: <a href="https://slimbook.com/en/one">https://slimbook.com/en/one</a></li>
-<li>Rally DaCarlos: <a href="https://rallydacarlos.pt/">https://rallydacarlos.pt/</a></li>
-<li>UbPorts: <a href="https://ubports.com">https://ubports.com</a></li>
-<li>GLUA - Grupo de Linux da Universidade de Aveiro: <a href="https://glua.ua.pt/">https://glua.ua.pt/</a></li>
-<li>GLUA on Air (Ovos Moles em Aveiro): <a href="https://ciberlandia.pt/@glua/117597272588593014">https://ciberlandia.pt/@glua/117597272588593014</a></li>
-<li>DETI - Departamento de Eletrónica, Telecomunicações e Informática da Universidade de Aveiro: <a href="https://www.ua.pt/pt/deti">https://www.ua.pt/pt/deti</a></li>
-<li>Bilibili: <a href="https://bilibili.com">https://bilibili.com</a></li>
-<li>Myna:
-<ul>
-<li><a href="https://github.com/canonical/myna">https://github.com/canonical/myna</a></li>
-<li><a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-myna-ai-install">https://www.omgubuntu.co.uk/2026/09/ubuntu-myna-ai-install</a></li>
-</ul>
-</li>
-<li>Terminal Fun, o terminal pode ser divertido! - <a href="https://snapcraft.io/terminal-fun">https://snapcraft.io/terminal-fun</a></li>
-<li>Blogues e Wikis Renovados: <a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-wiki-redesign">https://www.omgubuntu.co.uk/2026/09/ubuntu-wiki-redesign</a></li>
-<li>Encher memória à bruta e desatar a matar processos: <a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-memory-oomd-changes">https://www.omgubuntu.co.uk/2026/09/ubuntu-memory-oomd-changes</a></li>
-<li>O Mate está de volta: <a href="https://ubuntu-mate.org/blog/ubuntu-mate-stonking-stingray-release-notes/">https://ubuntu-mate.org/blog/ubuntu-mate-stonking-stingray-release-notes/</a></li>
-<li>Lomiri e Unity já são amiguinhos: <a href="https://ubuntuunity.org/posts/ubuntu-unity-2610-release-notes/">https://ubuntuunity.org/posts/ubuntu-unity-2610-release-notes/</a></li>
-<li>Kubuntu tem Plasma fresquinho: <a href="https://kubuntu.org/news/kubuntu-26-10-release-notes/">https://kubuntu.org/news/kubuntu-26-10-release-notes/</a></li>
-<li>Janelas a imitar o Janelas? - <a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-2610-tiling">https://www.omgubuntu.co.uk/2026/09/ubuntu-2610-tiling</a></li>
-<li>Edubuntu no Raspberry Pi! - <a href="https://www.edubuntu.org/news.html#2026-10-edubuntu-26-10-released">https://www.edubuntu.org/news.html#2026-10-edubuntu-26-10-released</a></li>
-<li>Ubuntu Studio todo kitado: <a href="https://ubuntustudio.org/2026/10/ubuntu-studio-26-10-released/">https://ubuntustudio.org/2026/10/ubuntu-studio-26-10-released/</a></li>
-<li>Cinnamon 6.6.9: <a href="https://ubuntucinnamon.org/ubuntu-cinnamon-26-10-stonking-stingray-released/">https://ubuntucinnamon.org/ubuntu-cinnamon-26-10-stonking-stingray-released/</a></li>
-<li>Linus Sebastian abusa da computação: <a href="https://www.youtube.com/watch?v=vDmjw-c_R2k">https://www.youtube.com/watch?v=vDmjw-c_R2k</a></li>
-<li>Super Tux Kart a ferro e fogo: <a href="https://www.youtube.com/watch?v=9TxEQnkoI9U">https://www.youtube.com/watch?v=9TxEQnkoI9U</a></li>
-<li>LoCo PT: <a href="https://loco.ubuntu.com/teams/ubuntu-pt/">https://loco.ubuntu.com/teams/ubuntu-pt/</a></li>
-<li>Mastodon: <a href="https://masto.pt/@pup">https://masto.pt/@pup</a></li>
-<li>Youtube: <a href="https://youtube.com/PodcastUbuntuPortugal">https://youtube.com/PodcastUbuntuPortugal</a></li>
-</ul>
-<h3 id="atribuição-e-licenças">Atribuição e licenças</h3>
-<p>Este episódio foi produzido por Diogo Constantino, Miguel e Tiago Carrondo e editado pelo <a href="https://senhorpodcast.pt/">Senhor Podcast</a>.
-O website é produzido por Tiago Carrondo e o <a href="https://gitlab.com/podcastubuntuportugal/website">código aberto</a> está licenciado nos termos da <a href="https://gitlab.com/podcastubuntuportugal/website/main/LICENSE">Licença MIT</a>. (<a href="https://creativecommons.org/licenses/by/4.0/)">https://creativecommons.org/licenses/by/4.0/)</a>. A música do genérico é: &ldquo;Won&rsquo;t see it comin&rsquo; (Feat Aequality &amp; N&rsquo;sorte d&rsquo;autruche)&rdquo;, por Alpha Hydrae e está licenciada nos termos da <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal License</a>.
-Os separadores de péssima qualidade foram tocados ao vivo e sem rede pelo Miguel, pelo que pedimos desculpa pelos incómodos causados. Os efeitos sonoros têm os seguintes créditos: Magic Christmas by lena_orsa &ndash; <a href="https://freesound.org/s/442791/">https://freesound.org/s/442791/</a> &ndash; License: Attribution NonCommercial 4.0; Breaking news intro music by humanoide9000 &ndash; <a href="https://freesound.org/s/760770/">https://freesound.org/s/760770/</a> &ndash; License: Attribution 4.0; Protest chant FX by mondofred &ndash; <a href="https://freesound.org/s/321577/">https://freesound.org/s/321577/</a> &ndash; License: Creative Commons 0.
-A arte de episódio foi criada por encomenda pela Shizamura - artista, ilustradora e autora de BD. Podem ficar a conhecer melhor a <a href="https://ciberlandia.pt/@shizamura">Shizamura na Ciberlândia</a> e no <a href="https://sarilho.net/">seu sítio web</a>.</p>]]></description>
-      <source url="https://podcastubuntuportugal.org/feed/podcast/index.xml">Podcast Ubuntu Portugal</source>
-    </item>
-    <item>
       <title>Introducing the new Launchpad blog</title>
       <link>https://blog.launchpad.net/general/introducing-the-new-launchpad-blog/</link>
       <guid isPermaLink="true">https://blog.launchpad.net/general/introducing-the-new-launchpad-blog/</guid>
@@ -1971,175 +2129,6 @@ co-creation from them is another entirely.</p>
 <p>As a three time platinum-selling parent, a key skill is being honest about mistakes, learning from them. If you don’t accomplish this cycle, you get stuck in ruts. The longer it goes on, the more peripheral damage.</p>
 <p>This site <em>does</em> run Astro now. It took a heck of a lot of work to port my Markdown code over, and indeed was only just made possible this year inside Astro. Maybe I’ll write about it one day.</p>]]></description>
       <source url="http://feeds.feedburner.com/OliUbuntu">Oli Warner</source>
-    </item>
-    <item>
-      <title>DebConf26 – Santa Fe, Argentina</title>
-      <link>https://jonathancarter.org/2026/07/27/debconf26-santa-fe-argentina/</link>
-      <guid isPermaLink="true">https://jonathancarter.org/2026/07/27/debconf26-santa-fe-argentina/</guid>
-      <pubDate>Mon, 27 Jul 2026 20:12:18 GMT</pubDate>
-      <description><![CDATA[<p class="wp-block-paragraph">TL;DR: What a great DebConf! I managed to recharge my Debian batteries, and my talks / BoF sessions all went fine. Already looking forward to DebConf in Japan next year!</p>
-
-
-
-<h2 class="wp-block-heading">DebCamp</h2>
-
-
-
-<p class="wp-block-paragraph">The evening before DebCamp started, we had a nice bbq (we taught some locals to call it a &#8220;braai&#8221; at an organiser&#8217;s house and went for a walk around the river as the sun set. It was a very peaceful lead-in to DebCamp.</p>
-
-
-
-<figure class="wp-block-image size-full"><img fetchpriority="high" decoding="async" width="800" height="450" src="https://jonathancarter.org/files/images/bbq.jpg" alt="" class="wp-image-12057" srcset="https://jonathancarter.org/files/images/bbq.jpg 800w, https://jonathancarter.org/files/images/bbq-555x312.jpg 555w, https://jonathancarter.org/files/images/bbq-768x432.jpg 768w" sizes="(max-width: 800px) 100vw, 800px" /></figure>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="800" height="452" src="https://jonathancarter.org/files/images/dc26_blog_river.jpg" alt="" class="wp-image-12042" srcset="https://jonathancarter.org/files/images/dc26_blog_river.jpg 800w, https://jonathancarter.org/files/images/dc26_blog_river-555x314.jpg 555w, https://jonathancarter.org/files/images/dc26_blog_river-768x434.jpg 768w" sizes="(max-width: 800px) 100vw, 800px" /></figure>
-
-
-
-<ul class="wp-block-list">
-<li>I set up and sent out the call for Forky desktop artwork:
-<ul class="wp-block-list">
-<li><a href="https://lists.debian.org/msgid-search/910906f3-7ce4-4884-a49f-4b4a5975471b@debian.org">https://lists.debian.org/msgid-search/910906f3-7ce4-4884-a49f-4b4a5975471b@debian.org</a></li>
-</ul>
-</li>
-
-
-
-<li>Had many nice discussions about various Debian topics with all the Debian people around. It&#8217;s really fun being around people who are natural problem solvers who care deeply about both technical and social issues. At one point Jonas told me &#8220;Holy shit, these people are motivated!&#8221; and I appreciate that so much too!</li>
-</ul>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="576" src="https://jonathancarter.org/files/images/ltswine-1024x576.jpg" alt="" class="wp-image-12064" srcset="https://jonathancarter.org/files/images/ltswine-1024x576.jpg 1024w, https://jonathancarter.org/files/images/ltswine-555x312.jpg 555w, https://jonathancarter.org/files/images/ltswine-768x432.jpg 768w, https://jonathancarter.org/files/images/ltswine-1536x864.jpg 1536w, https://jonathancarter.org/files/images/ltswine.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-text-align-center wp-block-paragraph"><em>Debian LTS wine</em></p>
-
-
-
-<ul class="wp-block-list">
-<li>Most of my DebCamp was dedicated to preparing for my demo and main talk that followed at DebConf.</li>
-
-
-
-<li>Sadly, we had no loopy this year, I just didn&#8217;t have the time, and the people who stepped up to help last year were either overwhelmed with other issues or couldn&#8217;t make it. I&#8217;ll try to make it happen again for next year by kicking it off long before DC27.</li>
-</ul>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="640" src="https://jonathancarter.org/files/images/santafe-1024x640.jpg" alt="" class="wp-image-12059" srcset="https://jonathancarter.org/files/images/santafe-1024x640.jpg 1024w, https://jonathancarter.org/files/images/santafe-555x347.jpg 555w, https://jonathancarter.org/files/images/santafe-768x480.jpg 768w, https://jonathancarter.org/files/images/santafe.jpg 1280w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-text-align-center wp-block-paragraph"><em>View of Santa Fe city from hotel</em></p>
-
-
-
-<h2 class="wp-block-heading">DebConf</h2>
-
-
-
-<h3 class="wp-block-heading">Talk &#8211; Is it even possible to build a truly universal system installer?</h3>
-
-
-
-<p class="wp-block-paragraph">In <a href="https://debconf26.debconf.org/talks/6-is-it-even-possible-to-build-a-truly-universal-system-installer/">this talk</a> I do a very quick comparison of system installers based on my experience with them. It&#8217;s hard to directly compare all of them, since there are so many, and each have their own niche that they attempt to satisfy.</p>
-
-
-
-<p class="wp-block-paragraph">I also introduce <a href="https://salsa.debian.org/yasi-team/yasi-daemon">Yasi</a> &#8211; my attempt to answer the question of whether we could build a universal installer, which can also better cover advanced installations, automated installations and niche setups.</p>
-
-
-
-<p class="wp-block-paragraph">It&#8217;s very early days for the project, and I didn&#8217;t quite feel ready to share the code with the world, but it was nice that I did a quick demo where I could install a Debian system&#8230; and the resulting system actually booted up. *phew*.</p>
-
-
-
-<p class="wp-block-paragraph">This is also going to be my main focus for the mid-term future. I aim to have all the basic partitioning options working by the time Debian 14 (Forky) is released, and by the time Debian 15 is released, I have a long list of features that I aim to have working. So, my timeline for having something that&#8217;s generally useful is around a year from now, and in around 3 years it should be a fully fledged installer that should cover a very large amount of Debian use cases and architectures. </p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="646" src="https://jonathancarter.org/files/images/image-30-1024x646.png" alt="" class="wp-image-12048" srcset="https://jonathancarter.org/files/images/image-30-1024x646.png 1024w, https://jonathancarter.org/files/images/image-30-555x350.png 555w, https://jonathancarter.org/files/images/image-30-768x484.png 768w, https://jonathancarter.org/files/images/image-30.png 1091w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 class="wp-block-heading">Day Trip</h3>
-
-
-
-<p class="wp-block-paragraph">For the day trip, we did a tour across Santa Fe, visited <a href="https://www.museodelaconstitucion.org/">Constitución de la Nación Argentina</a>, had lunch where we tried various dishes based on local fish from the river, and then went on a boat ride on the river.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="1024" height="576" src="https://jonathancarter.org/files/images/churchbells.jpg" alt="" class="wp-image-12078" srcset="https://jonathancarter.org/files/images/churchbells.jpg 1024w, https://jonathancarter.org/files/images/churchbells-555x312.jpg 555w, https://jonathancarter.org/files/images/churchbells-768x432.jpg 768w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/image-32-1024x574.png" alt="" class="wp-image-12090" srcset="https://jonathancarter.org/files/images/image-32-1024x574.png 1024w, https://jonathancarter.org/files/images/image-32-555x311.png 555w, https://jonathancarter.org/files/images/image-32-768x431.png 768w, https://jonathancarter.org/files/images/image-32-1536x861.png 1536w, https://jonathancarter.org/files/images/image-32.png 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/image-33-1024x574.png" alt="" class="wp-image-12092" srcset="https://jonathancarter.org/files/images/image-33-1024x574.png 1024w, https://jonathancarter.org/files/images/image-33-555x311.png 555w, https://jonathancarter.org/files/images/image-33-768x431.png 768w, https://jonathancarter.org/files/images/image-33-1536x861.png 1536w, https://jonathancarter.org/files/images/image-33.png 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 class="wp-block-heading">BoF Sessions:</h3>
-
-
-
-<p class="wp-block-paragraph"><strong>Funding in Free Software Projects:</strong> I initially registered this BoF because I&#8217;m increasingly concerned about how upstreams are asking for donations in their software. I increased the scope to talk about funding in free software in general. It followed Marga&#8217;s talk about funding, which focussed more about how developers are funded in general. We didn&#8217;t dive very deep into this, but we certainly need some further discussion (and action) on this within Debian.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Debian Social Team:</strong> My most important issue for this team is a carry-over from last year, I want to set up <a href="https://pgbarman.org/">barman</a> (packaged in Debian) for live postgres syncing for our larger databases. For the smaller DBs, doing a daily dump is quite cheap. But for Matrix, it&#8217;s very expensive in terms if i/o and CPU, so it would be ideal to do less regular complete dumps and use live replication for the first line of redundancy instead.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Images Team: </strong>I wasn&#8217;t initially planning to say much during this session, I have some ideas to reduce both size and count of images, without losing any benefits, but I don&#8217;t have any work to show for that yet. I ended up talking a lot more than I anticipated, the topics covered were quite good and representative of the current state of Debian images built. I don&#8217;t have time to create a full summary, so I suggest checking the etherpad / video recording if you&#8217;re interested.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="1024" height="576" src="https://jonathancarter.org/files/images/cwstablewine.jpg" alt="" class="wp-image-12079" srcset="https://jonathancarter.org/files/images/cwstablewine.jpg 1024w, https://jonathancarter.org/files/images/cwstablewine-555x312.jpg 555w, https://jonathancarter.org/files/images/cwstablewine-768x432.jpg 768w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-text-align-center wp-block-paragraph"><em>Some more wine variety during the conference dinner</em></p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/busyhacklap-1024x574.jpg" alt="" class="wp-image-12066" srcset="https://jonathancarter.org/files/images/busyhacklap-1024x574.jpg 1024w, https://jonathancarter.org/files/images/busyhacklap-555x311.jpg 555w, https://jonathancarter.org/files/images/busyhacklap-768x431.jpg 768w, https://jonathancarter.org/files/images/busyhacklap-1536x862.jpg 1536w, https://jonathancarter.org/files/images/busyhacklap.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-text-align-center wp-block-paragraph"><em>Debianites in the main hacklab</em></p>
-
-
-
-<h3 class="wp-block-heading">Rosario</h3>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/rosario-1-1024x574.jpg" alt="" class="wp-image-12076" srcset="https://jonathancarter.org/files/images/rosario-1-1024x574.jpg 1024w, https://jonathancarter.org/files/images/rosario-1-555x311.jpg 555w, https://jonathancarter.org/files/images/rosario-1-768x431.jpg 768w, https://jonathancarter.org/files/images/rosario-1-1536x862.jpg 1536w, https://jonathancarter.org/files/images/rosario-1.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">I&#8217;m spending two days in Rosario before I head home. Exploring a bit, catching up with sleep, finishing this blog post, signing keys and exploring some ideas I made note of during DebConf.</p>
-
-
-
-<h3 class="wp-block-heading">Thank you to the DebConf26 Team!</h3>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/dc-team-1024x574.jpg" alt="" class="wp-image-12073" srcset="https://jonathancarter.org/files/images/dc-team-1024x574.jpg 1024w, https://jonathancarter.org/files/images/dc-team-555x311.jpg 555w, https://jonathancarter.org/files/images/dc-team-768x431.jpg 768w, https://jonathancarter.org/files/images/dc-team-1536x862.jpg 1536w, https://jonathancarter.org/files/images/dc-team.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">It was a little surreal not being part of any DebConf team for the first time ever, I&#8217;ve just been too focussed on getting Yasi ready for my talk (no regrets!). I hope to be more involved again next year, in the meantime, I&#8217;m very grateful to everyone who has made this happen, you did a stellar job! I hope to see many of you again next year in Japan!</p>
-<img decoding="async" src="https://analytics.jonathancarter.org/piwik.php?idsite=1&amp;rec=1&amp;url=https%3A%2F%2Fjonathancarter.org%2F2026%2F07%2F27%2Fdebconf26-santa-fe-argentina%2F&amp;action_name=DebConf26%20%26%238211%3B%20Santa%20Fe%2C%20Argentina&amp;urlref=https%3A%2F%2Fjonathancarter.org%2Ffeed%2F" style="border:0;width:0;height:0" width="0" height="0" alt="" />]]></description>
-      <source url="https://jonathancarter.org/feed">Jonathan Carter</source>
     </item>
     <item>
       <title>I was bought a new computer</title>
@@ -3700,7 +3689,7 @@ exited with 1
 
 
 
-<p class="wp-block-paragraph">Let us start of by looking at the architecture at large. So&#8230; there&#8217;s <a href="https://www.selenium.dev/">Selenium</a> which is an incredibly popular, albeit web-oriented, testing framework. Its main advantages for us are its popularity and that it sports a server-client split. This means we can leverage the existing client tooling available for Selenium without having to write anything ourselves, we only need to grow a server. The server component, called a <a href="https://www.w3.org/TR/webdriver/">WebDriver</a>, implements the actual interaction with UI elements and is generic enough to also apply to desktop applications. Indeed so thought others as well: there already exists <a href="https://appium.io">Appium</a> &#8211; it extends Selenium with more app-specific features and behaviors. Something for us to build upon. The clients meanwhile are completely separate and talk to the WebDriver over a well defined JSON REST protocol, meaning we can reuse the existing clients without having to write anything ourselves. They are available in a multitude of programming languages, and who knows maybe we&#8217;ll eventually get one for writing Selenium tests in QML 😉</p>
+<p class="wp-block-paragraph">Let us start of by looking at the architecture at large. So&#8230; there&#8217;s <a href="https://www.selenium.dev/">Selenium</a> which is an incredibly popular, albeit web-oriented, testing framework. Its main advantages for us are its popularity and that it sports a server-client split. This means we can leverage the existing client tooling available for Selenium without having to write anything ourselves, we only need to grow a server. The server component, called a <a href="https://www.w3.org/TR/webdriver/">WebDriver</a>, implements the actual interaction with UI elements and is generic enough to also apply to desktop applications. Indeed so thought others as well: there already exists <a href="https://appium.io">Appium</a> &#8211; it extends Selenium with more app-specific features and behaviors. Something for us to build upon. The clients meanwhile are completely separate and talk to the WebDriver over a well defined JSON REST protocol, meaning we can reuse the existing clients without having to write anything ourselves. They are available in a multitude of programming languages, and who knows maybe we&#8217;ll eventually get one for writing Selenium tests in QML <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f609.png" alt="😉" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
 
 
 
@@ -3731,7 +3720,7 @@ exited with 1
 <p class="wp-block-paragraph">Then we can start with writing our test. We will need some boilerplate setup logic. This is more or less the same for every test. For more details on the driver setup you may also check the <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi/-/wikis/writing-tests">wiki page.</a></p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
   def setup
     @appium_driver = Appium::Driver.new(
       {
@@ -3751,19 +3740,19 @@ exited with 1
 <p class="wp-block-paragraph">The driver will take care of starting the correct application and make sure that it is actually running correctly. Next we&#8217;ll write the actual test. Let&#8217;s test the search. The first order of business is using a tool called <a href="https://gitlab.gnome.org/GNOME/accerciser">Accerciser</a> to inspect the AT-SPI presentation of the application. For more information on how to use this tool please refer to the wiki. Using Accerciser I&#8217;ve located the search field and learned that it is called &#8216;Search&#8217;. So, let&#8217;s locate it and activate it, search for the CPU module:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
   def test_search
-    search = driver.find_element(:name, &#039;Search&#039;)
+    search = driver.find_element(:name, 'Search')
     search.click
-    search.send_keys(&#039;cpu&#039;)
+    search.send_keys('cpu')
 </pre></div>
 
 
 <p class="wp-block-paragraph">Next let us find the CPU list item and activate it:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
-    cpu = driver.find_element(:class_name, &#039;&#x5B;list item | CPU]&#039;)
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
+    cpu = driver.find_element(:class_name, '&#91;list item | CPU]')
     assert(cpu.displayed?)
     cpu.click
 </pre></div>
@@ -3772,8 +3761,8 @@ exited with 1
 <p class="wp-block-paragraph">And finally let&#8217;s assert that the page was actually activated:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
-    cpu_tab = driver.find_element(:class_name, &#039;&#x5B;page tab | CPU]&#039;)
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
+    cpu_tab = driver.find_element(:class_name, '&#91;page tab | CPU]')
     assert(cpu_tab.displayed?)
 </pre></div>
 
@@ -3781,12 +3770,12 @@ exited with 1
 <p class="wp-block-paragraph">To run the complete test we can use the run wrapper: <code>selenium-webdriver-at-spi-run ./kinfocentertest.rb</code> (mind that it needs to be +x). If all has gone well we should get a successful test.</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
 Finished in 1.345276s, 0.7433 runs/s, 1.4867 assertions/s.
 
 1 runs, 2 assertions, 0 failures, 0 errors, 0 skips
-I, &#x5B;2022-12-14T13:13:53.508516 #154338]  INFO -- : tests done
-I, &#x5B;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
+I, &#91;2022-12-14T13:13:53.508516 #154338]  INFO -- : tests done
+I, &#91;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
 </pre></div>
 
 
@@ -3794,14 +3783,14 @@ I, &#x5B;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
 
 
 
-<p class="wp-block-paragraph">Of course the work is not done. <code>selenium-webdriver-at-sp</code>i is very much still a work in progress and I&#8217;d be glad for others to help add features as they become needed. The <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi">gitlab project</a> is the place for that. ❤</p>
+<p class="wp-block-paragraph">Of course the work is not done. <code>selenium-webdriver-at-sp</code>i is very much still a work in progress and I&#8217;d be glad for others to help add features as they become needed. The <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi">gitlab project</a> is the place for that. <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/2764.png" alt="❤" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
 
 
 
 <p class="wp-block-paragraph">The complete code of the example above:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; title: ; notranslate">
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
@@ -3837,11 +3826,11 @@ class TestKInfoCenter &lt; Minitest::Test
     search.click
     search.send_keys(&#039;cpu&#039;)
 
-    cpu = driver.find_element(:class_name, &#039;&#x5B;list item | CPU]&#039;)
+    cpu = driver.find_element(:class_name, &#039;&#91;list item | CPU]&#039;)
     assert(cpu.displayed?)
     cpu.click
 
-    cpu_tab = driver.find_element(:class_name, &#039;&#x5B;page tab | CPU]&#039;)
+    cpu_tab = driver.find_element(:class_name, &#039;&#91;page tab | CPU]&#039;)
     assert(cpu_tab.displayed?)
   end
 end
@@ -5538,29 +5527,6 @@ time=&quot;2019-04-04T01:19:12Z&quot; level=info msg=&quot;Changing record.&quot
 <li><a href="https://github.com/helm/charts/tree/master/stable/external-dns#configuration">The full list of configuration details for the ExternalDNS Helm&nbsp;chart</a></li>
 </ul>]]></description>
       <source url="http://blog.andrewsomething.com/feeds/all.atom.xml">Andrew SB</source>
-    </item>
-    <item>
-      <title>Resource Scale for Fractional Scaling support in GNOME Shell 3.32</title>
-      <link>https://blog.3v1n0.net/informatica/linux/gnome-shell-fractional-scaling-in-wayland-landed/</link>
-      <guid isPermaLink="true">https://blog.3v1n0.net/informatica/linux/gnome-shell-fractional-scaling-in-wayland-landed/</guid>
-      <pubDate>Mon, 04 Mar 2019 15:17:55 GMT</pubDate>
-      <description><![CDATA[<p><a href="https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-16-30.png"><em><img class="size-medium wp-image-886 alignleft" src="https://downloads.tuxfamily.org/3v1deb/wp-media//Schermata-da-2019-03-04-15-16-30-300x169.png" alt="Fractional Scaling Test" width="300" height="169" srcset="https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-16-30-300x169.png 300w, https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-16-30-768x432.png 768w, https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-16-30-1024x576.png 1024w" sizes="(max-width: 300px) 100vw, 300px" /></em></a>The <em>fractional scaling era</em> for <strong>GNOME shell</strong> has finally arrived!</p>
-<p>The <a href="https://www.reddit.com/r/gnome/comments/aw9dgg/fractional_scaling_support_with_gnome_332/" target="_blank" rel="noopener">news</a> spread out quite quickly, once last Friday <a href="https://gitlab.gnome.org/jadahl">Jonas</a> pressed <em>the button</em> and that triggered the last-second <strong>merge</strong> for the relevant proposals we prepared for <a href="https://gitlab.gnome.org/GNOME/mutter/merge_requests/3">Mutter</a> and <a href="https://gitlab.gnome.org/GNOME/gnome-shell/merge_requests/5">GNOME Shell</a> in order to get this available for GNOME 3.32.</p>
-<p>As someone might recall, we started this work <a href="https://blog.3v1n0.net/informatica/linux/gnome-hackfest-for-fractional-scaling/">some years ago</a> (ouch!) and lead to an <a href="https://blog.3v1n0.net/informatica/linux/gnome-fractional-and-multi-monitor-scaling-hackfest-the-report/">Hackfest in Taipei,</a> but in between other work to do and priorities which caused this to be delayed a bit. While the first iteration was ready for some time now. But at every review we improved things fixing bugs (like missing scaled widgets) and optimizing some code paths, so hopefully this time helped in serving better quality :).</p>
-<p>We&#8217;ve still quite a lot of work to do (see these issues for <a href="https://gitlab.gnome.org/GNOME/mutter/issues/478">mutter</a> and <a href="https://gitlab.gnome.org/GNOME/gnome-shell/issues/1008">shell</a>) and some fixes that we have in queue already, but the main task is there. So starting from now the shell will paint all its elements properly and in good <em>visual quality</em> at any fractional scaled value, and <span style="text-decoration: underline;">independently for every <em>monitor</em></span>.</p>
-<div id="attachment_887" style="width: 660px" class="wp-caption aligncenter"><a href="https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-05-08.png"><img class="wp-image-887" src="https://downloads.tuxfamily.org/3v1deb/wp-media//Schermata-da-2019-03-04-15-05-08-1024x329.png" alt="Multi-monitor fractional scaling" width="650" height="209" srcset="https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-05-08-1024x329.png 1024w, https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-05-08-300x96.png 300w, https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-05-08-768x247.png 768w" sizes="(max-width: 650px) 100vw, 650px" /></a><p class="wp-caption-text">Monitors with different scaling values, and a window drawn in between the two</p></div>
-<p>As you might have noticed in the screenshot above, the <strong>X11</strong> apps are still not really scaled in quality, while it&#8217;s not possible for them all (like <code>xterm</code> there), we need to work for a solution that will cover the legacy applications which does support scaling, and at the same time those which doesn&#8217;t want to be scaled at all (games!).</p>
-<p>As per what said above, this feature is still considered <code>experimental</code> and then you need to enable it via:</p>
-<blockquote>
-<pre>gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"</pre>
-</blockquote>
-<p>Doing this will allow you to set more a wider set of scaling values under <strong>Control</strong> <strong>Center</strong>, display panel.</p>
-<p>For what concerns <strong>Extensions</strong>, most of them should work with no change, but not those using directly the <code>St.TextureCache</code>, as <a href="https://gitlab.gnome.org/GNOME/gnome-shell/commit/420697693b2f659fd7faccdc5c675f25494f00e0#e2ad7fe6f7e31476aee3654eb0a17bd0deb5e437" target="_blank" rel="noopener">we changed the methods signature</a> by adding a <code>resource_scale</code> parameter.<br />
-We discussed weather adding <em>another method instead</em> (as <a href="https://gitlab.gnome.org/GNOME/gobject-introspection/issues/4" target="_blank" rel="noopener">gir doesn&#8217;t support default values</a>), but since 3.32 will need anyway a rewrite of most extensions anyways, and since it&#8217;s better to have them to behave properly with resource scale since the beginning (instead of blurred contents), we decided not to do it.<br />
-So, please sync with this change (and sorry :)).</p>
-<p>Putting my <strong>Ubuntu</strong> hat now, this won&#8217;t change much things for <em>default ubuntu experience</em>, since it&#8217;s still using X11 (although I&#8217;ve something in the works for this too), but people who want to take advantage of this can easily just login using the <strong>Ubuntu on Wayland</strong> session, enable the experimental setting and profit.</p>
-<p>As final world, <strong>thanks</strong> to people who helped having this in by reviewing and testing the code.</p>]]></description>
-      <source url="http://blog.3v1n0.net/tag/planet-ubuntu/feed/">Marco Trevisan (Treviño)</source>
     </item>
     <item>
       <title>Rise and fall of libclamav</title>
@@ -7308,7 +7274,7 @@ Time: 3.031 secs</code></pre>]]></description>
 <p>The general concept was inspired by <a href="https://en.wikipedia.org/wiki/Max_%28software%29">Max/MSP</a>, but AlgAudio is intended to provide a higher-level interface. It is supposed to be used by musicians, so we do our best to make it easy to work with without any programming or mathematical skills. The building blocks usually represent a more complex operation (comparing to Max or PureData), and expose a number of parameters that can be manually configured, or controlled live via an external controller.</p>
 <p>At this stage, AlgAudio is ready to be tried out. Most core features are already implemented, so you can actually build really interesting synthesizers. However, there is still a lot to be done. Most importantly, the module collections need expansion (currently only the very basic modules are available, for example there are no audio filtering blocks available ATM), the module browser needs a better hierarchical structure, we are missing a number of parameter connecting modes, the UI needs various improvements, subpatching and polyphonic features need improvements, and we need a test framework to ensure top quality.</p>
 <p>We also believe that creating external modules should be very simple, so that third-parties can provide their own module collections. The API is not quite stable yet, but we&#8217;re getting there. This is what an example module looks like:</p>
-<pre class="brush: xml; notranslate">
+<pre class="brush: xml; title: ; notranslate">
   &lt;module id=&quot;mix3&quot; name=&quot;3ch mixer&quot;&gt;
     &lt;params&gt;
       &lt;inlet id=&quot;in1&quot;/&gt;
@@ -7327,7 +7293,7 @@ Out.ar(out, sum);
 </pre>
 <p>It&#8217;s that simple!</p>
 <p>But what if you would like to inject custom features? AlgAudio has a built-in plugin system. Each module may come with custom logic. The C++ interface allows interaction with literally any other AlgAudio component (you might even get as far as to, say, get your module to modify how other modules are displayed!). Below is the source of a simple module that sums the values of two parameters, and outputs the result as a third parameter.</p>
-<pre class="brush: cpp; notranslate">
+<pre class="brush: cpp; title: ; notranslate">
 class DataSum : public AlgAudio::Module{
   void on_param_set(std::string name, float value){
     float v  = GetParamControllerByID(&quot;input1&quot;)-&gt;Get();
@@ -7337,25 +7303,25 @@ class DataSum : public AlgAudio::Module{
 };
 </pre>
 <p>This source code should be pretty self-explanatory. Does it get much more complex? Here&#8217;s a sequencer module that outputs a hard-coded sequence:</p>
-<pre class="brush: cpp; notranslate">
+<pre class="brush: cpp; title: ; notranslate">
 class SimpleSeq : public AlgAudio::Module{
 public:
   int i = 7;
-  int seq&#x5B;8] = {60, 62, 64, 65, 64, 62, 69, 67};
+  int seq[8] = {60, 62, 64, 65, 64, 62, 69, 67};
   const  float fill = 0.8;
   void on_init(){
     step();
   }
   void step(){
     i = (i+1)%8;
-    int note = seq&#x5B;i];
+    int note = seq[i];
     float period = GetParamControllerByID(&quot;period&quot;)-&gt;Get();
     GetParamControllerByID(&quot;freq&quot;)-&gt;Set( AlgAudio::Utilities::mtof(note) );
     GetParamControllerByID(&quot;gate&quot;)-&gt;Set(1.0f);
-    timerhandles += AlgAudio::Timer::Schedule(period * fill, &#x5B;this](){
+    timerhandles += AlgAudio::Timer::Schedule(period * fill, [this](){
       GetParamControllerByID(&quot;gate&quot;)-&gt;Set(0.0f);
     });
-    timerhandles += AlgAudio::Timer::Schedule(period, &#x5B;this](){
+    timerhandles += AlgAudio::Timer::Schedule(period, [this](){
       step();
     });
   }
@@ -8742,16 +8708,6 @@ On the reliability front new systems won't be added to the infrastructure if the
 <p>I would like to recommend this person of Microsoft to have a look at the new version  of <a title="guadalinexedu.org" href="http://www.guadalinexedu.org/" target="_blank">Guadalinex Edu</a> (available in few days) and then ask him what do they think is the best for  kids? Perhaps  motivation, enthusiasm and hard work of the entire free software  community can exceed 9.5 billion invested by Microsoft. Don&#8217;t worry about kids, you must be worried about <a title="Ubuntu bug #1" href="https://bugs.launchpad.net/ubuntu/+bug/1" target="_blank">the day</a> when these children reach the professional market and the quality and freedom of the free software used at schools will have more weight than all the investment you are doing in your proprietary software.</p>
 <p>:wq</p>]]></description>
       <source url="http://antoniosanchez.wordpress.com/category/planet-ubuntu/feed/atom">Antonio Sánchez</source>
-    </item>
-    <item>
-      <title>Webling und Android</title>
-      <link>http://blog.diener.li/allgemein/webling-und-android/</link>
-      <guid isPermaLink="true">http://blog.diener.li/allgemein/webling-und-android/</guid>
-      <pubDate>Mon, 09 Nov 2009 14:27:34 GMT</pubDate>
-      <description><![CDATA[<p>Ja ich habe seit Kurzem auch so einen kleinen Alleskönner als Handy. Auch wenn ich meinen <a title="Openmoko Freerunner" href="http://wiki.openmoko.org/wiki/Neo_FreeRunner/de" target="_blank">Freerunner</a> sehr mag, auf mein neues Spielzeug ist einfach mehr Verlass. Da mein altes Handy einem Wasserschaden (kein Kommentar) zum Opfer fiel, besorgte ich mir ein <a title="HTC Hero" href="http://www.htc.com/de/product.aspx" target="_blank">HTC Hero</a> mit <a title="Google Android" href="http://www.google.ch/intl/de_ch/mobile/android/" target="_blank">Google Android</a>. Ein <a title="Apple iPhone" href="http://www.apple.com/de/iphone/" target="_blank">iPhone</a> wollte ich nicht und ich bereue es bis heute nicht. Mein kleiner Held ist nicht nur die Hälfte so teuer, sondern bringt auch alles mit was ich brauche.</p>
-<p>Nun aber zum Wesentlichen. Etwas vom dümmsten an Handys war bislang die Portierung der Kontakte auf das neue Gerät. Umso erfreuter war ich, dass es dieses Mal sehr einfach ging. Da Android nun mal von Google kommt, unterstützt es natürlich auch Synchronisation mit dem Kalender, den Mails und den Kontakten von Google. Wenn man mal die Bedenken bezüglich der &#8222;Datenkrake&#8220; Google aussen vor lässt und sich auf die funktionellen Fakten bezieht, dann ist das mehr als nur optimal. Angenommen man benutzt bereits die genannten Google Dienste bereits, muss man auf dem Android lediglich seine Kontodaten angeben und alles regelt sich von selbst.</p>
-<p>Wie einige von euch wahrscheinlich wissen, bin ich Teilhaber von <a title="uSystems GmbH" href="http://www.usystems.ch/" target="_blank">uSystems GmbH</a>, die unter anderem eine <a title="webling.ch - verwaltet deinen Verein" href="http://www.webling.ch" target="_blank">Vereinsverwaltungssoftware</a> entwickelt. Die nennt sich Webling und kann eigentlich viel mehr, aber in diesem Beispiel brauche ich sie nur als Adressverwaltung. Denn seit einiger Zeit habe ich mir eine persönliche Instanz davon unter den Nagel gerissen und brauche es um die Kontaktdaten meiner Freunde zu verwalten. So habe ich einen zentralen Ort, wo ich von überall darauf Zugriff habe. Warum ich das erwähne? Nun Webling kann Daten nicht nur Importieren, sondern auch in diversen Formaten exportieren. Hier zeigt sich wieder mal, dass gewisse simple und bereits recht alte Standards auch heute noch immer super sind. Denn Webling bietet unter anderem die Möglichkeit in eine <a title="CSV Dateiformat auf Wikipedia DE" href="http://de.wikipedia.org/wiki/CSV_%28Dateiformat%29" target="_blank">CSV-Datei</a> zu exportieren und Google wiederum diese zu importieren. Und da die Google Kontakte ja mit meinem Handy synchronisiert werden, habe ich nun sofort alle meine Kontakte auch auf meinem Handy. Und sollte ich mal einen neuen Kontakt nicht importiert haben, so kann ich jederzeit von überall über den <a title="Webling.ch - News" href="http://www.webling.ch/news.php" target="_blank">neuen</a> Webling Mobile Client auch per Handy auf alle Daten zugreifen. Sehr praktisch sag ich da nur!  <img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f642.png" alt="🙂" class="wp-smiley" style="height: 1em; max-height: 1em;" /> (Auch wenn ich natürlich etwas voreingenommen bin.)</p>]]></description>
-      <source url="http://blog.diener.li/feed">Carlos Diener - emonkey</source>
     </item>
     <item>
       <title>UDS Karmic &amp;#8211; Day One</title>
