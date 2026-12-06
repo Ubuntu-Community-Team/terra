@@ -6,9 +6,275 @@
     <description>Fresh posts from the Planet Ubuntu</description>
     <language>en</language>
     <generator>json-to-rss (GitHub Actions)</generator>
-    <lastBuildDate>Sat, 05 Dec 2026 06:42:54 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 06:30:03 GMT</lastBuildDate>
     <ttl>60</ttl>
     <atom:link href="https://ubuntu-community-team.github.io/terra//feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>My SSH Hardening Config on Debian</title>
+      <link>https://jonathancarter.org/2026/12/04/my-ssh-hardening-config-on-debian/</link>
+      <guid isPermaLink="true">https://jonathancarter.org/2026/12/04/my-ssh-hardening-config-on-debian/</guid>
+      <pubDate>Fri, 04 Dec 2026 18:32:04 GMT</pubDate>
+      <description><![CDATA[<h4 class="wp-block-heading">How SSH is vulnerable to post-quantum era attacks</h4>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;re anything like me, then you probably rely on SSH <em>a lot</em>.</p>
+
+
+
+<p class="wp-block-paragraph">If you&#8217;ve recently (since OpenSSH 10.1, circa 2022) logged into an older host or a host that only supports algorithms that may soon be broken by quantum computing, you may have seen this message:</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<pre class="wp-block-code"><code>** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html</code></pre>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">That <a href="https://www.openssh.org/pq.html">OpenSSH page</a> provides some really useful information on why this matters. In short, Quantum computers may soon be able to infer a private key based on a public key, since the classical RSA / elliptic curve algorithms are especially prone to the algorithms like <a href="https://en.wikipedia.org/wiki/Shor%27s_algorithm">Shor&#8217;s Algorithm</a>.</p>
+
+
+
+<p class="wp-block-paragraph">The horizon for the time that quantum computers are able to smash through certain types of private keys seem to creep ever closer, and because of that, bad actors are storing any encrypted data they can find, in order to decrypt it later.</p>
+
+
+
+<p class="wp-block-paragraph">This could include anything that you have communicated over a protected link. Documents, passwords, other private keys, etc.</p>
+
+
+
+<h4 class="wp-block-heading">Are things about to escalate?</h4>
+
+
+
+<p class="wp-block-paragraph">I don&#8217;t have a crystal ball, but I don&#8217;t think there&#8217;s any reason to panic. Earlier this week, the <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA published an advisory to transition to post-quantum cryptography</a>, citing AI as another potential threat. Although, it seems like there&#8217;s nothing really in either the AI world or the quantum computing world that actually poses any significant threat right now. I came across this <a href="https://emeraldbook.org/news/nov-3026-5/">Emerald Book article</a> which does a good job of explaining the current situation.</p>
+
+
+
+<h4 class="wp-block-heading">Better to deal with this now, than later</h4>
+
+
+
+<p class="wp-block-paragraph">It seems easy enough to protect against harvest-now-decrypt-later attacks, so one might as well.</p>
+
+
+
+<p class="wp-block-paragraph">I checked my SSH server using a web utility called <a href="https://www.sshaudit.com/">sshaudit.com</a> &#8211; I have a fairly vanilla SSH config, with no additional config that should weaken my security. So I was a bit surprised when I got a big red F as a result:</p>
+
+
+
+<figure class="wp-block-image size-full"><img fetchpriority="high" decoding="async" width="997" height="320" src="https://jonathancarter.org/files/images/Screenshot-From-2026-12-04-13-53-48.png" alt="" class="wp-image-12144" srcset="https://jonathancarter.org/files/images/Screenshot-From-2026-12-04-13-53-48.png 997w, https://jonathancarter.org/files/images/Screenshot-From-2026-12-04-13-53-48-555x178.png 555w, https://jonathancarter.org/files/images/Screenshot-From-2026-12-04-13-53-48-768x246.png 768w" sizes="(max-width: 997px) 100vw, 997px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Some of the reasoning behind it&#8217;s score:</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="1000" height="309" src="https://jonathancarter.org/files/images/image-34.png" alt="" class="wp-image-12146" srcset="https://jonathancarter.org/files/images/image-34.png 1000w, https://jonathancarter.org/files/images/image-34-555x171.png 555w, https://jonathancarter.org/files/images/image-34-768x237.png 768w" sizes="(max-width: 1000px) 100vw, 1000px" /></figure>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="1001" height="474" src="https://jonathancarter.org/files/images/image-35.png" alt="" class="wp-image-12147" srcset="https://jonathancarter.org/files/images/image-35.png 1001w, https://jonathancarter.org/files/images/image-35-555x263.png 555w, https://jonathancarter.org/files/images/image-35-768x364.png 768w, https://jonathancarter.org/files/images/image-35-520x245.png 520w, https://jonathancarter.org/files/images/image-35-720x340.png 720w" sizes="(max-width: 1001px) 100vw, 1001px" /></figure>
+
+
+
+<p class="wp-block-paragraph">I would take those NIST P-curve penalties with a pinch of salt, since <a href="https://www.anthropic.com/research/ecdsa-curve-origins">Anthropic did find seeds for those curves</a>, which ended up <a href="https://www.anthropic.com/research/ecdsa-curve-origins">being simple Unix time-stamps</a>. It seems a little less unlikely that the NSA was involved in choosing a seed or planting a back-door.</p>
+
+
+
+<p class="wp-block-paragraph">For my personal machines, I don&#8217;t care too much for extreme backward compatibility. I tend to use the latest Debian release (or unstable) and SSH into similar machines, so I added an SSH config that strips away most of the gunk.</p>
+
+
+
+<p class="wp-block-paragraph">Before making any changes to YOUR ssh config. Be sure to make backups, and especially if it&#8217;s a remote machine, that you have some way to get back in if you lock yourself out (rescue mode, remote KVM, temporary ssh reverse tunnel, etc). This isn&#8217;t any kind of official Debian advice, but it&#8217;s a Works For Me<img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" /> config, so please engage your own brain. You might especially have to add another host authentication algorithm, if your keys for authenticating against that host aren&#8217;t all ed25519 yet.</p>
+
+
+
+<p class="wp-block-paragraph">I created a file on my ssh host called /etc/ssh/sshd_config.d/00-hardening.conf:</p>
+
+
+
+<pre class="wp-block-code"><code># Use Ed25519 only: 
+HostKeyAlgorithms ssh-ed25519
+
+# Use hybrid post-quantum key exchange algorithms:
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+
+# Use 128-bit-or-better tags and encrypt-then-MAC:
+MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,umac-128-etm@openssh.com</code></pre>
+
+
+
+<p class="wp-block-paragraph">On my hetzner nodes deployed with their Debian image, I found that the following line wasn&#8217;t present in /etc/ssh/sshd_config, so I had to add it:</p>
+
+
+
+<pre class="wp-block-code"><code>Include /etc/ssh/sshd_config.d/*.conf</code></pre>
+
+
+
+<p class="wp-block-paragraph">I restarted sshd, <em>et voila</em>, a big green A:</p>
+
+
+
+<figure class="wp-block-image size-full"><img decoding="async" width="1004" height="324" src="https://jonathancarter.org/files/images/image-36.png" alt="" class="wp-image-12152" srcset="https://jonathancarter.org/files/images/image-36.png 1004w, https://jonathancarter.org/files/images/image-36-555x179.png 555w, https://jonathancarter.org/files/images/image-36-768x248.png 768w" sizes="(max-width: 1004px) 100vw, 1004px" /></figure>
+
+
+
+<p class="wp-block-paragraph">It deducts 5 points since I have chacha20-poly1305 enabled, which had some risks associated with it that&#8217;s already been fixed in Debian ages ago (<a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1059004">Terrapin / CVE-2023-48795 / BTS#1059004</a>), so I&#8217;m not going to remove it just to appease some online tool.</p>
+
+
+
+<h4 class="wp-block-heading">What about my website or app?</h4>
+
+
+
+<p class="wp-block-paragraph">So that&#8217;s SSH, you might also be wondering about websites and apps that use TLS.</p>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s also a website called &#8220;<a href="https://ismywebsitepostquantum.vercel.app">Is my website post-quantum?</a>&#8221; where you can enter your domain name for a quick analysis.</p>
+
+
+
+<p class="wp-block-paragraph">Modern browsers and TLS implementations are increasingly adopting <a href="https://en.wikipedia.org/wiki/ML-KEM">ML-KEM</a> for hybrid post-quantum key exchange, which prevents current known harvest-now-decrypt-later attacks.</p>
+
+
+
+<p class="wp-block-paragraph">I wrote this while struggling with the flu for more than a week, so if you find anything that looks like a hideous typo or nonsense, please let me know and I&#8217;ll fix it!</p>
+<img decoding="async" src="https://analytics.jonathancarter.org/piwik.php?idsite=1&amp;rec=1&amp;url=https%3A%2F%2Fjonathancarter.org%2F2026%2F12%2F04%2Fmy-ssh-hardening-config-on-debian%2F&amp;action_name=My%20SSH%20Hardening%20Config%20on%20Debian&amp;urlref=https%3A%2F%2Fjonathancarter.org%2Ffeed%2F" style="border:0;width:0;height:0" width="0" height="0" alt="" />]]></description>
+      <source url="https://jonathancarter.org/feed">Jonathan Carter</source>
+    </item>
+    <item>
+      <title>E391 Dinossauros Imutáveis</title>
+      <link>https://podcastubuntuportugal.org/e391/</link>
+      <guid isPermaLink="true">https://podcastubuntuportugal.org/e391/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<p>Depois de um regresso triunfal de Aveiro, de onde saiu carregado de colesterol, Diogo aborda os principais temas do momento; Ubuntu Core Desktop, Plasma com tudo em Snaps (ESCÂNDALO), gestão de inferências locais, novidades do Firefox com cantos AINDA MAIS ARREDONDADOS, criação de comunidades, assistência técnica a novos utilizadores, eventos e calendário dos centros Linux e um anúncio muito especial sobre dinossauros que vai fazer correr tinta. O Miguel disse mal dos espanhóis, precisa de e-mail mas não sabe como e ambos discutiram as broncas de segurança cibernética, frigoríficos ligados à Internet, torradeiras assassinas e muitas outras asneiras, incluindo alienar mais umas quantas comunidades, pessoas e Cylons.</p>
+<p>Já sabem: oiçam, subscrevam e partilhem!</p>
+<ul>
+<li>Centro Linux em Dezembro: <a href="https://centrolinux.pt/post/">https://centrolinux.pt/post/</a></li>
+<li>GLUA - Grupo de Linux da Universidade de Aveiro: <a href="https://glua.ua.pt/">https://glua.ua.pt/</a></li>
+<li>GLUA on Air (Ovos Moles em Aveiro): <a href="https://ciberlandia.pt/@glua/117597272588593014">https://ciberlandia.pt/@glua/117597272588593014</a></li>
+<li>Canal de tutúbaros: <a href="https://www.youtube.com/@glua.aettua">https://www.youtube.com/@glua.aettua</a></li>
+<li>DETI - Departamento de Eletrónica, Telecomunicações e Informática da Universidade de Aveiro: <a href="https://www.ua.pt/pt/deti">https://www.ua.pt/pt/deti</a></li>
+<li>Boot Repair: <a href="https://launchpad.net/~yannubuntu/+archive/ubuntu/boot-repair">https://launchpad.net/~yannubuntu/+archive/ubuntu/boot-repair</a></li>
+<li>Tutamail: <a href="https://mail.tutanota.com/">https://mail.tutanota.com/</a></li>
+<li>Protonmail: <a href="https://mail.proton.me/">https://mail.proton.me/</a></li>
+<li>Thundermail: <a href="https://www.tb.pro/">https://www.tb.pro/</a></li>
+<li>Firefox 161: <a href="https://www.firefox.com/en-US/blog/firefox-161-updates/">https://www.firefox.com/en-US/blog/firefox-161-updates/</a></li>
+<li>Inércia 2026, 4-6 de Dezembro:
+<ul>
+<li><a href="https://2026.inercia.pt/">https://2026.inercia.pt/</a></li>
+<li><a href="https://www.youtube.com/watch?v=4kPgw-MyPhw">https://www.youtube.com/watch?v=4kPgw-MyPhw</a></li>
+</ul>
+</li>
+<li>LCD Porto: <a href="https://lcdporto.org/">https://lcdporto.org/</a></li>
+<li>Ubuntu Core Desktop:
+<ul>
+<li><a href="https://discourse.ubuntu.com/t/accelerating-ubuntu-core-desktop/90547">https://discourse.ubuntu.com/t/accelerating-ubuntu-core-desktop/90547</a></li>
+<li><a href="https://www.theregister.com/os-platforms/2026/11/20/ubuntu-core-desktop-targets-2804-debut-with-default-status-in-its-sights/5310837">https://www.theregister.com/os-platforms/2026/11/20/ubuntu-core-desktop-targets-2804-debut-with-default-status-in-its-sights/5310837</a></li>
+</ul>
+</li>
+<li>Myna:
+<ul>
+<li><a href="https://github.com/canonical/myna">https://github.com/canonical/myna</a></li>
+<li><a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-myna-ai-install">https://www.omgubuntu.co.uk/2026/09/ubuntu-myna-ai-install</a></li>
+</ul>
+</li>
+<li>Gestor de Inferências (Locais ou em linha):
+<ul>
+<li><a href="https://documentation.ubuntu.com/inference-snaps/">https://documentation.ubuntu.com/inference-snaps/</a></li>
+<li><a href="https://github.com/canonical/inference">https://github.com/canonical/inference</a></li>
+<li><a href="https://snapcraft.io/inference#tab-description">https://snapcraft.io/inference#tab-description</a></li>
+<li><a href="https://addons.mozilla.org/pt-PT/firefox/addon/firefox-proton/">https://addons.mozilla.org/pt-PT/firefox/addon/firefox-proton/</a></li>
+</ul>
+</li>
+<li>Ubuntu Summit 26.10: <a href="https://www.youtube.com/watch?v=p5U_ZAoT_qw">https://www.youtube.com/watch?v=p5U_ZAoT_qw</a></li>
+<li>Viver no Fio da Navalha: <a href="https://discourse.ubuntu.com/t/how-to-enable-the-edge-archive/91771">https://discourse.ubuntu.com/t/how-to-enable-the-edge-archive/91771</a></li>
+<li>O que não tem remediation, remediated está: <a href="https://canonical.com/blog/new-edge-archive-offers-opt-in-ai-driven-security-remediation-and-backports">https://canonical.com/blog/new-edge-archive-offers-opt-in-ai-driven-security-remediation-and-backports</a></li>
+<li>A MELHOR SÉRIE DE TELEVISÃO DE SEMPRE: <a href="https://pt.wikipedia.org/wiki/Battlestar_Galactica_(2004)">https://pt.wikipedia.org/wiki/Battlestar_Galactica_(2004)</a></li>
+<li>O comandante Adama é um Ludita teimoso que é contra a IA: <a href="https://youtu.be/OPKGbg16ulU">https://youtu.be/OPKGbg16ulU</a></li>
+<li>LoCo PT: <a href="https://loco.ubuntu.com/teams/ubuntu-pt/">https://loco.ubuntu.com/teams/ubuntu-pt/</a></li>
+<li>Mastodon: <a href="https://masto.pt/@pup">https://masto.pt/@pup</a></li>
+<li>Youtube: <a href="https://youtube.com/PodcastUbuntuPortugal">https://youtube.com/PodcastUbuntuPortugal</a></li>
+</ul>
+<h3 id="atribuição-e-licenças">Atribuição e licenças</h3>
+<p>Este episódio foi produzido por Diogo Constantino, Miguel e Tiago Carrondo e editado pelo <a href="https://senhorpodcast.pt/">Senhor Podcast</a>.
+O website é produzido por Tiago Carrondo e o <a href="https://gitlab.com/podcastubuntuportugal/website">código aberto</a> está licenciado nos termos da <a href="https://gitlab.com/podcastubuntuportugal/website/main/LICENSE">Licença MIT</a>. (<a href="https://creativecommons.org/licenses/by/4.0/)">https://creativecommons.org/licenses/by/4.0/)</a>. A música do genérico é: &ldquo;Won&rsquo;t see it comin&rsquo; (Feat Aequality &amp; N&rsquo;sorte d&rsquo;autruche)&rdquo;, por Alpha Hydrae e está licenciada nos termos da <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal License</a>.
+Os separadores de péssima qualidade foram tocados ao vivo e sem rede pelo Miguel, pelo que pedimos desculpa pelos incómodos causados. Os efeitos sonoros têm os seguintes créditos: We Wish You A Merry Christmas by rhodesmas &ndash; <a href="https://freesound.org/s/322275/">https://freesound.org/s/322275/</a> &ndash; License: Attribution 4.0; Run &amp; Fall - Wooden surface by Vrymaa &ndash; <a href="https://freesound.org/s/810885/">https://freesound.org/s/810885/</a> &ndash; License: Creative Commons 0; OperationRoom_SP.wav by uniuniversal &ndash; <a href="https://freesound.org/s/631905/">https://freesound.org/s/631905/</a> &ndash; License: Attribution NonCommercial 4.0; flatline_02 by Tommy6969 &ndash; <a href="https://freesound.org/s/730279/">https://freesound.org/s/730279/</a> &ndash; License: Creative Commons 0.
+A arte para este episódio foi criada especificamente pelo Miguel, só pela graçola. Pronto, é assim, é gente com muito tempo livre&hellip;</p>]]></description>
+      <source url="https://podcastubuntuportugal.org/feed/podcast/index.xml">Podcast Ubuntu Portugal</source>
+    </item>
+    <item>
+      <title>When the clock is ticking: how vendor-backed OpenStack support put a cloud modernization effort back on track</title>
+      <link>https://ubuntu.com//blog/openstack-support-cloud-modernization</link>
+      <guid isPermaLink="true">https://ubuntu.com//blog/openstack-support-cloud-modernization</guid>
+      <pubDate>Thu, 03 Dec 2026 08:00:00 GMT</pubDate>
+      <description><![CDATA[<p>In mission-critical enterprise IT, migrations rarely fail because of the core technology – they stall when unexpected edge-cases hit under tight deadlines. Adopting open source gives enterprises independence, cost control, and architectural freedom. However, operating complex, distributed infrastructure without direct vendor backing can leave internal teams and system integrators in a difficult situation when unexpected hurdles arise.</p>
+<p>In this case study, we look at how a tier-1 European enterprise and their systems integrator faced major roadblocks during a high-stakes cloud migration – and how Canonical Support intervened as an active engineering partner to put the project back on track.</p>
+<h3 class="wp-block-heading">Navigating next-gen cloud complexities</h3>
+<p>A European manufacturer wanted to modernize their infrastructure and reduce licensing costs. </p>
+<p>Their business requires consistent reliability. Assembly lines and quality control are time-sensitive, meaning that the infrastructure supporting them needs to be efficient, resilient, and continually optimized. Plant outages halt assembly lines immediately. To support smart-factory initiatives and curb break free from proprietary virtualization costs, engineering leadership designed an on-site strategy to include edge data centers within using independent smaller clouds. Instead of relying on a distant, centralized cloud, the plan was to deploy self-contained, on-premises OpenStack “microclouds” directly inside 40 individual manufacturing plants. These microclouds provide low-latency compute and storage on the factory floor, ensuring plant operations keep running even if external network connections go down.</p>
+<p>With significant investment and executive focus, the team set a firm deadline: for the pilot to be successful, it would need to be completed by the end of the month: breaching the deadline would risk executive confidence that the solution was viable and breach the agreed tolerances set for the project </p>
+<p>To manage dozens of distributed edge environments without a massive operations team, the company selected Canonical OpenStack. The platform builds on the upstream with “charms” – Canonical’s software operators that package operational knowledge (such as configuration, upgrades, and maintenance) into automated code. This automation makes it possible to deploy and maintain complex OpenStack services consistently across multiple sites.</p>
+<p>Initial deployment went smoothly. However, onboarding real-world virtual machines triggered complex edge-case conditions that standard runbooks could not resolve. </p>
+<h3 class="wp-block-heading">The challenge: Navigating migration hurdles under deadline pressure</h3>
+<p>Every enterprise cloud pilot is designed to stress-test new architecture against real-world production demands before full-scale rollout. As the team initiated the final onboarding of legacy virtual machines, two operational hurdles emerged that required specialized technical intervention:</p>
+<ol class="wp-block-list">
+<li><strong>Internal security certificate lifecycle management</strong>: The cloud’s virtual networking layer relied on internal encrypted communication. When internal certificates reached their scheduled renewal window, an unexpected lifecycle coordination issue prevented automated renewal. This halted secure communication between core networking and compute services, temporarily stopping virtual machine migrations.</li>
+<li><strong>Database and name resolution interruption</strong>: Shortly afterward, an environmental time-synchronization discrepancy across the physical host servers triggered a failover in the underlying management database. This temporarily interrupted internal domain name resolution (DNS), causing management dashboards and API endpoints to become unreachable.</li>
+</ol>
+<p>The company’s systems integrator faced intense pressure. While skilled in administration,resolving these low-level synchronization hurdles during an active migration required the direct expertise of engineers who understood the open source technologies behind the platform. With the project escalated and leadership focused on meeting the end-of-month milestone,, Canonical Support stepped in.</p>
+<h3 class="wp-block-heading">How Canonical Support turned the tide</h3>
+<p>The customer already had a standard 24/7 support agreement with Canonical. However, the tight executive deadline required an elevated response. Rather than handling the situation through standard queue-based tickets, Canonical Support actively escalated the engagement to deliver high-touch coordination and hands-on engineering assistance.</p>
+<h4 class="wp-block-heading"><strong>1. Elevating engagement with 24/7 follow-the-sun leadership</strong></h4>
+<p>To ensure continuous progress, Canonical Support leadership initiated a “follow-the-sun” support model – shifting active troubleshooting seamlessly across time zones between Europe and Asia-Pacific so progress never paused at the end of a local workday:</p>
+<ul class="wp-block-list">
+<li><strong>Direct access to support leadership</strong>: Senior Support Managers from Canonical stepped out of administrative roles to act as dedicated points of contact and Escalation Managers. This gave the customer and systems integrator direct access to decision-makers who could cut through red tape and mobilize resources immediately.</li>
+<li><strong>Zero time lost to shift changes</strong>: In high-pressure migrations, shift handovers often waste precious hours re-explaining issues. Dedicated regional leads conducted structured technical briefings between Europe and Asia-Pacific to preserve complete context, ensuring incoming engineers could keep troubleshooting without delay.</li>
+<li><strong>Direct access to Canonical product developers</strong>: Support leadership brought in Canonical’s product engineering team to fast-track solutions rather than waiting for future product release cycles.</li>
+</ul>
+<h4 class="wp-block-heading"><strong>2. Resolving the certificate issue with a zero-downtime workaround</strong></h4>
+<p>To solve the certificate renewal issue, Canonical’s software maintainers began preparing an official platform update. However, packaging and testing it would take more time than the migration deadline allowed, and rebuilding the cloud from scratch was not an option.</p>
+<p>Canonical Support engineers engineered a non-disruptive, live workaround:</p>
+<ul class="wp-block-list">
+<li>They manually refreshed the internal certificates and adjusted validity timestamps across the environment.</li>
+<li>This immediately re-established encrypted communication between networking and compute services, allowing virtual machine migrations to resume without downtime.</li>
+</ul>
+<h4 class="wp-block-heading"><strong>3. Resolving the database and DNS interruption</strong></h4>
+<p>To resolve the second issue – where server time drift disrupted the management database and internal DNS – Canonical’s support engineers launched live troubleshooting sessions with the customer and partner teams:</p>
+<ul class="wp-block-list">
+<li>Support systematically re-synchronized the database cluster and restored primary nodes.</li>
+<li>They cleanly restarted management services to bring internal DNS resolution and web consoles back online with zero data loss.</li>
+</ul>
+<h4 class="wp-block-heading"><strong>4. Securing the future with field engineering</strong></h4>
+<p>Once the environment was stable and the migration was back on track, Canonical brought in Field Engineering specialists. They worked alongside the customer and partner to review the architecture, validate configuration boundaries, and ensure the platform is robust for future multi-plant rollouts.</p>
+<h3 class="wp-block-heading">The outcome: from late to ahead of schedule</h3>
+<p>By resolving the blocking issues through live workarounds, the migration pipeline reopened.</p>
+<ul class="wp-block-list">
+<li><strong>Five days ahead of schedule: </strong>On September 25 – five days before the September 30 deadline – the team confirmed target virtual machines ran smoothly on OpenStack.</li>
+<li><strong>From escalation to next-phase positioning: </strong>Completing the PoC and restoring platform stability proved the viability of the architecture and put the team in a strong position to advance into the next phase, with discussions now underway to address product and architectural requirements for future multi-site deployment.</li>
+<li><strong>Post-migration hardening: </strong>After securing the migration window, Canonical performed scheduled maintenance to upgrade clusters to stable upstream releases and integrate permanent platform updates.</li>
+</ul>
+<h3 class="wp-block-heading">Conclusion: Migrate to open source with confidence</h3>
+<p>For enterprises migrating off proprietary virtualization, open source delivers unmatched flexibility, sovereignty, and cost control. But as this deployment demonstrates, the real key to navigating mission-critical migrations is having vendor-backed engineering by your side, bridging the gap between systems integrators and upstream software maintainers so that unexpected technical hurdles never derail business goals.</p>
+<h3 class="wp-block-heading">Ready to modernize your cloud infrastructure with confidence?</h3>
+<p>Whether you are planning a migration from legacy hypervisors or scaling edge microclouds across global facilities, you don’t have to navigate open source alone.</p>
+<p><a href="https://ubuntu.com/support"><strong>Learn more about Canonical OpenStack Support →</strong><br/></a><em>Learn how Ubuntu Pro and 24/7 Canonical Support provide enterprise reliability and technical backing for mission-critical infrastructure.</em></p>
+<p></p>]]></description>
+      <source url="https://ubuntu.com/blog/feed/">Ubuntu Blog</source>
+    </item>
     <item>
       <title>Announcing Incus 7.7</title>
       <link>https://stgraber.org/2026/11/30/announcing-incus-7-7/</link>
@@ -960,55 +1226,6 @@ Varlink implementation with incredible ergonomics.</p>]]></description>
   <source src="https://nobuto-m.github.io/post/2026/google-meet-call-control-webhid-works-with-chromium-snap/google-meet-call-control-snap-chromium.mp4" type="video/mp4">
 </video>]]></description>
       <source url="https://nobuto-m.github.io/tag/planet-ubuntu/index.xml">Nobuto Murata</source>
-    </item>
-    <item>
-      <title>E390 Bili-Bili Com Dobby No Deti</title>
-      <link>https://podcastubuntuportugal.org/e390/</link>
-      <guid isPermaLink="true">https://podcastubuntuportugal.org/e390/</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[<p>É um trabalho duro, mas alguém tem de o fazer: o Diogo vai comer ovos moles. Discutimos as novidades dos sabores de Ubuntu - Edubuntu, Ubuntu Studio, Kubuntu e ainda os ambientes gráficos Cinnamon, Lomiri, Unity, o regresso do Mate&hellip; O Miguel continua a gastar dinheiro colando antenas de rádio com fita-cola para se juntar a novas comunidades livres e vai matando ratos uns atrás dos outros, sem piedade. Entretanto, começámos uma campanha de solidariedade para o Natal: ajudem-no a decidir se deve optar por Ubuntu 26.04 com Gnome, Debian com Plasma ou até, sei lá, Lomiri ou Raspberry Pi OS agora disponível para 64 bit! Percorremos todas as notícias sobre os blogues  e wiki da Canonical, demos a volta à agenda de eventos, aprender com o Terminal pode ser divertido (não, a sério!), rimos muito com a Nvidia e com a Microslop e ainda perorámos sobre GPS, sistemas de navegação inercial&hellip;e Super Tux Kart!</p>
-<p>Já sabem: oiçam, subscrevam e partilhem!</p>
-<ul>
-<li>Meshtastic: <a href="https://meshtastic.pt">https://meshtastic.pt</a></li>
-<li>Seeed Studio XIAO Esp32S3: <a href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html">https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html</a></li>
-<li>Indra: <a href="https://open-store.io/app/indra.projectmoon/">https://open-store.io/app/indra.projectmoon/</a></li>
-<li>Open Store do UBuntu Touch: <a href="https://open-store.io/">https://open-store.io/</a></li>
-<li>Centro Linux em Outubro: <a href="https://centrolinux.pt/post/2026-outubro-lx/">https://centrolinux.pt/post/2026-outubro-lx/</a></li>
-<li>Slimbook One: <a href="https://slimbook.com/en/one">https://slimbook.com/en/one</a></li>
-<li>Rally DaCarlos: <a href="https://rallydacarlos.pt/">https://rallydacarlos.pt/</a></li>
-<li>UbPorts: <a href="https://ubports.com">https://ubports.com</a></li>
-<li>GLUA - Grupo de Linux da Universidade de Aveiro: <a href="https://glua.ua.pt/">https://glua.ua.pt/</a></li>
-<li>GLUA on Air (Ovos Moles em Aveiro): <a href="https://ciberlandia.pt/@glua/117597272588593014">https://ciberlandia.pt/@glua/117597272588593014</a></li>
-<li>DETI - Departamento de Eletrónica, Telecomunicações e Informática da Universidade de Aveiro: <a href="https://www.ua.pt/pt/deti">https://www.ua.pt/pt/deti</a></li>
-<li>Bilibili: <a href="https://bilibili.com">https://bilibili.com</a></li>
-<li>Myna:
-<ul>
-<li><a href="https://github.com/canonical/myna">https://github.com/canonical/myna</a></li>
-<li><a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-myna-ai-install">https://www.omgubuntu.co.uk/2026/09/ubuntu-myna-ai-install</a></li>
-</ul>
-</li>
-<li>Terminal Fun, o terminal pode ser divertido! - <a href="https://snapcraft.io/terminal-fun">https://snapcraft.io/terminal-fun</a></li>
-<li>Blogues e Wikis Renovados: <a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-wiki-redesign">https://www.omgubuntu.co.uk/2026/09/ubuntu-wiki-redesign</a></li>
-<li>Encher memória à bruta e desatar a matar processos: <a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-memory-oomd-changes">https://www.omgubuntu.co.uk/2026/09/ubuntu-memory-oomd-changes</a></li>
-<li>O Mate está de volta: <a href="https://ubuntu-mate.org/blog/ubuntu-mate-stonking-stingray-release-notes/">https://ubuntu-mate.org/blog/ubuntu-mate-stonking-stingray-release-notes/</a></li>
-<li>Lomiri e Unity já são amiguinhos: <a href="https://ubuntuunity.org/posts/ubuntu-unity-2610-release-notes/">https://ubuntuunity.org/posts/ubuntu-unity-2610-release-notes/</a></li>
-<li>Kubuntu tem Plasma fresquinho: <a href="https://kubuntu.org/news/kubuntu-26-10-release-notes/">https://kubuntu.org/news/kubuntu-26-10-release-notes/</a></li>
-<li>Janelas a imitar o Janelas? - <a href="https://www.omgubuntu.co.uk/2026/09/ubuntu-2610-tiling">https://www.omgubuntu.co.uk/2026/09/ubuntu-2610-tiling</a></li>
-<li>Edubuntu no Raspberry Pi! - <a href="https://www.edubuntu.org/news.html#2026-10-edubuntu-26-10-released">https://www.edubuntu.org/news.html#2026-10-edubuntu-26-10-released</a></li>
-<li>Ubuntu Studio todo kitado: <a href="https://ubuntustudio.org/2026/10/ubuntu-studio-26-10-released/">https://ubuntustudio.org/2026/10/ubuntu-studio-26-10-released/</a></li>
-<li>Cinnamon 6.6.9: <a href="https://ubuntucinnamon.org/ubuntu-cinnamon-26-10-stonking-stingray-released/">https://ubuntucinnamon.org/ubuntu-cinnamon-26-10-stonking-stingray-released/</a></li>
-<li>Linus Sebastian abusa da computação: <a href="https://www.youtube.com/watch?v=vDmjw-c_R2k">https://www.youtube.com/watch?v=vDmjw-c_R2k</a></li>
-<li>Super Tux Kart a ferro e fogo: <a href="https://www.youtube.com/watch?v=9TxEQnkoI9U">https://www.youtube.com/watch?v=9TxEQnkoI9U</a></li>
-<li>LoCo PT: <a href="https://loco.ubuntu.com/teams/ubuntu-pt/">https://loco.ubuntu.com/teams/ubuntu-pt/</a></li>
-<li>Mastodon: <a href="https://masto.pt/@pup">https://masto.pt/@pup</a></li>
-<li>Youtube: <a href="https://youtube.com/PodcastUbuntuPortugal">https://youtube.com/PodcastUbuntuPortugal</a></li>
-</ul>
-<h3 id="atribuição-e-licenças">Atribuição e licenças</h3>
-<p>Este episódio foi produzido por Diogo Constantino, Miguel e Tiago Carrondo e editado pelo <a href="https://senhorpodcast.pt/">Senhor Podcast</a>.
-O website é produzido por Tiago Carrondo e o <a href="https://gitlab.com/podcastubuntuportugal/website">código aberto</a> está licenciado nos termos da <a href="https://gitlab.com/podcastubuntuportugal/website/main/LICENSE">Licença MIT</a>. (<a href="https://creativecommons.org/licenses/by/4.0/)">https://creativecommons.org/licenses/by/4.0/)</a>. A música do genérico é: &ldquo;Won&rsquo;t see it comin&rsquo; (Feat Aequality &amp; N&rsquo;sorte d&rsquo;autruche)&rdquo;, por Alpha Hydrae e está licenciada nos termos da <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal License</a>.
-Os separadores de péssima qualidade foram tocados ao vivo e sem rede pelo Miguel, pelo que pedimos desculpa pelos incómodos causados. Os efeitos sonoros têm os seguintes créditos: Magic Christmas by lena_orsa &ndash; <a href="https://freesound.org/s/442791/">https://freesound.org/s/442791/</a> &ndash; License: Attribution NonCommercial 4.0; Breaking news intro music by humanoide9000 &ndash; <a href="https://freesound.org/s/760770/">https://freesound.org/s/760770/</a> &ndash; License: Attribution 4.0; Protest chant FX by mondofred &ndash; <a href="https://freesound.org/s/321577/">https://freesound.org/s/321577/</a> &ndash; License: Creative Commons 0.
-A arte de episódio foi criada por encomenda pela Shizamura - artista, ilustradora e autora de BD. Podem ficar a conhecer melhor a <a href="https://ciberlandia.pt/@shizamura">Shizamura na Ciberlândia</a> e no <a href="https://sarilho.net/">seu sítio web</a>.</p>]]></description>
-      <source url="https://podcastubuntuportugal.org/feed/podcast/index.xml">Podcast Ubuntu Portugal</source>
     </item>
     <item>
       <title>Ohme knows when I’m in. Its “never sell” promise is out</title>
@@ -1975,175 +2192,6 @@ co-creation from them is another entirely.</p>
       <source url="http://feeds.feedburner.com/OliUbuntu">Oli Warner</source>
     </item>
     <item>
-      <title>DebConf26 – Santa Fe, Argentina</title>
-      <link>https://jonathancarter.org/2026/07/27/debconf26-santa-fe-argentina/</link>
-      <guid isPermaLink="true">https://jonathancarter.org/2026/07/27/debconf26-santa-fe-argentina/</guid>
-      <pubDate>Mon, 27 Jul 2026 20:12:18 GMT</pubDate>
-      <description><![CDATA[<p class="wp-block-paragraph">TL;DR: What a great DebConf! I managed to recharge my Debian batteries, and my talks / BoF sessions all went fine. Already looking forward to DebConf in Japan next year!</p>
-
-
-
-<h2 class="wp-block-heading">DebCamp</h2>
-
-
-
-<p class="wp-block-paragraph">The evening before DebCamp started, we had a nice bbq (we taught some locals to call it a &#8220;braai&#8221; at an organiser&#8217;s house and went for a walk around the river as the sun set. It was a very peaceful lead-in to DebCamp.</p>
-
-
-
-<figure class="wp-block-image size-full"><img fetchpriority="high" decoding="async" width="800" height="450" src="https://jonathancarter.org/files/images/bbq.jpg" alt="" class="wp-image-12057" srcset="https://jonathancarter.org/files/images/bbq.jpg 800w, https://jonathancarter.org/files/images/bbq-555x312.jpg 555w, https://jonathancarter.org/files/images/bbq-768x432.jpg 768w" sizes="(max-width: 800px) 100vw, 800px" /></figure>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="800" height="452" src="https://jonathancarter.org/files/images/dc26_blog_river.jpg" alt="" class="wp-image-12042" srcset="https://jonathancarter.org/files/images/dc26_blog_river.jpg 800w, https://jonathancarter.org/files/images/dc26_blog_river-555x314.jpg 555w, https://jonathancarter.org/files/images/dc26_blog_river-768x434.jpg 768w" sizes="(max-width: 800px) 100vw, 800px" /></figure>
-
-
-
-<ul class="wp-block-list">
-<li>I set up and sent out the call for Forky desktop artwork:
-<ul class="wp-block-list">
-<li><a href="https://lists.debian.org/msgid-search/910906f3-7ce4-4884-a49f-4b4a5975471b@debian.org">https://lists.debian.org/msgid-search/910906f3-7ce4-4884-a49f-4b4a5975471b@debian.org</a></li>
-</ul>
-</li>
-
-
-
-<li>Had many nice discussions about various Debian topics with all the Debian people around. It&#8217;s really fun being around people who are natural problem solvers who care deeply about both technical and social issues. At one point Jonas told me &#8220;Holy shit, these people are motivated!&#8221; and I appreciate that so much too!</li>
-</ul>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="576" src="https://jonathancarter.org/files/images/ltswine-1024x576.jpg" alt="" class="wp-image-12064" srcset="https://jonathancarter.org/files/images/ltswine-1024x576.jpg 1024w, https://jonathancarter.org/files/images/ltswine-555x312.jpg 555w, https://jonathancarter.org/files/images/ltswine-768x432.jpg 768w, https://jonathancarter.org/files/images/ltswine-1536x864.jpg 1536w, https://jonathancarter.org/files/images/ltswine.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-text-align-center wp-block-paragraph"><em>Debian LTS wine</em></p>
-
-
-
-<ul class="wp-block-list">
-<li>Most of my DebCamp was dedicated to preparing for my demo and main talk that followed at DebConf.</li>
-
-
-
-<li>Sadly, we had no loopy this year, I just didn&#8217;t have the time, and the people who stepped up to help last year were either overwhelmed with other issues or couldn&#8217;t make it. I&#8217;ll try to make it happen again for next year by kicking it off long before DC27.</li>
-</ul>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="640" src="https://jonathancarter.org/files/images/santafe-1024x640.jpg" alt="" class="wp-image-12059" srcset="https://jonathancarter.org/files/images/santafe-1024x640.jpg 1024w, https://jonathancarter.org/files/images/santafe-555x347.jpg 555w, https://jonathancarter.org/files/images/santafe-768x480.jpg 768w, https://jonathancarter.org/files/images/santafe.jpg 1280w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-text-align-center wp-block-paragraph"><em>View of Santa Fe city from hotel</em></p>
-
-
-
-<h2 class="wp-block-heading">DebConf</h2>
-
-
-
-<h3 class="wp-block-heading">Talk &#8211; Is it even possible to build a truly universal system installer?</h3>
-
-
-
-<p class="wp-block-paragraph">In <a href="https://debconf26.debconf.org/talks/6-is-it-even-possible-to-build-a-truly-universal-system-installer/">this talk</a> I do a very quick comparison of system installers based on my experience with them. It&#8217;s hard to directly compare all of them, since there are so many, and each have their own niche that they attempt to satisfy.</p>
-
-
-
-<p class="wp-block-paragraph">I also introduce <a href="https://salsa.debian.org/yasi-team/yasi-daemon">Yasi</a> &#8211; my attempt to answer the question of whether we could build a universal installer, which can also better cover advanced installations, automated installations and niche setups.</p>
-
-
-
-<p class="wp-block-paragraph">It&#8217;s very early days for the project, and I didn&#8217;t quite feel ready to share the code with the world, but it was nice that I did a quick demo where I could install a Debian system&#8230; and the resulting system actually booted up. *phew*.</p>
-
-
-
-<p class="wp-block-paragraph">This is also going to be my main focus for the mid-term future. I aim to have all the basic partitioning options working by the time Debian 14 (Forky) is released, and by the time Debian 15 is released, I have a long list of features that I aim to have working. So, my timeline for having something that&#8217;s generally useful is around a year from now, and in around 3 years it should be a fully fledged installer that should cover a very large amount of Debian use cases and architectures. </p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="646" src="https://jonathancarter.org/files/images/image-30-1024x646.png" alt="" class="wp-image-12048" srcset="https://jonathancarter.org/files/images/image-30-1024x646.png 1024w, https://jonathancarter.org/files/images/image-30-555x350.png 555w, https://jonathancarter.org/files/images/image-30-768x484.png 768w, https://jonathancarter.org/files/images/image-30.png 1091w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 class="wp-block-heading">Day Trip</h3>
-
-
-
-<p class="wp-block-paragraph">For the day trip, we did a tour across Santa Fe, visited <a href="https://www.museodelaconstitucion.org/">Constitución de la Nación Argentina</a>, had lunch where we tried various dishes based on local fish from the river, and then went on a boat ride on the river.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="1024" height="576" src="https://jonathancarter.org/files/images/churchbells.jpg" alt="" class="wp-image-12078" srcset="https://jonathancarter.org/files/images/churchbells.jpg 1024w, https://jonathancarter.org/files/images/churchbells-555x312.jpg 555w, https://jonathancarter.org/files/images/churchbells-768x432.jpg 768w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/image-32-1024x574.png" alt="" class="wp-image-12090" srcset="https://jonathancarter.org/files/images/image-32-1024x574.png 1024w, https://jonathancarter.org/files/images/image-32-555x311.png 555w, https://jonathancarter.org/files/images/image-32-768x431.png 768w, https://jonathancarter.org/files/images/image-32-1536x861.png 1536w, https://jonathancarter.org/files/images/image-32.png 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/image-33-1024x574.png" alt="" class="wp-image-12092" srcset="https://jonathancarter.org/files/images/image-33-1024x574.png 1024w, https://jonathancarter.org/files/images/image-33-555x311.png 555w, https://jonathancarter.org/files/images/image-33-768x431.png 768w, https://jonathancarter.org/files/images/image-33-1536x861.png 1536w, https://jonathancarter.org/files/images/image-33.png 1600w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<h3 class="wp-block-heading">BoF Sessions:</h3>
-
-
-
-<p class="wp-block-paragraph"><strong>Funding in Free Software Projects:</strong> I initially registered this BoF because I&#8217;m increasingly concerned about how upstreams are asking for donations in their software. I increased the scope to talk about funding in free software in general. It followed Marga&#8217;s talk about funding, which focussed more about how developers are funded in general. We didn&#8217;t dive very deep into this, but we certainly need some further discussion (and action) on this within Debian.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Debian Social Team:</strong> My most important issue for this team is a carry-over from last year, I want to set up <a href="https://pgbarman.org/">barman</a> (packaged in Debian) for live postgres syncing for our larger databases. For the smaller DBs, doing a daily dump is quite cheap. But for Matrix, it&#8217;s very expensive in terms if i/o and CPU, so it would be ideal to do less regular complete dumps and use live replication for the first line of redundancy instead.</p>
-
-
-
-<p class="wp-block-paragraph"><strong>Images Team: </strong>I wasn&#8217;t initially planning to say much during this session, I have some ideas to reduce both size and count of images, without losing any benefits, but I don&#8217;t have any work to show for that yet. I ended up talking a lot more than I anticipated, the topics covered were quite good and representative of the current state of Debian images built. I don&#8217;t have time to create a full summary, so I suggest checking the etherpad / video recording if you&#8217;re interested.</p>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="1024" height="576" src="https://jonathancarter.org/files/images/cwstablewine.jpg" alt="" class="wp-image-12079" srcset="https://jonathancarter.org/files/images/cwstablewine.jpg 1024w, https://jonathancarter.org/files/images/cwstablewine-555x312.jpg 555w, https://jonathancarter.org/files/images/cwstablewine-768x432.jpg 768w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-text-align-center wp-block-paragraph"><em>Some more wine variety during the conference dinner</em></p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/busyhacklap-1024x574.jpg" alt="" class="wp-image-12066" srcset="https://jonathancarter.org/files/images/busyhacklap-1024x574.jpg 1024w, https://jonathancarter.org/files/images/busyhacklap-555x311.jpg 555w, https://jonathancarter.org/files/images/busyhacklap-768x431.jpg 768w, https://jonathancarter.org/files/images/busyhacklap-1536x862.jpg 1536w, https://jonathancarter.org/files/images/busyhacklap.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="has-text-align-center wp-block-paragraph"><em>Debianites in the main hacklab</em></p>
-
-
-
-<h3 class="wp-block-heading">Rosario</h3>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/rosario-1-1024x574.jpg" alt="" class="wp-image-12076" srcset="https://jonathancarter.org/files/images/rosario-1-1024x574.jpg 1024w, https://jonathancarter.org/files/images/rosario-1-555x311.jpg 555w, https://jonathancarter.org/files/images/rosario-1-768x431.jpg 768w, https://jonathancarter.org/files/images/rosario-1-1536x862.jpg 1536w, https://jonathancarter.org/files/images/rosario-1.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">I&#8217;m spending two days in Rosario before I head home. Exploring a bit, catching up with sleep, finishing this blog post, signing keys and exploring some ideas I made note of during DebConf.</p>
-
-
-
-<h3 class="wp-block-heading">Thank you to the DebConf26 Team!</h3>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="574" src="https://jonathancarter.org/files/images/dc-team-1024x574.jpg" alt="" class="wp-image-12073" srcset="https://jonathancarter.org/files/images/dc-team-1024x574.jpg 1024w, https://jonathancarter.org/files/images/dc-team-555x311.jpg 555w, https://jonathancarter.org/files/images/dc-team-768x431.jpg 768w, https://jonathancarter.org/files/images/dc-team-1536x862.jpg 1536w, https://jonathancarter.org/files/images/dc-team.jpg 1920w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
-
-
-
-<p class="wp-block-paragraph">It was a little surreal not being part of any DebConf team for the first time ever, I&#8217;ve just been too focussed on getting Yasi ready for my talk (no regrets!). I hope to be more involved again next year, in the meantime, I&#8217;m very grateful to everyone who has made this happen, you did a stellar job! I hope to see many of you again next year in Japan!</p>
-<img decoding="async" src="https://analytics.jonathancarter.org/piwik.php?idsite=1&amp;rec=1&amp;url=https%3A%2F%2Fjonathancarter.org%2F2026%2F07%2F27%2Fdebconf26-santa-fe-argentina%2F&amp;action_name=DebConf26%20%26%238211%3B%20Santa%20Fe%2C%20Argentina&amp;urlref=https%3A%2F%2Fjonathancarter.org%2Ffeed%2F" style="border:0;width:0;height:0" width="0" height="0" alt="" />]]></description>
-      <source url="https://jonathancarter.org/feed">Jonathan Carter</source>
-    </item>
-    <item>
       <title>I was bought a new computer</title>
       <link>https://www.kryogenix.org/days/2026/07/24/i-was-bought-a-new-computer/</link>
       <guid isPermaLink="true">https://www.kryogenix.org/days/2026/07/24/i-was-bought-a-new-computer/</guid>
@@ -2779,140 +2827,6 @@ ubuntu@security-sshkeysignpwn:~/ssh-keysign-pwn$ </code></pre>
       <source url="https://steveire.wordpress.com/feed/?mrss=off">Stephen Kelly</source>
     </item>
     <item>
-      <title>Free software activity in November 2025</title>
-      <link>https://www.chiark.greenend.org.uk/~cjwatson/blog/activity-2025-11.html</link>
-      <guid isPermaLink="true">https://www.chiark.greenend.org.uk/~cjwatson/blog/activity-2025-11.html</guid>
-      <pubDate>Thu, 04 Dec 2025 17:55:59 GMT</pubDate>
-      <description><![CDATA[<p>My Debian contributions this month were all
-<a href="https://www.freexian.com/about/debian-contributions/">sponsored</a> by
-Freexian.  I had a bit less time than usual, because Freexian collaborators
-gathered in Marseille this month for our yearly sprint, doing some planning
-for next&nbsp;year.</p>
-<p>You can also support my work directly via
-<a href="https://liberapay.com/cjwatson">Liberapay</a> or <a href="https://github.com/sponsors/cjwatson">GitHub
-Sponsors</a>.</p>
-<h2>OpenSSH</h2>
-<p>I began preparing for the second stage of the <a href="https://lists.debian.org/debian-devel/2024/04/msg00044.html"><span class="caps">GSS</span>-<span class="caps">API</span> key exchange package
-split</a> (some
-details have changed since that message).  It seems that we&#8217;ll need to wait
-until Ubuntu 26.04 <span class="caps">LTS</span> has been released, but that&#8217;s close enough that it&#8217;s
-worth making sure we&#8217;re ready.  This month I just did some packaging
-cleanups that would otherwise have been annoying to copy, such as removing
-support for direct upgrades from pre-bookworm.  I&#8217;m considering some other
-package rearrangements to make the split easier to manage, but haven&#8217;t made
-any decisions here&nbsp;yet.</p>
-<p>This also led me to start on a long-overdue bug triage pass, mainly
-consisting of applying usertags to lots of our open bugs to sort them by
-which program they apply to, and also closing a few that have been fixed,
-since some bugs will eventually need to be reassigned to <span class="caps">GSS</span>-<span class="caps">API</span> packages
-and it would be helpful to make them easier to find.  At the time of
-writing, about 30% of the bug list remains to be categorized this&nbsp;way.</p>
-<h2>Python&nbsp;packaging</h2>
-<p>I upgraded these packages to new upstream&nbsp;versions:</p>
-<ul>
-<li>aioftp</li>
-<li>basemap (fixing <a href="https://bugs.debian.org/1119728">Cython 3.1
-  compatibility</a>)</li>
-<li>billiard</li>
-<li>black</li>
-<li>django-phonenumber-field</li>
-<li>flask-security</li>
-<li>flufl.i18n</li>
-<li>langtable</li>
-<li>mariadb-connector-python</li>
-<li>peewee (fixing <a href="https://bugs.debian.org/1119757">Cython 3.1
-  compatibility</a>)</li>
-<li>pydantic</li>
-<li>pydantic-core</li>
-<li>pydantic-settings</li>
-<li>pylsqpack</li>
-<li>pymongo</li>
-<li>pymssql</li>
-<li>pyodbc</li>
-<li>python-auditwheel (<a href="https://github.com/pypa/auditwheel/pull/640">contributed follow-up fix
-  upstream</a>)</li>
-<li>python-avro</li>
-<li>python-bleach</li>
-<li>python-btrees</li>
-<li>python-certifi</li>
-<li>python-charset-normalizer</li>
-<li>python-colorlog</li>
-<li>python-django-channels</li>
-<li>python-django-constance</li>
-<li>python-django-contact-form</li>
-<li>python-django-hashids</li>
-<li>python-djvulibre (fixing <a href="https://bugs.debian.org/1119766">Cython 3.1
-  compatibility</a>)</li>
-<li>python-evalidate</li>
-<li>python-legacy-cgi</li>
-<li>python-openstep-plist (fixing <a href="https://bugs.debian.org/1119767">Cython 3.1
-  compatibility</a>)</li>
-<li>python-pytest-run-parallel</li>
-<li>python-pytokens</li>
-<li>python-tblib</li>
-<li>python-webargs</li>
-<li>pyupgrade</li>
-<li>sqlfluff</li>
-<li>trove-classifiers</li>
-<li>ttconv</li>
-<li>wcwidth</li>
-<li>zope.hookable</li>
-<li>zope.i18nmessageid (removing <a href="https://bugs.debian.org/1084014">run-time dependency on
-  setuptools</a>)</li>
-<li>zope.interface</li>
-<li>zope.proxy</li>
-<li>zope.security (removing <a href="https://bugs.debian.org/1084018">run-time dependency on
-  setuptools</a>)</li>
-<li>zope.sqlalchemy</li>
-</ul>
-<p>I packaged <a href="https://bugs.debian.org/1120507">django-pgtransaction</a> and
-backported it to trixie, since we plan to use it in Debusine; and I adopted
-python-certifi for the Python&nbsp;team.</p>
-<p>I fixed or helped to fix several other build/test&nbsp;failures:</p>
-<ul>
-<li><a href="https://bugs.debian.org/1119744">kivy</a></li>
-<li><a href="https://bugs.debian.org/1120242">mypy</a></li>
-<li><a href="https://bugs.debian.org/1114284">pytest-mypy-testing</a> (<a href="https://github.com/davidfritzsche/pytest-mypy-testing/pull/57">contributed
-  upstream</a>)</li>
-<li><a href="https://salsa.debian.org/python-team/packages/python-cytoolz/-/commit/52856c4c1d1bc9fab0241e4c1b0d20d75bdaa99a">python-cytoolz</a></li>
-<li><a href="https://bugs.debian.org/1120725">python-discord</a></li>
-<li><a href="https://bugs.debian.org/1120469">python-ncls</a>, fixing some failures in&nbsp;pyranges</li>
-<li><a href="https://bugs.debian.org/1121095">pyxdg</a></li>
-<li><a href="https://bugs.debian.org/1114415">traitlets</a></li>
-<li><a href="https://bugs.debian.org/1120228">twine</a></li>
-</ul>
-<p>I fixed a couple of other&nbsp;bugs:</p>
-<ul>
-<li><a href="https://bugs.debian.org/1119801">pmix: B-D on python3-all-dev, but not built for all supported Python3&nbsp;versions</a></li>
-<li><a href="https://bugs.debian.org/1064621">python-certifi: Package not compatible with&nbsp;multiarch</a></li>
-</ul>
-<h2>Other bits and&nbsp;pieces</h2>
-<ul>
-<li><a href="https://bugs.debian.org/1087524">cdebconf: Move to&nbsp;/usr/lib/apt/apt-extracttemplates</a></li>
-<li><a href="https://salsa.debian.org/debian/devscripts/-/merge_requests/588">devscripts: Restore dpkg-dev&nbsp;dependency</a></li>
-<li><a href="https://bugs.debian.org/1121577">groff: Missing information about some utilities in the &#8220;contrib&#8221;&nbsp;directory</a></li>
-</ul>
-<h2>Code&nbsp;reviews</h2>
-<ul>
-<li><a href="https://bugs.debian.org/1119914">base-passwd: French translation</a> (merged
-  and&nbsp;uploaded)</li>
-<li><a href="https://salsa.debian.org/installer-team/cdebconf/-/merge_requests/23">cdebconf: Consider using the standard dh sequence in
-  d/rules</a>
-  (merged and&nbsp;uploaded)</li>
-<li><a href="https://bugs.debian.org/430151">cdebconf: Multiple select is not right aligned in
-  Hebrew</a> (patch fails to build; asked
-  reporter for an&nbsp;update)</li>
-<li><a href="https://bugs.debian.org/1078936">cdebconf: Allow building without
-  libglib2.0-dev</a> (merged and&nbsp;uploaded)</li>
-<li><a href="https://bugs.debian.org/1121035">pydantic-core</a> (merged and&nbsp;uploaded)</li>
-<li>pymongo (sponsored adoption by Aryan&nbsp;Karamtoth)</li>
-<li><a href="https://salsa.debian.org/python-team/packages/maturin/-/merge_requests/1">python-maturin: Add missing build
-  dependencies</a>
-  (merged and&nbsp;uploaded)</li>
-</ul>]]></description>
-      <source url="https://www.chiark.greenend.org.uk/~cjwatson/blog/feeds/tag/planet-ubuntu.atom.xml">Colin Watson</source>
-    </item>
-    <item>
       <title>Why I Won’t Be Attending or Speaking at Ubuntu Summit 25.10</title>
       <link>https://ericheickmeyer.com/2025/10/09/why-i-wont-be-attending-or-speaking-at-ubuntu-summit-25-10/</link>
       <guid isPermaLink="true">https://ericheickmeyer.com/2025/10/09/why-i-wont-be-attending-or-speaking-at-ubuntu-summit-25-10/</guid>
@@ -3057,7 +2971,7 @@ python-certifi for the Python&nbsp;team.</p>
 <p class="wp-block-paragraph">Install <code>chimg</code> with:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; title: ; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; notranslate">
 sudo snap install chimg --classic
 </pre></div>
 
@@ -3065,7 +2979,7 @@ sudo snap install chimg --classic
 <p class="wp-block-paragraph">An example configuration (eg. <code>config.yaml</code>) to modify a rootfs chroot directory looks like this:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: yaml; title: ; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: yaml; notranslate">
 ---
 kernel: linux-aws
 debs:
@@ -3088,14 +3002,14 @@ files:
 cmds_post:
   -
     cmd: |
-      echo "Everything done"
+      echo &quot;Everything done&quot;
 </pre></div>
 
 
 <p class="wp-block-paragraph">This config (stored in <code>config.yaml</code> in this example) can be applied to a newly created (or existing) root filesystem directory. Let&#8217;s create one in <code>/tmp/chimg-noble</code>:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: bash; title: ; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: bash; notranslate">
 sudo mmdebstrap --variant=apt --verbose noble /tmp/chimg-noble
 </pre></div>
 
@@ -3103,7 +3017,7 @@ sudo mmdebstrap --variant=apt --verbose noble /tmp/chimg-noble
 <p class="wp-block-paragraph">Let&#8217;s apply the config changes now:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: bash; title: ; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: bash; notranslate">
 sudo chimg --log-console chrootfs config.yaml /tmp/chimg-noble
 </pre></div>
 
@@ -3219,19 +3133,19 @@ believe they&#8217;re now seen as sub-par.</p>]]></description>
       <link>https://ograblog.wordpress.com/2025/05/16/rooming-with-mark/</link>
       <guid isPermaLink="true">https://ograblog.wordpress.com/2025/05/16/rooming-with-mark/</guid>
       <pubDate>Fri, 16 May 2025 11:17:23 GMT</pubDate>
-      <description><![CDATA[<p class="has-black-color has-text-color has-link-color wp-elements-46088db9ef993c5ecc5629835e2d0dbd wp-block-paragraph">Yesterday, exactly twenty years ago my mobile rang while I was walking the dog. <br><br>I had just returned from Sydney about a week ago (still battling with the last remains of my Jet-lag (I had never left Europe before!)) where I had attended the UbuntuDownUnder summit and had a 30min interview on the last day (that was literally rather like having a coffee with friends after lunch) with Mark Shuttleworth and Matt Zimmerman (back then Canonicals CTO) on a nice hotel terrace directly under a tree with a colony of flying foxes sleeping above our heads.<br><br>There was Jane Silber (CEO) on the phone, telling me: &#8220;I&#8217;m so happy to tell you you are hired! In your new role we want you to create an educational flavor of Ubuntu, there will be a debian-edu/skolelinux gathering in Bergen in Norway from the 10th to 12th of June, are you okay flying there with Mark?&#8221;<br><br>I rushed back home and told my girlfriend: &#8220;I&#8217;m hired, and I&#8217;ll fly Canonical One on my first business trip next month!&#8221; (Canonical One was the name of Marks plane). I learned the next weeks that Canonical had indeed booked a generic scheduled flight for me and we&#8217;d only meet at the venue <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f642.png" alt="🙂" class="wp-smiley" style="height: 1em; max-height: 1em;" /><br><br>The flight was a disaster, after we were boarding that small 20-seater 2 prop plane that was supposed to get us from Cologne to Amsterdam and the pilot started the engine my window all of a sudden was soaked in oil. We had to stay in the plane out on the filed while the mechanics were fixing the engine for like 2-3h so indeed I missed the connection in Amsterdam and had to stay for the night instead of arriving in Bergen the evening before the event started.<br><br>When I arrived at the venue everyone was already busy hacking on stuff and I jumped right in alongside, finally meeting some users of LTSP (Linux Terminal Server Project) which I was upstream for at that time and working with them on the problems they faced in debian with it, tinkering with moodle as a teaching support system and looking at other edu software, meanwhile Mark was sitting on a bar-stool in a corner with his laptop hacking on launchpad code.<br><br>When we went to our hotel in the evening it turned out they did not have our booking at all and were completely overbooked due to a jewelry exhibition they had in the house for that week. I talked like 15min to the lady behind the counter, showed her my booking confirmation PDF on the laptop, begged and flirted a lot and eventually she told us &#8220;We do have an exhibition room that we keep as spare, it only has one bed but you can have it and we will add a folding bed&#8221;. The room was actually a normal hotel room but completely set up with wallpaper tables all around the walls. <br><br>Mark insisted to take the folding bed and I can tell you, he does not snore &#8230; (well, he didn&#8217;t back then)<br><br>This was only the first of a plethora of adventures that followed in the upcoming 20 years, that phone call clearly changed my life and the company gave me the opportunity to work with the brightest, sharpest and most intelligent people on the planet in and outside of Canonical.<br><br>It surely changed a lot over these years (when I started we were building the distro with 18 people in the distro team and did that for quite a few years before it actually got split into server, foundations, kernel and desktop teams) but it never lost its special spirit of having these exceptional people with such a high focus on bringing opensource to everyone and making it accessible to everyone. <br>Indeed, with growth comes the requirement to make more money to pay the people, the responsibility to give your employees a certain amount of security and persistence grows, but Canonical and especially Mark have always managed to keep the balance to not lose that focus and do the right thing in the end.<br><br>Ten years ago I said &#8220;onward to the next ten!!&#8221;, I won&#8217;t really say &#8220;onward to the next 20!&#8221; today, not because I ever plan to resign but simply because I doubt I still want to work full time when I&#8217;m 75 <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f609.png" alt="😉" class="wp-smiley" style="height: 1em; max-height: 1em;" /><br><br>Thank you Mark for dragging me into this adventure and thank you for still having me! I still love the ride!!</p>
+      <description><![CDATA[<p class="has-black-color has-text-color has-link-color wp-elements-46088db9ef993c5ecc5629835e2d0dbd">Yesterday, exactly twenty years ago my mobile rang while I was walking the dog. <br><br>I had just returned from Sydney about a week ago (still battling with the last remains of my Jet-lag (I had never left Europe before!)) where I had attended the UbuntuDownUnder summit and had a 30min interview on the last day (that was literally rather like having a coffee with friends after lunch) with Mark Shuttleworth and Matt Zimmerman (back then Canonicals CTO) on a nice hotel terrace directly under a tree with a colony of flying foxes sleeping above our heads.<br><br>There was Jane Silber (CEO) on the phone, telling me: &#8220;I&#8217;m so happy to tell you you are hired! In your new role we want you to create an educational flavor of Ubuntu, there will be a debian-edu/skolelinux gathering in Bergen in Norway from the 10th to 12th of June, are you okay flying there with Mark?&#8221;<br><br>I rushed back home and told my girlfriend: &#8220;I&#8217;m hired, and I&#8217;ll fly Canonical One on my first business trip next month!&#8221; (Canonical One was the name of Marks plane). I learned the next weeks that Canonical had indeed booked a generic scheduled flight for me and we&#8217;d only meet at the venue <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f642.png" alt="🙂" class="wp-smiley" style="height: 1em; max-height: 1em;" /><br><br>The flight was a disaster, after we were boarding that small 20-seater 2 prop plane that was supposed to get us from Cologne to Amsterdam and the pilot started the engine my window all of a sudden was soaked in oil. We had to stay in the plane out on the filed while the mechanics were fixing the engine for like 2-3h so indeed I missed the connection in Amsterdam and had to stay for the night instead of arriving in Bergen the evening before the event started.<br><br>When I arrived at the venue everyone was already busy hacking on stuff and I jumped right in alongside, finally meeting some users of LTSP (Linux Terminal Server Project) which I was upstream for at that time and working with them on the problems they faced in debian with it, tinkering with moodle as a teaching support system and looking at other edu software, meanwhile Mark was sitting on a bar-stool in a corner with his laptop hacking on launchpad code.<br><br>When we went to our hotel in the evening it turned out they did not have our booking at all and were completely overbooked due to a jewelry exhibition they had in the house for that week. I talked like 15min to the lady behind the counter, showed her my booking confirmation PDF on the laptop, begged and flirted a lot and eventually she told us &#8220;We do have an exhibition room that we keep as spare, it only has one bed but you can have it and we will add a folding bed&#8221;. The room was actually a normal hotel room but completely set up with wallpaper tables all around the walls. <br><br>Mark insisted to take the folding bed and I can tell you, he does not snore &#8230; (well, he didn&#8217;t back then)<br><br>This was only the first of a plethora of adventures that followed in the upcoming 20 years, that phone call clearly changed my life and the company gave me the opportunity to work with the brightest, sharpest and most intelligent people on the planet in and outside of Canonical.<br><br>It surely changed a lot over these years (when I started we were building the distro with 18 people in the distro team and did that for quite a few years before it actually got split into server, foundations, kernel and desktop teams) but it never lost its special spirit of having these exceptional people with such a high focus on bringing opensource to everyone and making it accessible to everyone. <br>Indeed, with growth comes the requirement to make more money to pay the people, the responsibility to give your employees a certain amount of security and persistence grows, but Canonical and especially Mark have always managed to keep the balance to not lose that focus and do the right thing in the end.<br><br>Ten years ago I said &#8220;onward to the next ten!!&#8221;, I won&#8217;t really say &#8220;onward to the next 20!&#8221; today, not because I ever plan to resign but simply because I doubt I still want to work full time when I&#8217;m 75 <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f609.png" alt="😉" class="wp-smiley" style="height: 1em; max-height: 1em;" /><br><br>Thank you Mark for dragging me into this adventure and thank you for still having me! I still love the ride!!</p>
 
 
 
-<p class="wp-block-paragraph"></p>
+<p></p>
 
 
 
-<p class="wp-block-paragraph"></p>
+<p></p>
 
 
 
-<p class="wp-block-paragraph"></p>]]></description>
+<p></p>]]></description>
       <source url="https://ograblog.wordpress.com/feed/atom">Oliver Grawert</source>
     </item>
     <item>
@@ -3463,240 +3377,6 @@ believe they&#8217;re now seen as sub-par.</p>]]></description>
 
 <p class="wp-block-paragraph">Thank you to everyone who contributed to OpenStack&nbsp;2023.2 Bobcat!</p>]]></description>
       <source url="https://wrestlingpenguins.wordpress.com/category/ubuntu/feed/?mrss=off">Corey Bryant</source>
-    </item>
-    <item>
-      <title>Building a NAS</title>
-      <link>https://apebox.org/wordpress/tech/1325</link>
-      <guid isPermaLink="true">https://apebox.org/wordpress/tech/1325</guid>
-      <pubDate>Tue, 12 Sep 2023 21:33:05 GMT</pubDate>
-      <description><![CDATA[<h2 class="wp-block-heading">The status quo</h2>
-
-
-
-<p>Back in 2015, I bought an off-the-shelf NAS, a QNAP TS-453mini, to act as my file store and Plex server. I had previously owned a Synology box, and whilst I liked the Synology OS and experience, the hardware was underwhelming. I loaded up the successor QNAP with four 5TB drives in RAID10, and moved all my files over (after some initial DoA drive issues were handled).</p>
-
-
-
-<figure class="wp-block-image size-medium"><img fetchpriority="high" decoding="async" width="550" height="550" src="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-3-550x550.png" alt="QNAP TS-453mini product photo" class="wp-image-1329" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-3-550x550.png 550w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-3-150x150.png 150w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-3-768x768.png 768w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-3.png 850w" sizes="(max-width: 550px) 100vw, 550px" /><figcaption class="wp-element-caption">QNAP TS-453mini product photo</figcaption></figure>
-
-
-
-<p>That thing has been in service for about 8 years now, and it&#8217;s been&#8230; a mixed bag. It was definitely more powerful than the predecessor system, but it was clear that QNAP&#8217;s OS was not up to the same standard as Synology&#8217;s &#8211; perhaps best exemplified by &#8220;HappyGet 2&#8221;, the QNAP webapp for downloading videos from streaming services like YouTube, whose icon is a straight rip-off of StarCraft 2. On its own, meaningless &#8211; but a bad omen for overall software quality</p>
-
-
-
-<span id="more-1325"></span>
-
-
-
-<figure class="wp-block-image size-full"><img decoding="async" width="884" height="172" src="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-2.png" alt="The logo for QNAP HappyGet 2 and Blizzard's Starcraft 2 side by side" class="wp-image-1328" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-2.png 884w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-2-550x107.png 550w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-2-768x149.png 768w" sizes="(max-width: 884px) 100vw, 884px" /><figcaption class="wp-element-caption">The logo for QNAP HappyGet 2 and Blizzard&#8217;s StarCraft 2 side by side</figcaption></figure>
-
-
-
-<p>Additionally, the embedded Celeron processor in the NAS turned out to be an issue for some cases. It turns out, when playing back videos with subtitles, most Plex clients do not support subtitles properly &#8211; instead they rely on the Plex server doing JIT transcoding to bake the subtitles directly into the video stream. I discovered this with some Blu-Ray rips of Game of Thrones &#8211; some episodes would play back fine on my smart TV, but episodes with subtitled Dothraki speech would play at only 2 or 3 frames per second.</p>
-
-
-
-<p>The final straw was a ransomware attack, which went through all my data and locked every file below a 60MiB threshold. Practically all my music gone. A substantial collection of downloaded files, all gone. Some of these files had been carried around since my college days &#8211; digital rarities, or at least digital detritus I felt a real sense of loss at having to replace. This episode was caused by a ransomware targeting specific vulnerabilities in the QNAP OS, not an error on my part.</p>
-
-
-
-<p>So, I decided to start planning a replacement with:</p>
-
-
-
-<ul class="wp-block-list">
-<li>A non-garbage OS, whilst still being a NAS-appliance type offering (not an off-the-shelf Linux server distro)</li>
-
-
-
-<li>Full remote management capabilities</li>
-
-
-
-<li>A small form factor comparable to off-the-shelf NAS</li>
-
-
-
-<li>A powerful modern CPU capable of transcoding high resolution video</li>
-
-
-
-<li>All flash storage, no spinning rust</li>
-</ul>
-
-
-
-<p>At the time, no consumer NAS offered everything (The Asustor FS6712X exists now, but didn&#8217;t when this project started), so I opted to go for a full DIY rather than an appliance &#8211; not the first time I&#8217;ve jumped between appliances and DIY for home storage.</p>
-
-
-
-<h2 class="wp-block-heading">Selecting the core of the system</h2>
-
-
-
-<p>There aren&#8217;t many companies which will sell you a small motherboard with IPMI. Supermicro is a bust, so is Tyan. But ASRock Rack, the server division of third-tier motherboard vendor ASRock, delivers. Most of their boards aren&#8217;t actually compliant Mini-ITX size, they&#8217;re a proprietary &#8220;Deep Mini-ITX&#8221; with the regular screw holes, but 40mm of extra length (and a commensurately small list of compatible cases). But, thankfully, they do have a tiny selection of boards without the extra size, and I stumbled onto the <a href="https://www.asrockrack.com/general/productdetail.asp?Model=X570D4I-2T">X570D4I-2T</a>, a board with an AMD AM4 socket and the mature X570 chipset. This board can use <em>any</em> AMD Ryzen chip (before the latest-gen Ryzen 7000 series); has built in dual 10 gigabit ethernet; IPMI; four (laptop-sized) RAM slots with full ECC support; one M.2 slot for NVMe SSD storage; a PCIe 16x slot (generally for graphics cards, but we live in a world of possibilities); and up to 8 SATA drives OR a couple more NVMe SSDs. It&#8217;s astonishingly well featured, just a shame it costs about $450 compared to a good consumer-grade Mini ITX AM4 board costing less than half that.</p>
-
-
-
-<p>I was so impressed with the offering, in fact, that I crowed about it on Mastodon and ended up securing ASRock another sale, with someone else looking into a very similar project to mine around the same timespan.</p>
-
-
-
-<p>The next question was the CPU. An important feature of a system expected to run 24/7 is low power, and AM4 chips can consume as much as 130W under load, out of the box. At the other end, some models can require as little as 35W under load &#8211; the OEM-only &#8220;GE&#8221; suffix chips, which are readily found for import on eBay. In their &#8220;PRO&#8221; variant, they also support ECC (all non-G Ryzen chips support ECC, but only Pro G chips do). The top of the range 8 core Ryzen 7 PRO 5750GE is prohibitively expensive, but the slightly weaker 6 core <a href="https://www.amd.com/en/products/apu/amd-ryzen-5-pro-5650ge">Ryzen 5 PRO 5650GE</a> was affordable, and one arrived quickly from Hong Kong. Supplemented with a couple of cheap 16 GiB SODIMM sticks of DDR4 PC-3200 direct from Micron for under $50 a piece, that left only cooling as an unsolved problem to get a bootable test system.</p>
-
-
-
-<p>The official support list for the X570D4I-2T only includes two rackmount coolers, both expensive and hard to source. The reason for such a small list is the non standard cooling layout of the board &#8211; instead of an AM4 hole pattern with the standard plastic AM4 retaining clips, it has an Intel 115x hole pattern with a non-standard backplate (Intel 115x boards have no backplate, the stock Intel 115x cooler attaches to the holes with push pins). As such every single cooler compatibility list excludes this motherboard. However, the backplate is only secured with a mild glue &#8211; with minimal pressure and a plastic prying tool it can be removed, giving compatibility with any 115x cooler (which is basically any CPU cooler for more than a decade). I picked an oversized low profile <a href="http://thermalright.com/product/axp120-x67-black-argb/">Thermalright AXP120-X67</a> hoping that its 120mm fan would cool the nearby MOSFETs and X570 chipset too.</p>
-
-
-
-<figure class="wp-block-image size-large"><img decoding="async" width="1024" height="768" src="https://apebox.org/wordpress/wp-content/uploads/2023/08/img_7819-1024x768.jpg" alt="" class="wp-image-1333" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/08/img_7819-1024x768.jpg 1024w, https://apebox.org/wordpress/wp-content/uploads/2023/08/img_7819-550x413.jpg 550w, https://apebox.org/wordpress/wp-content/uploads/2023/08/img_7819-768x576.jpg 768w, https://apebox.org/wordpress/wp-content/uploads/2023/08/img_7819-1536x1152.jpg 1536w, https://apebox.org/wordpress/wp-content/uploads/2023/08/img_7819-2048x1536.jpg 2048w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Thermalright AXP120-X67, AMD Ryzen 5 PRO 5650GE, ASRock Rack X570D4I-2T, all assembled and running on a flat surface</figcaption></figure>
-
-
-
-<h2 class="wp-block-heading">Testing up to this point</h2>
-
-
-
-<p>Using a spare ATX power supply, I had enough of a system built to explore the IPMI and UEFI instances, and run MemTest86 to validate my progress. The memory test ran without a hitch and confirmed the ECC was working, although it also showed that the memory was only running at 2933 MT/s instead of the rated 3200 MT/s (a limit imposed by the motherboard, as higher speeds are considered overclocking). The IPMI interface isn&#8217;t the best I&#8217;ve ever used by a long shot, but it&#8217;s minimum viable and allowed me to configure the basics and boot from media entirely via a Web browser.</p>
-
-
-
-<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="905" height="819" src="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-5.png" alt="" class="wp-image-1341" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-5.png 905w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-5-550x498.png 550w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-5-768x695.png 768w" sizes="auto, (max-width: 905px) 100vw, 905px" /><figcaption class="wp-element-caption">Memtest86 showing test progress, taken from IPMI remote control window</figcaption></figure>
-
-
-
-<p>One sad discovery, however, which I&#8217;ve never seen documented before, on PCIe bifurcation.</p>
-
-
-
-<p>With PCI Express, you have a number of &#8220;lanes&#8221; which are allocated in groups by the motherboard and CPU manufacturer. For Ryzen prior to Ryzen 7000, that&#8217;s 16 lanes in one slot for the graphics card; 4 lanes in one M.2 connector for an SSD; then 4 lanes connecting the CPU to the chipset, which can offer whatever it likes for peripherals or extra lanes (bottlenecked by that shared 4x link to the CPU, if it comes down to it).</p>
-
-
-
-<p>It&#8217;s possible, with motherboard and CPU support, to split PCIe groups up &#8211; for example an 8x slot could be split into two 4x slots (eg allowing two NVMe drives in an adapter card &#8211; NVME drives these days all use 4x). However with a &#8220;Cezanne&#8221; Ryzen with integrated graphics, the 16x graphics card slot cannot be split into four 4x slots (ie used for for NVMe drives) &#8211; the most bifurcation it allows is 8x4x4x, which is useless in a NAS.</p>
-
-
-
-<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="897" height="806" src="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-4.png" alt="" class="wp-image-1336" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-4.png 897w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-4-550x494.png 550w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-4-768x690.png 768w" sizes="auto, (max-width: 897px) 100vw, 897px" /><figcaption class="wp-element-caption">Screenshot of PCIe 16x slot bifurcation options in UEFI settings, taken from IPMI remote control window</figcaption></figure>
-
-
-
-<p>As such, I had to abandon any ideas of an all-NVMe NAS I was considering: the 16x slot split into four 4x, combined with two 4x connectors fed by the X570 chipset, to a total of 6 NVMe drives. 7.6TB U.2 enterprise disks are remarkably affordable (cheaper than consumer SATA 8TB drives), but alas, I was locked out by my 5650GE. Thankfully I found out before spending hundreds on a U.2 hot swap bay. The NVMe setup would be nearly 10x as fast as SATA SSDs, but at least the SATA SSD route would still outperform any spinning rust choice on the market (including the fastest 10K RPM SAS drives)</p>
-
-
-
-<h2 class="wp-block-heading">Containing the core</h2>
-
-
-
-<p>The next step was to pick a case and power supply. A lot of NAS cases require an SFX (rather than ATX) size supply, so I ordered a modular <a href="https://www.silverstonetek.com/en/product/info/power-supplies/SX500-G/">SX500</a> unit from Silverstone. Even if I ended up with a case requiring ATX, it&#8217;s easy to turn an SFX power supply into ATX, and the worst result is you have less space taken up in your case, hardly the worst problem to have.</p>
-
-
-
-<p>That said, on to picking a case. There&#8217;s only one brand with any cachet making ITX NAS cases, Silverstone. They have three choices in an appropriate size: <a href="https://www.silverstonetek.com/en/product/info/computer-chassis/CS01-HS/">CS01-HS</a>, <a href="https://www.silverstonetek.com/en/product/info/computer-chassis/CS280/">CS280</a>, and <a href="https://www.silverstonetek.com/en/product/info/computer-chassis/DS380/">DS380</a>. The problem is, these cases are all badly designed garbage. Take the CS280 as an example, the case with the most space for a CPU cooler. Here&#8217;s how close together the hotswap bay (right) and power supply (left) are:</p>
-
-
-
-<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="800" height="568" src="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-6.png" alt="" class="wp-image-1343" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-6.png 800w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-6-550x391.png 550w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-6-768x545.png 768w" sizes="auto, (max-width: 800px) 100vw, 800px" /><figcaption class="wp-element-caption">Internal image of Silverstone CS280 NAS build. Image stolen from <a href="https://www.servethehome.com/silverstone-cs280-review-8-bay-asrock-rack-diy-nas-build/2/">ServeTheHome</a></figcaption></figure>
-
-
-
-<p>With actual cables connected, the cable clearance problem is even worse:</p>
-
-
-
-<figure class="wp-block-image size-full"><img loading="lazy" decoding="async" width="800" height="533" src="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-7.png" alt="" class="wp-image-1344" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/08/image-7.png 800w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-7-550x366.png 550w, https://apebox.org/wordpress/wp-content/uploads/2023/08/image-7-768x512.png 768w" sizes="auto, (max-width: 800px) 100vw, 800px" /><figcaption class="wp-element-caption">Internal image of Silverstone CS280 NAS build. Image stolen from <a href="https://www.servethehome.com/silverstone-cs280-review-8-bay-asrock-rack-diy-nas-build/2/">ServeTheHome</a></figcaption></figure>
-
-
-
-<p>Remember, this is the <em>best</em> of the three cases for internal layout, the one with the least restriction on CPU cooler height. And it&#8217;s garbage! Total hot garbage! I decided therefore to completely skip the NAS case market, and instead purchase a 5.25&#8243;-to-2.5&#8243; hot swap bay adapter from Icy Dock, and put it in an ITX gamer case with a 5.25&#8243; bay. This is no longer a served market &#8211; 5.25&#8243; bays are extinct since nobody uses CD/DVD drives anymore. The ones on the market are really new old stock from 2014-2017: The <a href="https://www.fractal-design.com/products/cases/core/core-500/black/">Fractal Design Core 500</a>, <a href="https://www.coolermaster.com/catalog/cases/mini-itx/elite130/">Cooler Master Elite 130</a>, and <a href="https://www.silverstonetek.com/en/product/info/computer-chassis/SUGO14/">Silverstone SUGO 14</a>. Of the three, the Fractal is the best rated so I opted to get that one &#8211; however it seems the global supply of &#8220;new old stock&#8221; fully dried up in the two weeks between me making a decision and placing an order &#8211; leaving only the Silverstone case.</p>
-
-
-
-<p>Icy Dock have a selection of 8-bay 2.5&#8243; SATA 5.25&#8243; hot swap chassis choices in their ToughArmor MB998 series. I opted for the <a href="https://global.icydock.com/product_169.html">ToughArmor MB998IP-B</a>, to reduce cable clutter &#8211; it requires only two SFF-8611-to-SF-8643 cables from the motherboard to serve all eight bays, which should make airflow less of a mess. The X570D4I-2T doesn&#8217;t have any SATA ports on board, instead it has two SFF-8611 OCuLink ports, each supporting 4 PCI Express lanes OR 4 SATA connectors via a breakout cable. I had hoped to get the ToughArmor MB118VP-B and run six U.2 drives, but as I said, the PCIe bifurcation issue with Ryzen &#8220;G&#8221; chips meant I wouldn&#8217;t be able to run all six bays successfully.</p>
-
-
-
-<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" src="https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7941-1024x768.jpg" alt="" class="wp-image-1348" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7941-1024x768.jpg 1024w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7941-550x413.jpg 550w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7941-768x576.jpg 768w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7941-1536x1152.jpg 1536w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7941-2048x1536.jpg 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">NAS build in Silverstone SUGO 14, mid build, panels removed</figcaption></figure>
-
-
-
-<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="768" height="1024" src="https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7942-768x1024.jpg" alt="" class="wp-image-1349" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7942-768x1024.jpg 768w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7942-413x550.jpg 413w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7942-1152x1536.jpg 1152w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7942-1536x2048.jpg 1536w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7942-scaled.jpg 1920w" sizes="auto, (max-width: 768px) 100vw, 768px" /><figcaption class="wp-element-caption">Silverstone SUGO 14 from the front, with hot swap bay installed</figcaption></figure>
-
-
-
-<h2 class="wp-block-heading">Actual storage for the storage server</h2>
-
-
-
-<p>My concept for the system always involved a fast boot/cache drive in the motherboard&#8217;s M.2 slot, non-redundant (just backups of the config if the worst were to happen) and separate storage drives somewhere between 3.8 and 8 TB each (somewhere from $200-$350). As a boot drive, I selected the <a href="https://www.intel.com/content/www/us/en/products/sku/211868/intel-optane-ssd-p1600x-series-58gb-m-2-80mm-pcie-3-0-x4-3d-xpoint/specifications.html">Intel Optane SSD P1600X 58G</a>, available for under $35 and rated for 228 years between failures (or 11,000 complete drive rewrite cycles).</p>
-
-
-
-<p>So, on to the big expensive choice: storage drives. I narrowed it down to two contenders: new-old-stock Intel D3-S4510 3.84TB enterprise drives, at about $200, or Samsung 870 QVO 8TB consumer drives, at about $375. I did spend a long time agonizing over the specification differences, the ZFS usage reports, the expected lifetime endurance figures, but in reality, it came down to price &#8211; $1600 of expensive drives vs $3200 of even more expensive drives. That&#8217;s 27TB of usable capacity in RAID-Z1, or 23TB in RAID-Z2. For comparison, I&#8217;m using about 5TB of the old NAS, so that&#8217;s a LOT of overhead for expansion.</p>
-
-
-
-<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="768" src="https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7945-1024x768.jpg" alt="" class="wp-image-1355" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7945-1024x768.jpg 1024w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7945-550x413.jpg 550w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7945-768x576.jpg 768w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7945-1536x1152.jpg 1536w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7945-2048x1536.jpg 2048w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">Storage SSD loaded into hot swap sled</figcaption></figure>
-
-
-
-<h2 class="wp-block-heading">Booting up</h2>
-
-
-
-<p>Bringing it all together is the OS. I wanted an &#8220;appliance&#8221; NAS OS rather than self-administering a Linux distribution, and after looking into the surrounding ecosystems, decided on <a href="https://www.truenas.com/truenas-scale/">TrueNAS Scale</a> (the beta of the 2023 release, based on Debian 12).</p>
-
-
-
-<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="1024" height="600" src="https://apebox.org/wordpress/wp-content/uploads/2023/09/image-1024x600.png" alt="" class="wp-image-1353" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/09/image-1024x600.png 1024w, https://apebox.org/wordpress/wp-content/uploads/2023/09/image-550x322.png 550w, https://apebox.org/wordpress/wp-content/uploads/2023/09/image-768x450.png 768w, https://apebox.org/wordpress/wp-content/uploads/2023/09/image-1536x900.png 1536w, https://apebox.org/wordpress/wp-content/uploads/2023/09/image.png 2013w" sizes="auto, (max-width: 1024px) 100vw, 1024px" /><figcaption class="wp-element-caption">TrueNAS Dashboard screenshot in browser window</figcaption></figure>
-
-
-
-<p>I set up RAID-Z1, and with zero tuning (other than enabling auto-TRIM), got the following performance numbers:</p>
-
-
-
-<figure class="wp-block-table"><table><tbody><tr><td></td><td>IOPS</td><td>Bandwidth</td></tr><tr><td>4k random writes</td><td>19.3k</td><td>75.6 MiB/s</td></tr><tr><td>4k random reads</td><td>36.1k</td><td>141 MiB/s</td></tr><tr><td>Sequential writes</td><td>&#8211;</td><td>2300 MiB/s</td></tr><tr><td>Sequential reads</td><td>&#8211;</td><td>3800 MiB/s</td></tr></tbody></table><figcaption class="wp-element-caption">Results using fio parameters <a href="https://support.huaweicloud.com/intl/en-us/evs_faq/evs_faq_0019.html#evs_faq_0019__section273349017162">suggested by Huawei</a></figcaption></figure>
-
-
-
-<p>And for comparison, the maximum theoretical numbers quoted by Intel for a single drive:</p>
-
-
-
-<figure class="wp-block-table"><table><tbody><tr><td></td><td>IOPS</td><td>Bandwidth</td></tr><tr><td>4k random writes</td><td>16k</td><td>?</td></tr><tr><td>4k random reads</td><td>90k</td><td>?</td></tr><tr><td>Sequential writes</td><td>&#8211;</td><td>280 MiB/s</td></tr><tr><td>Sequential reads</td><td>&#8211;</td><td>560 MiB/s</td></tr></tbody></table><figcaption class="wp-element-caption">Numbers quoted by Intel SSD successors <a href="https://www.solidigm.com/products/data-center/d3/s4510.html">Solidigm</a>.</figcaption></figure>
-
-
-
-<p>Finally, the numbers reported on the old NAS with four 7200 RPM hard disks in RAID 10:</p>
-
-
-
-<figure class="wp-block-table"><table><tbody><tr><td></td><td>IOPS</td><td>Bandwidth</td></tr><tr><td>4k random writes</td><td>430</td><td>1.7 MiB/s</td></tr><tr><td>4k random reads</td><td>8006</td><td>32 MiB/s</td></tr><tr><td>Sequential writes</td><td>&#8211;</td><td>311 MiB/s</td></tr><tr><td>Sequential reads</td><td>&#8211;</td><td>566 MiB/s</td></tr></tbody></table></figure>
-
-
-
-<p>Performance seems pretty OK. There&#8217;s always going to be an overhead to RAID. I&#8217;ll settle for the 45x improvement on random writes vs. its predecessor, and 4.5x improvement on random reads. The sequential write numbers are gonna be impacted by the size of the ZFS cache (50% of RAM, so 16 GiB), but the rest should be a reasonable indication of true performance.</p>
-
-
-
-<p>It took me a little while to fully understand the TrueNAS permissions model, but I finally got Plex configured to access data from the same place as my SMB shares, which have anonymous read-only access or authenticated write access for myself and my wife, working fine via both Linux and Windows.</p>
-
-
-
-<p>And&#8230; that&#8217;s it! I built a NAS. I intend to add some fans and more RAM, but that&#8217;s the build. Total spent: about $3000, which sounds like an unreasonable amount, but it&#8217;s actually less than a comparable Synology DiskStation DS1823xs+ which has 4 cores instead of 6, first-generation AMD Zen instead of Zen 3, 8 GiB RAM instead of 32 GiB, no hardware-accelerated video transcoding, etc. And it would have been a whole lot less fun!</p>
-
-
-
-<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="768" height="1024" src="https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7958-768x1024.jpg" alt="" class="wp-image-1364" srcset="https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7958-768x1024.jpg 768w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7958-413x550.jpg 413w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7958-1152x1536.jpg 1152w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7958-1536x2048.jpg 1536w, https://apebox.org/wordpress/wp-content/uploads/2023/09/img_7958-scaled.jpg 1920w" sizes="auto, (max-width: 768px) 100vw, 768px" /><figcaption class="wp-element-caption">The final system, powered up</figcaption></figure>
-
-
-
-<p>(Also posted on <a href="https://pcpartpicker.com/b/fYhtt6">PCPartPicker</a>)</p>]]></description>
-      <source url="http://apebox.org/wordpress/tag/ubuntu/feed/">Jo Shields</source>
     </item>
     <item>
       <title>Understanding vm.swappiness: Improving Linux Performance and Memory Management</title>
@@ -3936,7 +3616,7 @@ exited with 1
 
 
 
-<p class="wp-block-paragraph">Let us start of by looking at the architecture at large. So&#8230; there&#8217;s <a href="https://www.selenium.dev/">Selenium</a> which is an incredibly popular, albeit web-oriented, testing framework. Its main advantages for us are its popularity and that it sports a server-client split. This means we can leverage the existing client tooling available for Selenium without having to write anything ourselves, we only need to grow a server. The server component, called a <a href="https://www.w3.org/TR/webdriver/">WebDriver</a>, implements the actual interaction with UI elements and is generic enough to also apply to desktop applications. Indeed so thought others as well: there already exists <a href="https://appium.io">Appium</a> &#8211; it extends Selenium with more app-specific features and behaviors. Something for us to build upon. The clients meanwhile are completely separate and talk to the WebDriver over a well defined JSON REST protocol, meaning we can reuse the existing clients without having to write anything ourselves. They are available in a multitude of programming languages, and who knows maybe we&#8217;ll eventually get one for writing Selenium tests in QML <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f609.png" alt="😉" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
+<p class="wp-block-paragraph">Let us start of by looking at the architecture at large. So&#8230; there&#8217;s <a href="https://www.selenium.dev/">Selenium</a> which is an incredibly popular, albeit web-oriented, testing framework. Its main advantages for us are its popularity and that it sports a server-client split. This means we can leverage the existing client tooling available for Selenium without having to write anything ourselves, we only need to grow a server. The server component, called a <a href="https://www.w3.org/TR/webdriver/">WebDriver</a>, implements the actual interaction with UI elements and is generic enough to also apply to desktop applications. Indeed so thought others as well: there already exists <a href="https://appium.io">Appium</a> &#8211; it extends Selenium with more app-specific features and behaviors. Something for us to build upon. The clients meanwhile are completely separate and talk to the WebDriver over a well defined JSON REST protocol, meaning we can reuse the existing clients without having to write anything ourselves. They are available in a multitude of programming languages, and who knows maybe we&#8217;ll eventually get one for writing Selenium tests in QML 😉</p>
 
 
 
@@ -3967,7 +3647,7 @@ exited with 1
 <p class="wp-block-paragraph">Then we can start with writing our test. We will need some boilerplate setup logic. This is more or less the same for every test. For more details on the driver setup you may also check the <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi/-/wikis/writing-tests">wiki page.</a></p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
   def setup
     @appium_driver = Appium::Driver.new(
       {
@@ -3987,19 +3667,19 @@ exited with 1
 <p class="wp-block-paragraph">The driver will take care of starting the correct application and make sure that it is actually running correctly. Next we&#8217;ll write the actual test. Let&#8217;s test the search. The first order of business is using a tool called <a href="https://gitlab.gnome.org/GNOME/accerciser">Accerciser</a> to inspect the AT-SPI presentation of the application. For more information on how to use this tool please refer to the wiki. Using Accerciser I&#8217;ve located the search field and learned that it is called &#8216;Search&#8217;. So, let&#8217;s locate it and activate it, search for the CPU module:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
   def test_search
-    search = driver.find_element(:name, 'Search')
+    search = driver.find_element(:name, &#039;Search&#039;)
     search.click
-    search.send_keys('cpu')
+    search.send_keys(&#039;cpu&#039;)
 </pre></div>
 
 
 <p class="wp-block-paragraph">Next let us find the CPU list item and activate it:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
-    cpu = driver.find_element(:class_name, '&#91;list item | CPU]')
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
+    cpu = driver.find_element(:class_name, &#039;&#x5B;list item | CPU]&#039;)
     assert(cpu.displayed?)
     cpu.click
 </pre></div>
@@ -4008,8 +3688,8 @@ exited with 1
 <p class="wp-block-paragraph">And finally let&#8217;s assert that the page was actually activated:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; title: ; notranslate">
-    cpu_tab = driver.find_element(:class_name, '&#91;page tab | CPU]')
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; gutter: false; notranslate">
+    cpu_tab = driver.find_element(:class_name, &#039;&#x5B;page tab | CPU]&#039;)
     assert(cpu_tab.displayed?)
 </pre></div>
 
@@ -4017,12 +3697,12 @@ exited with 1
 <p class="wp-block-paragraph">To run the complete test we can use the run wrapper: <code>selenium-webdriver-at-spi-run ./kinfocentertest.rb</code> (mind that it needs to be +x). If all has gone well we should get a successful test.</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; title: ; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: plain; gutter: false; notranslate">
 Finished in 1.345276s, 0.7433 runs/s, 1.4867 assertions/s.
 
 1 runs, 2 assertions, 0 failures, 0 errors, 0 skips
-I, &#91;2022-12-14T13:13:53.508516 #154338]  INFO -- : tests done
-I, &#91;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
+I, &#x5B;2022-12-14T13:13:53.508516 #154338]  INFO -- : tests done
+I, &#x5B;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
 </pre></div>
 
 
@@ -4030,14 +3710,14 @@ I, &#91;2022-12-14T13:13:53.508583 #154338]  INFO -- : run.rb exiting true
 
 
 
-<p class="wp-block-paragraph">Of course the work is not done. <code>selenium-webdriver-at-sp</code>i is very much still a work in progress and I&#8217;d be glad for others to help add features as they become needed. The <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi">gitlab project</a> is the place for that. <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/2764.png" alt="❤" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
+<p class="wp-block-paragraph">Of course the work is not done. <code>selenium-webdriver-at-sp</code>i is very much still a work in progress and I&#8217;d be glad for others to help add features as they become needed. The <a href="https://invent.kde.org/sdk/selenium-webdriver-at-spi">gitlab project</a> is the place for that. ❤</p>
 
 
 
 <p class="wp-block-paragraph">The complete code of the example above:</p>
 
 
-<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; title: ; notranslate">
+<div class="wp-block-syntaxhighlighter-code "><pre class="brush: ruby; notranslate">
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
@@ -4073,11 +3753,11 @@ class TestKInfoCenter &lt; Minitest::Test
     search.click
     search.send_keys(&#039;cpu&#039;)
 
-    cpu = driver.find_element(:class_name, &#039;&#91;list item | CPU]&#039;)
+    cpu = driver.find_element(:class_name, &#039;&#x5B;list item | CPU]&#039;)
     assert(cpu.displayed?)
     cpu.click
 
-    cpu_tab = driver.find_element(:class_name, &#039;&#91;page tab | CPU]&#039;)
+    cpu_tab = driver.find_element(:class_name, &#039;&#x5B;page tab | CPU]&#039;)
     assert(cpu_tab.displayed?)
   end
 end
@@ -5774,29 +5454,6 @@ time=&quot;2019-04-04T01:19:12Z&quot; level=info msg=&quot;Changing record.&quot
 <li><a href="https://github.com/helm/charts/tree/master/stable/external-dns#configuration">The full list of configuration details for the ExternalDNS Helm&nbsp;chart</a></li>
 </ul>]]></description>
       <source url="http://blog.andrewsomething.com/feeds/all.atom.xml">Andrew SB</source>
-    </item>
-    <item>
-      <title>Resource Scale for Fractional Scaling support in GNOME Shell 3.32</title>
-      <link>https://blog.3v1n0.net/informatica/linux/gnome-shell-fractional-scaling-in-wayland-landed/</link>
-      <guid isPermaLink="true">https://blog.3v1n0.net/informatica/linux/gnome-shell-fractional-scaling-in-wayland-landed/</guid>
-      <pubDate>Mon, 04 Mar 2019 15:17:55 GMT</pubDate>
-      <description><![CDATA[<p><a href="https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-16-30.png"><em><img class="size-medium wp-image-886 alignleft" src="https://downloads.tuxfamily.org/3v1deb/wp-media//Schermata-da-2019-03-04-15-16-30-300x169.png" alt="Fractional Scaling Test" width="300" height="169" srcset="https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-16-30-300x169.png 300w, https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-16-30-768x432.png 768w, https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-16-30-1024x576.png 1024w" sizes="(max-width: 300px) 100vw, 300px" /></em></a>The <em>fractional scaling era</em> for <strong>GNOME shell</strong> has finally arrived!</p>
-<p>The <a href="https://www.reddit.com/r/gnome/comments/aw9dgg/fractional_scaling_support_with_gnome_332/" target="_blank" rel="noopener">news</a> spread out quite quickly, once last Friday <a href="https://gitlab.gnome.org/jadahl">Jonas</a> pressed <em>the button</em> and that triggered the last-second <strong>merge</strong> for the relevant proposals we prepared for <a href="https://gitlab.gnome.org/GNOME/mutter/merge_requests/3">Mutter</a> and <a href="https://gitlab.gnome.org/GNOME/gnome-shell/merge_requests/5">GNOME Shell</a> in order to get this available for GNOME 3.32.</p>
-<p>As someone might recall, we started this work <a href="https://blog.3v1n0.net/informatica/linux/gnome-hackfest-for-fractional-scaling/">some years ago</a> (ouch!) and lead to an <a href="https://blog.3v1n0.net/informatica/linux/gnome-fractional-and-multi-monitor-scaling-hackfest-the-report/">Hackfest in Taipei,</a> but in between other work to do and priorities which caused this to be delayed a bit. While the first iteration was ready for some time now. But at every review we improved things fixing bugs (like missing scaled widgets) and optimizing some code paths, so hopefully this time helped in serving better quality :).</p>
-<p>We&#8217;ve still quite a lot of work to do (see these issues for <a href="https://gitlab.gnome.org/GNOME/mutter/issues/478">mutter</a> and <a href="https://gitlab.gnome.org/GNOME/gnome-shell/issues/1008">shell</a>) and some fixes that we have in queue already, but the main task is there. So starting from now the shell will paint all its elements properly and in good <em>visual quality</em> at any fractional scaled value, and <span style="text-decoration: underline;">independently for every <em>monitor</em></span>.</p>
-<div id="attachment_887" style="width: 660px" class="wp-caption aligncenter"><a href="https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-05-08.png"><img class="wp-image-887" src="https://downloads.tuxfamily.org/3v1deb/wp-media//Schermata-da-2019-03-04-15-05-08-1024x329.png" alt="Multi-monitor fractional scaling" width="650" height="209" srcset="https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-05-08-1024x329.png 1024w, https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-05-08-300x96.png 300w, https://downloads.tuxfamily.org/3v1deb/wp-media/Schermata-da-2019-03-04-15-05-08-768x247.png 768w" sizes="(max-width: 650px) 100vw, 650px" /></a><p class="wp-caption-text">Monitors with different scaling values, and a window drawn in between the two</p></div>
-<p>As you might have noticed in the screenshot above, the <strong>X11</strong> apps are still not really scaled in quality, while it&#8217;s not possible for them all (like <code>xterm</code> there), we need to work for a solution that will cover the legacy applications which does support scaling, and at the same time those which doesn&#8217;t want to be scaled at all (games!).</p>
-<p>As per what said above, this feature is still considered <code>experimental</code> and then you need to enable it via:</p>
-<blockquote>
-<pre>gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"</pre>
-</blockquote>
-<p>Doing this will allow you to set more a wider set of scaling values under <strong>Control</strong> <strong>Center</strong>, display panel.</p>
-<p>For what concerns <strong>Extensions</strong>, most of them should work with no change, but not those using directly the <code>St.TextureCache</code>, as <a href="https://gitlab.gnome.org/GNOME/gnome-shell/commit/420697693b2f659fd7faccdc5c675f25494f00e0#e2ad7fe6f7e31476aee3654eb0a17bd0deb5e437" target="_blank" rel="noopener">we changed the methods signature</a> by adding a <code>resource_scale</code> parameter.<br />
-We discussed weather adding <em>another method instead</em> (as <a href="https://gitlab.gnome.org/GNOME/gobject-introspection/issues/4" target="_blank" rel="noopener">gir doesn&#8217;t support default values</a>), but since 3.32 will need anyway a rewrite of most extensions anyways, and since it&#8217;s better to have them to behave properly with resource scale since the beginning (instead of blurred contents), we decided not to do it.<br />
-So, please sync with this change (and sorry :)).</p>
-<p>Putting my <strong>Ubuntu</strong> hat now, this won&#8217;t change much things for <em>default ubuntu experience</em>, since it&#8217;s still using X11 (although I&#8217;ve something in the works for this too), but people who want to take advantage of this can easily just login using the <strong>Ubuntu on Wayland</strong> session, enable the experimental setting and profit.</p>
-<p>As final world, <strong>thanks</strong> to people who helped having this in by reviewing and testing the code.</p>]]></description>
-      <source url="http://blog.3v1n0.net/tag/planet-ubuntu/feed/">Marco Trevisan (Treviño)</source>
     </item>
     <item>
       <title>Rise and fall of libclamav</title>
@@ -7544,7 +7201,7 @@ Time: 3.031 secs</code></pre>]]></description>
 <p>The general concept was inspired by <a href="https://en.wikipedia.org/wiki/Max_%28software%29">Max/MSP</a>, but AlgAudio is intended to provide a higher-level interface. It is supposed to be used by musicians, so we do our best to make it easy to work with without any programming or mathematical skills. The building blocks usually represent a more complex operation (comparing to Max or PureData), and expose a number of parameters that can be manually configured, or controlled live via an external controller.</p>
 <p>At this stage, AlgAudio is ready to be tried out. Most core features are already implemented, so you can actually build really interesting synthesizers. However, there is still a lot to be done. Most importantly, the module collections need expansion (currently only the very basic modules are available, for example there are no audio filtering blocks available ATM), the module browser needs a better hierarchical structure, we are missing a number of parameter connecting modes, the UI needs various improvements, subpatching and polyphonic features need improvements, and we need a test framework to ensure top quality.</p>
 <p>We also believe that creating external modules should be very simple, so that third-parties can provide their own module collections. The API is not quite stable yet, but we&#8217;re getting there. This is what an example module looks like:</p>
-<pre class="brush: xml; title: ; notranslate">
+<pre class="brush: xml; notranslate">
   &lt;module id=&quot;mix3&quot; name=&quot;3ch mixer&quot;&gt;
     &lt;params&gt;
       &lt;inlet id=&quot;in1&quot;/&gt;
@@ -7563,7 +7220,7 @@ Out.ar(out, sum);
 </pre>
 <p>It&#8217;s that simple!</p>
 <p>But what if you would like to inject custom features? AlgAudio has a built-in plugin system. Each module may come with custom logic. The C++ interface allows interaction with literally any other AlgAudio component (you might even get as far as to, say, get your module to modify how other modules are displayed!). Below is the source of a simple module that sums the values of two parameters, and outputs the result as a third parameter.</p>
-<pre class="brush: cpp; title: ; notranslate">
+<pre class="brush: cpp; notranslate">
 class DataSum : public AlgAudio::Module{
   void on_param_set(std::string name, float value){
     float v  = GetParamControllerByID(&quot;input1&quot;)-&gt;Get();
@@ -7573,25 +7230,25 @@ class DataSum : public AlgAudio::Module{
 };
 </pre>
 <p>This source code should be pretty self-explanatory. Does it get much more complex? Here&#8217;s a sequencer module that outputs a hard-coded sequence:</p>
-<pre class="brush: cpp; title: ; notranslate">
+<pre class="brush: cpp; notranslate">
 class SimpleSeq : public AlgAudio::Module{
 public:
   int i = 7;
-  int seq[8] = {60, 62, 64, 65, 64, 62, 69, 67};
+  int seq&#x5B;8] = {60, 62, 64, 65, 64, 62, 69, 67};
   const  float fill = 0.8;
   void on_init(){
     step();
   }
   void step(){
     i = (i+1)%8;
-    int note = seq[i];
+    int note = seq&#x5B;i];
     float period = GetParamControllerByID(&quot;period&quot;)-&gt;Get();
     GetParamControllerByID(&quot;freq&quot;)-&gt;Set( AlgAudio::Utilities::mtof(note) );
     GetParamControllerByID(&quot;gate&quot;)-&gt;Set(1.0f);
-    timerhandles += AlgAudio::Timer::Schedule(period * fill, [this](){
+    timerhandles += AlgAudio::Timer::Schedule(period * fill, &#x5B;this](){
       GetParamControllerByID(&quot;gate&quot;)-&gt;Set(0.0f);
     });
-    timerhandles += AlgAudio::Timer::Schedule(period, [this](){
+    timerhandles += AlgAudio::Timer::Schedule(period, &#x5B;this](){
       step();
     });
   }
