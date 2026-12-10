@@ -6,68 +6,42 @@
     <description>Fresh posts from the Planet Ubuntu</description>
     <language>en</language>
     <generator>json-to-rss (GitHub Actions)</generator>
-    <lastBuildDate>Wed, 09 Dec 2026 10:19:52 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 13:39:31 GMT</lastBuildDate>
     <ttl>60</ttl>
     <atom:link href="https://ubuntu-community-team.github.io/terra//feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Ubuntu for robotics demo part 1: installing and running a robot with ROS &amp;#038; snaps</title>
-      <link>https://ubuntu.com//blog/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-with-ros-snaps</link>
-      <guid isPermaLink="true">https://ubuntu.com//blog/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-with-ros-snaps</guid>
-      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
-      <description><![CDATA[<p>Ubuntu has long been the base operating system for robotics. It is the primary target platform for ROS, a widely used robotics framework with more than 1.3 million unique users, that synchronizes its own releases directly with Ubuntu LTS. Ubuntu is often the number one choice as a prototyping and development platform for robots, but its capabilities goes beyond this initial stage. Indeed, Ubuntu can support scaling to production and commercializing robotics products. Long-term support, CRA compliance and remote operations can be handled by combining Ubuntu Pro (Canonical’s comprehensive subscription for open source security and support) with the snap ecosystem. </p>
-<p>In order to demonstrate how you can move from prototype to production, we’ve created a walkthrough using a leader follower setup with two affordable SO-101 robotics arms. This kind of setup is often used to gather real-world data on a specific task. With a skilled operator, we can collect valuable data to have the robot arm learn how to perform a task on its own after a few demonstrations.</p>
-<p>In this first part, we install the necessary drivers and software to run the two arms. Using the power of our ROS snaps, we demonstrate how to set up a full working system using Ubuntu and ROS. This can be installed on a laptop or one of our <a href="https://ubuntu.com/certified/search?category=IoT">partners’ certified hardware boards</a>.</p>
-<p><strong>Want to see this setup in action?</strong></p>
-<p> <a aria-label=" (opens in a new tab)" class="p-button--small p-button--positive" href="https://www.youtube.com/watch?v=LjG_Bjsyfw4" rel="noreferrer noopener" target="_blank">Check out our full video demonstration on YouTube</a></p>
-<h2 class="wp-block-heading"><strong>From prototype to production: why packaging matters for robotics companies</strong></h2>
-<p>Building a robot prototype in the lab is exciting. Shipping that same software stack to hundreds of machines in the field is where most robotics teams hit a wall. Keeping them reliable, secure, and up to date over a multi-year lifecycle presents an even bigger challenge.</p>
-<p>In a typical robotics workflow, the gap between a working prototype and a commercial product is filled with custom golden images, hand-built colcon workspaces, conflicting system dependencies, and fragile bash scripts. When a field engineer needs to set up a new unit or update a single controller node, they often end up rebuilding half the workspace or pulling down multi-gigabyte container images over an unstable factory Wi-Fi connection.</p>
-<p>Instead of treating the robot as a single monolithic workspace, we can break the architecture down into modular, self-contained <a href="https://snapcraft.io/docs/">snaps</a>. Snaps are containerized, self-contained software packages for Linux that bundle an application and all its dependencies into a strictly confined, transactionally updatable unit. In the Robotics context, each snap packages a specific function alongside its exact ROS 2 dependencies. This means you need zero source compilation and zero rosdep wrangling on the target machine.</p>
-<p>For our teleoperation setup, the core stack is divided into independent components:</p>
-<ul class="wp-block-list">
-<li><a href="https://snapcraft.io/so101-bringup">so101-bringup</a>: Runs the low-level ros2_control hardware drivers for both the leader and follower arms as a managed background daemon.</li>
-<li><a href="https://snapcraft.io/so101-teleop">so101-teleop</a>: Bridges the joint states from the leader arm to the follower arm so that the follower mirrors the operator’s movements in real time.</li>
-</ul>
-<p>To reproduce the setup, make sure your two SO-101 arms are assembled and calibrated before diving into the software installation (you can follow the standard <a href="https://huggingface.co/docs/lerobot/en/so101">LeRobot SO-101 guide</a> for physical assembly and motor calibration). Once plugged into your laptop or compute board via USB, you only need a clean Ubuntu installation. No pre-installed ROS environment is required.</p>
-<h2 class="wp-block-heading"><strong>Eliminating “works on my machine” with zero-build deployment</strong></h2>
-<p>For an OEM scaling up manufacturing or setting up a data-collection farm with dozens of teleoperation stations, provisioning time matters. You don’t want technicians spending hours compiling drivers on every single station.</p>
-<p>Because snaps package all required libraries and runtime dependencies, bringing up the hardware driver layer on a fresh Ubuntu machine takes a single command:</p>
-<pre class="wp-block-code"><code>sudo snap install so101-bringup</code></pre>
-<p>Behind the scenes, this installs the hardware controller and registers it as a background service managed by systemd. If the robot reboots or a power cycle occurs on the factory floor, the driver stack comes up automatically in a known, reproducible state.</p>
-<h2 class="wp-block-heading"><strong>Least-privilege hardware access and clean configuration</strong></h2>
-<p>In many early-stage robotics projects, applications are given blanket root privileges or run inside privileged containers (–privileged) just to talk to a serial bus or a USB sensor. For a commercial robot operating around humans, that is a significant security and compliance risk: a compromised node shouldn’t have unrestricted access to the host OS or other hardware peripherals.</p>
-<p>Snaps run under <a href="https://snapcraft.io/docs/explanation/security/snap-confinement/">strict confinement</a> by default. Each application is isolated in its own sandbox and can only access hardware or system resources that you explicitly grant through <a href="https://snapcraft.io/docs/reference/interfaces/">snap interfaces</a>. To allow our driver snap to talk to the serial bus servos of the SO-101 arms, we explicitly connect its serial-port plugs:</p>
-<pre class="wp-block-code"><code>sudo snap connect so101-bringup:raw-usb</code></pre>
-<p><em>(Note: Depending on your udev setup, you can also bind specific serial port slots so that only the designated driver can touch the motor bus.)</em></p>
-<h2 class="wp-block-heading"><strong>Decoupling per-robot configuration from application updates</strong></h2>
-<p>Every physical robot has slight hardware variations, from calibration offsets to how USB devices enumerate (/dev/ttyACM0 vs /dev/ttyACM1). In traditional ROS deployments, technicians often SSH into the robot to edit .yaml or .launch.py files directly inside the workspace. The problem hits as soon as you try to ship a software update: local edits either trigger merge conflicts or get wiped out by the new image.</p>
-<p>Snaps solve this by strictly separating immutable application code from mutable configuration data. Because the snap itself is read-only, updating the software never conflicts with local settings, and per-robot configurations persist cleanly across Over-The-Air (OTA) updates and rollbacks.</p>
-<p>Depending on the complexity of your robot, you can handle configuration in a few ways (such as making specific ROS config files <a href="https://ubuntu.com/robotics/docs/en/latest/how-to-guides/packaging/config-a-snap-make-config-overwritable/">overwritable in user data</a>, bundling them in a separate <a href="https://ubuntu.com/robotics/docs/en/latest/how-to-guides/packaging/config-a-snap-using-content-snap/">configuration content snap</a>, or <a href="https://ubuntu.com/robotics/docs/en/latest/how-to-guides/packaging/config-a-snap-pull-from-a-server/">pulling them from a central server</a>). For key runtime parameters like our serial ports, snaps also expose a built-in key-value API (snap set and snap get) that can be called from the CLI or an automated fleet management tool like <a href="https://ubuntu.com/landscape">Landscape</a>:</p>
-<pre class="wp-block-code"><code>sudo snap set so101-bringup leader-usb-port=/dev/ttyACM0
-sudo snap set so101-bringup follower-usb-port=/dev/ttyACM1
-sudo snap restart so101-bringup</code></pre>
-<h2 class="wp-block-heading"><strong>Modular features: enabling teleoperation on demand</strong></h2>
-<p>As a robotics company evolves its product, different customers and various stages of the workflow require different capabilities. During data collection, you need human-in-the-loop teleoperation. Later in deployment, you might swap teleoperation for an autonomous policy while keeping the exact same hardware bringup layer underneath.</p>
-<p>Because our architecture is modular, adding teleoperation doesn’t require touching or recompiling the hardware driver. We install the teleoperation node as its own independent snap:</p>
-<pre class="wp-block-code"><code>sudo snap install so101-teleop</code></pre>
-<p>Once installed, so101-teleop starts listening to the leader arm’s joint states published by so101-bringup and streams position commands back to the follower arm. Grab the leader arm and move it by hand, and you will see the follower arm mirror your motions immediately.</p>
-<p>If you ever need to push a bug fix to the teleoperation logic or roll back a bad update, <a href="https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/">snap refresh</a> and snap revert handle it transactionally for so101-teleop alone. The underlying hardware drivers in so101-bringup remain untouched.</p>
-<h2 class="wp-block-heading"><strong>On-demand diagnostics and visualization without polluting the host OS</strong></h2>
-<p>A common headache during bringup and field maintenance is inspecting what the robot is doing under the hood. In production, robots typically run a minimal, headless Ubuntu Server image to keep the system lean and deterministic—meaning GUI tools like RViz or PlotJuggler aren’t installed on the robot. Meanwhile, when a field technician plugs in a laptop to diagnose an issue, you don’t want them spending half an hour setting up APT repositories, installing a full ros-desktop distribution, or compiling visualization plugins just to check a joint curve.</p>
-<p>Because Canonical packages standard ROS 2 developer tools as standalone snaps, any Ubuntu laptop can be turned into a diagnostic station in seconds, without installing ROS 2 on the host OS, by pulling the channel that matches your robot’s ROS distribution:</p>
-<pre class="wp-block-code"><code>sudo snap install rviz2
-sudo snap install plotjuggler</code></pre>
-<ul class="wp-block-list">
-<li><strong>3D state inspection with </strong><a href="https://snapcraft.io/rviz2">RViz 2</a>: Launch rviz2 to visualize the live robot model (TF tree and joint states) and verify that the physical calibration matches the digital twin.</li>
-<li><strong>Real-time telemetry with </strong><a href="https://snapcraft.io/plotjuggler">PlotJuggler</a>: Launch plotjuggler and subscribe to /joint_states and /dynamic_joint_states. You can compare the leader’s target trajectory against the follower’s actual tracking performance in real time. This is crucial for spotting mechanical friction, control lag, or servo saturation before recording training datasets.</li>
-</ul>
-<p>If you need to run these tools temporarily you can just use snap remove to cleanly strip them back out with all their dependencies, leaving your base OS completely untouched.</p>
-<h2 class="wp-block-heading"><strong>What’s next?</strong></h2>
-<p>In just a few commands, we went from a clean Ubuntu installation to a working, modular leader-follower robotic system without cloning a single repository or compiling a workspace. More importantly, we built it using an architecture that scales: confined hardware access, clean configuration management, and independent, transactional software modules.</p>
-<p>Getting a teleoperated setup running on a single workbench is only the first step, though. How do you safely test new capabilities, like a protective stop, and roll out updates across a fleet of robots without manual intervention?</p>
-<p>In <strong>Part 2</strong>, we will expand this modular architecture without modifying a single line of our existing bringup or teleop snaps. We will introduce a dedicated protective-stop safety layer (so101-safety) from the edge channel, validate it on our robot, and show how to scale software deployments and monitor fleet health across a QA fleet using <a data-id="https://ubuntu.com/landscape" data-type="link" href="https://ubuntu.com/landscape">Canonical Landscape</a>.</p>
-<p><br/></p>
-<p></p>]]></description>
+      <title>Anbox Cloud now supports multiple displays</title>
+      <link>https://ubuntu.com//blog/anbox-cloud-now-supports-multiple-displays</link>
+      <guid isPermaLink="true">https://ubuntu.com//blog/anbox-cloud-now-supports-multiple-displays</guid>
+      <pubDate>Tue, 08 Dec 2026 12:36:01 GMT</pubDate>
+      <description><![CDATA[<p><em>One Android instance, many displays</em></p>
+<p>Android operating systems (OSs) are capable of handling multiple screens and dispatching apps on each of them. Automotive infotainment systems and industrial applications running on Android often use multiple displays to show different information and support various user actions.</p>
+<p>But how do developers design and test such interactions without depending on specific hardware configurations?</p>
+<p><a href="https://canonical.com/anbox-cloud">Anbox Cloud 1.31</a> introduces multi-display support, so developers are able to now run multiple independent displays in a single virtualized Android instance.</p>
+<figure class="wp-block-video"><video controls="" loop="" muted="" playsinline="" src="https://ubuntu.com/wp-content/uploads/f974/MD-demo.mp4"></video><figcaption class="wp-element-caption">Anbox Multiple Displays</figcaption></figure>
+<h2 class="wp-block-heading">Multiple screens, one Android instance</h2>
+<p>Until Anbox Cloud 1.31, an Anbox Cloud instance could only expose one display. With multi-display support, developers can configure up to four displays including the primary display, each with its own resolution, density, and frame rate.</p>
+<p>Instead of simply mirroring the screen, each display has a separate video track within a single streaming session, so one instance can show different apps or activities. Users can see and use each display directly in the same browser page from the Anbox Cloud dashboard.</p>
+<p>With the <a href="https://canonical.com/anbox-cloud/docs/reference/sdks/">Anbox Streaming Software Development Kit (SDK)</a>, developers can also create multi-display streaming clients. They can decide how to present the displays in their own interface, and can route user input to the corresponding Android display.</p>
+<p>Development teams can collaborate by using the instance copy feature to duplicate the same multi-screen environment across multiple Android instances in the cloud. This allows developers to work on different features in parallel, each with their own instance. They can also experiment with different display configurations for their applications without changing their physical hardware setup. This reduces the time teams spend setting up test environments and helps to avoid delays when physical test benches are already in use.</p>
+<figure class="wp-block-image size-full"><img alt="" height="768" loading="lazy" sizes="(min-width: 1376px) 1376px, 100vw" src="https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_1376/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2Fb5ce%2Fimage.png" srcset="https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_460/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2Fb5ce%2Fimage.png 460w, https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_620/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2Fb5ce%2Fimage.png 620w, https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_1036/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2Fb5ce%2Fimage.png 1036w, https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_1681/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2Fb5ce%2Fimage.png 1681w, https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_1920/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2Fb5ce%2Fimage.png 1920w, https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,c_fill,w_1376/https%3A%2F%2Fubuntu.com%2Fwp-content%2Fuploads%2Fb5ce%2Fimage.png 1376w" width="1376"/></figure>
+<p class="has-text-align-center"><em>The Anbox Cloud dashboard, showcasing multi-display support</em></p>
+<h2 class="wp-block-heading">What will YOU do with it?</h2>
+<p>Another interesting use case for multi-display support is automotive. Cars today have multiple types of screens, including an infotainment display and a digital instrument cluster.</p>
+<p>Anbox Cloud supports <a href="https://ubuntu.com/blog/virtualized-android-comes-to-anbox-cloud">Cuttlefish-based Android Automotive OS (AAOS) images</a>, enabling automotive infotainment developers to simulate such multi-screen configurations in a single Android instance. This could be used to visualize how the navigation content appears on the primary infotainment screen and the dashboard, or test how interactions on one device affect content on another display, providing they are using an Android image and apps which enable such interactions.</p>
+<p>This makes it possible for teams to provide their approval to these user interfaces sooner and with more precision, without having to depend on a vehicle prototype or a hardware bench for each modification.</p>
+<p>Multi-display support can also help developers beyond the automotive sector to test productivity applications that cover multiple screens. Another use case is digital signage, where each display can have independent content. In industrial environments, developers can test systems that use one display to monitor equipment and another to provide operators with interactive controls.</p>
+<h2 class="wp-block-heading">Getting started</h2>
+<p>Developers can choose to configure multiple displays when they provision a virtualized Android instance using either the Anbox Cloud dashboard or the command-line interface (CLI).</p>
+<p>When Android boots, all displays are available.</p>
+<p>Check out our <a href="https://canonical.com/anbox-cloud/docs/explanation/multi-display/#exp-multi-display">multi-display documentation</a> and our <a href="https://canonical.com/anbox-cloud/docs/howto/instance/create-multi-display-instance/#howto-create-multi-display-instance">guide to creating an instance with multiple displays</a>.</p>
+<p>Learn more about what’s new in Anbox Cloud 1.31 in our <a href="https://canonical.com/anbox-cloud/docs/reference/release-notes/1.31.0/">release notes</a>.</p>
+<h1 class="wp-block-heading">Further reading</h1>
+<p><a href="https://canonical.com/anbox-cloud">Learn more about Anbox Cloud or contact our team to discuss your use case</a></p>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p>Android is a trademark of Google LLC.</p>
+<p>Anbox Cloud uses assets available through the Android Open Source Project.</p>
+<p>The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the<a href="https://creativecommons.org/licenses/by/3.0/"> Creative Commons</a> 3.0 Attribution License.</p>]]></description>
       <source url="https://ubuntu.com/blog/feed/">Ubuntu Blog</source>
     </item>
     <item>
@@ -3157,140 +3131,6 @@ ubuntu@security-sshkeysignpwn:~/ssh-keysign-pwn$ </code></pre>
 
 <p class="wp-block-paragraph">I attempted to use new API additions in recent Qt 6 versions to interact with a few real-world REST services. The additions are valuable, but it seems that there are a few places where improvements might be possible. My attempt to make the API feel closer to what developers in other environments might be accustomed to had some success, but I&#8217;m not sure <code>QFuture</code> is really intended to be used this way.<br>Do readers have any feedback? Would using QCoro improve the coroutine experience? Is it very unusual to create an application with QWidgets instead of QML these days? Should I have used PyQt and the python networking APIs?</p>]]></description>
       <source url="https://steveire.wordpress.com/feed/?mrss=off">Stephen Kelly</source>
-    </item>
-    <item>
-      <title>Free software activity in November 2025</title>
-      <link>https://www.chiark.greenend.org.uk/~cjwatson/blog/activity-2025-11.html</link>
-      <guid isPermaLink="true">https://www.chiark.greenend.org.uk/~cjwatson/blog/activity-2025-11.html</guid>
-      <pubDate>Thu, 04 Dec 2025 17:55:59 GMT</pubDate>
-      <description><![CDATA[<p>My Debian contributions this month were all
-<a href="https://www.freexian.com/about/debian-contributions/">sponsored</a> by
-Freexian.  I had a bit less time than usual, because Freexian collaborators
-gathered in Marseille this month for our yearly sprint, doing some planning
-for next&nbsp;year.</p>
-<p>You can also support my work directly via
-<a href="https://liberapay.com/cjwatson">Liberapay</a> or <a href="https://github.com/sponsors/cjwatson">GitHub
-Sponsors</a>.</p>
-<h2>OpenSSH</h2>
-<p>I began preparing for the second stage of the <a href="https://lists.debian.org/debian-devel/2024/04/msg00044.html"><span class="caps">GSS</span>-<span class="caps">API</span> key exchange package
-split</a> (some
-details have changed since that message).  It seems that we&#8217;ll need to wait
-until Ubuntu 26.04 <span class="caps">LTS</span> has been released, but that&#8217;s close enough that it&#8217;s
-worth making sure we&#8217;re ready.  This month I just did some packaging
-cleanups that would otherwise have been annoying to copy, such as removing
-support for direct upgrades from pre-bookworm.  I&#8217;m considering some other
-package rearrangements to make the split easier to manage, but haven&#8217;t made
-any decisions here&nbsp;yet.</p>
-<p>This also led me to start on a long-overdue bug triage pass, mainly
-consisting of applying usertags to lots of our open bugs to sort them by
-which program they apply to, and also closing a few that have been fixed,
-since some bugs will eventually need to be reassigned to <span class="caps">GSS</span>-<span class="caps">API</span> packages
-and it would be helpful to make them easier to find.  At the time of
-writing, about 30% of the bug list remains to be categorized this&nbsp;way.</p>
-<h2>Python&nbsp;packaging</h2>
-<p>I upgraded these packages to new upstream&nbsp;versions:</p>
-<ul>
-<li>aioftp</li>
-<li>basemap (fixing <a href="https://bugs.debian.org/1119728">Cython 3.1
-  compatibility</a>)</li>
-<li>billiard</li>
-<li>black</li>
-<li>django-phonenumber-field</li>
-<li>flask-security</li>
-<li>flufl.i18n</li>
-<li>langtable</li>
-<li>mariadb-connector-python</li>
-<li>peewee (fixing <a href="https://bugs.debian.org/1119757">Cython 3.1
-  compatibility</a>)</li>
-<li>pydantic</li>
-<li>pydantic-core</li>
-<li>pydantic-settings</li>
-<li>pylsqpack</li>
-<li>pymongo</li>
-<li>pymssql</li>
-<li>pyodbc</li>
-<li>python-auditwheel (<a href="https://github.com/pypa/auditwheel/pull/640">contributed follow-up fix
-  upstream</a>)</li>
-<li>python-avro</li>
-<li>python-bleach</li>
-<li>python-btrees</li>
-<li>python-certifi</li>
-<li>python-charset-normalizer</li>
-<li>python-colorlog</li>
-<li>python-django-channels</li>
-<li>python-django-constance</li>
-<li>python-django-contact-form</li>
-<li>python-django-hashids</li>
-<li>python-djvulibre (fixing <a href="https://bugs.debian.org/1119766">Cython 3.1
-  compatibility</a>)</li>
-<li>python-evalidate</li>
-<li>python-legacy-cgi</li>
-<li>python-openstep-plist (fixing <a href="https://bugs.debian.org/1119767">Cython 3.1
-  compatibility</a>)</li>
-<li>python-pytest-run-parallel</li>
-<li>python-pytokens</li>
-<li>python-tblib</li>
-<li>python-webargs</li>
-<li>pyupgrade</li>
-<li>sqlfluff</li>
-<li>trove-classifiers</li>
-<li>ttconv</li>
-<li>wcwidth</li>
-<li>zope.hookable</li>
-<li>zope.i18nmessageid (removing <a href="https://bugs.debian.org/1084014">run-time dependency on
-  setuptools</a>)</li>
-<li>zope.interface</li>
-<li>zope.proxy</li>
-<li>zope.security (removing <a href="https://bugs.debian.org/1084018">run-time dependency on
-  setuptools</a>)</li>
-<li>zope.sqlalchemy</li>
-</ul>
-<p>I packaged <a href="https://bugs.debian.org/1120507">django-pgtransaction</a> and
-backported it to trixie, since we plan to use it in Debusine; and I adopted
-python-certifi for the Python&nbsp;team.</p>
-<p>I fixed or helped to fix several other build/test&nbsp;failures:</p>
-<ul>
-<li><a href="https://bugs.debian.org/1119744">kivy</a></li>
-<li><a href="https://bugs.debian.org/1120242">mypy</a></li>
-<li><a href="https://bugs.debian.org/1114284">pytest-mypy-testing</a> (<a href="https://github.com/davidfritzsche/pytest-mypy-testing/pull/57">contributed
-  upstream</a>)</li>
-<li><a href="https://salsa.debian.org/python-team/packages/python-cytoolz/-/commit/52856c4c1d1bc9fab0241e4c1b0d20d75bdaa99a">python-cytoolz</a></li>
-<li><a href="https://bugs.debian.org/1120725">python-discord</a></li>
-<li><a href="https://bugs.debian.org/1120469">python-ncls</a>, fixing some failures in&nbsp;pyranges</li>
-<li><a href="https://bugs.debian.org/1121095">pyxdg</a></li>
-<li><a href="https://bugs.debian.org/1114415">traitlets</a></li>
-<li><a href="https://bugs.debian.org/1120228">twine</a></li>
-</ul>
-<p>I fixed a couple of other&nbsp;bugs:</p>
-<ul>
-<li><a href="https://bugs.debian.org/1119801">pmix: B-D on python3-all-dev, but not built for all supported Python3&nbsp;versions</a></li>
-<li><a href="https://bugs.debian.org/1064621">python-certifi: Package not compatible with&nbsp;multiarch</a></li>
-</ul>
-<h2>Other bits and&nbsp;pieces</h2>
-<ul>
-<li><a href="https://bugs.debian.org/1087524">cdebconf: Move to&nbsp;/usr/lib/apt/apt-extracttemplates</a></li>
-<li><a href="https://salsa.debian.org/debian/devscripts/-/merge_requests/588">devscripts: Restore dpkg-dev&nbsp;dependency</a></li>
-<li><a href="https://bugs.debian.org/1121577">groff: Missing information about some utilities in the &#8220;contrib&#8221;&nbsp;directory</a></li>
-</ul>
-<h2>Code&nbsp;reviews</h2>
-<ul>
-<li><a href="https://bugs.debian.org/1119914">base-passwd: French translation</a> (merged
-  and&nbsp;uploaded)</li>
-<li><a href="https://salsa.debian.org/installer-team/cdebconf/-/merge_requests/23">cdebconf: Consider using the standard dh sequence in
-  d/rules</a>
-  (merged and&nbsp;uploaded)</li>
-<li><a href="https://bugs.debian.org/430151">cdebconf: Multiple select is not right aligned in
-  Hebrew</a> (patch fails to build; asked
-  reporter for an&nbsp;update)</li>
-<li><a href="https://bugs.debian.org/1078936">cdebconf: Allow building without
-  libglib2.0-dev</a> (merged and&nbsp;uploaded)</li>
-<li><a href="https://bugs.debian.org/1121035">pydantic-core</a> (merged and&nbsp;uploaded)</li>
-<li>pymongo (sponsored adoption by Aryan&nbsp;Karamtoth)</li>
-<li><a href="https://salsa.debian.org/python-team/packages/maturin/-/merge_requests/1">python-maturin: Add missing build
-  dependencies</a>
-  (merged and&nbsp;uploaded)</li>
-</ul>]]></description>
-      <source url="https://www.chiark.greenend.org.uk/~cjwatson/blog/feeds/tag/planet-ubuntu.atom.xml">Colin Watson</source>
     </item>
     <item>
       <title>Why I Won’t Be Attending or Speaking at Ubuntu Summit 25.10</title>
