@@ -6,7 +6,7 @@
     <description>Fresh posts from the Planet Ubuntu</description>
     <language>en</language>
     <generator>json-to-rss (GitHub Actions)</generator>
-    <lastBuildDate>Mon, 21 Dec 2026 04:31:11 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 05:52:22 GMT</lastBuildDate>
     <ttl>60</ttl>
     <atom:link href="https://ubuntu-community-team.github.io/terra//feed.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -76,6 +76,368 @@ ros2 topic pub /safety/protective_stop std_msgs/msg/Bool "{data: true}"</code></
 </ul>
 <p></p>]]></description>
       <source url="https://ubuntu.com/blog/feed/">Ubuntu Blog</source>
+    </item>
+    <item>
+      <title>Ubuntu Weekly Newsletter Issue 975</title>
+      <link>https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-issue-975/93187</link>
+      <guid isPermaLink="true">https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-issue-975/93187</guid>
+      <pubDate>Mon, 14 Dec 2026 23:33:53 GMT</pubDate>
+      <description><![CDATA[<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/8/8/8831ee40a8aa53ba3972751d598fefba8ac7d279.png" data-download-href="/uploads/short-url/jqPUxySZDw2bO39PWjRKSjyjhDr.png?dl=1" title="header"><img src="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/8/8/8831ee40a8aa53ba3972751d598fefba8ac7d279.png" alt="header" data-base62-sha1="jqPUxySZDw2bO39PWjRKSjyjhDr" width="522" height="111"></a></div><p></p>
+<h1><a name="p-240929-ubuntu-weekly-news-1" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-weekly-news-1" aria-label="Heading link"></a>Ubuntu Weekly News</h1>
+<h2><a name="p-240929-uwn-issue-975-december-13-19-2026-2" class="anchor" href="https://discourse.ubuntu.com#p-240929-uwn-issue-975-december-13-19-2026-2" aria-label="Heading link"></a>UWN Issue 975 December 13-19 2026.</h2>
+<p>Welcome to the Ubuntu Weekly Newsletter, Issue 975 for the week of December 13 - 19, 2026.</p>
+<h2><a name="p-240929-in-this-issue-3" class="anchor" href="https://discourse.ubuntu.com#p-240929-in-this-issue-3" aria-label="Heading link"></a>In this Issue</h2>
+<ul>
+<li>Tenacious Snapshot 2 released</li>
+<li>Ubuntu Membership Board Elections 2026 Postponed Until January 17th 2027</li>
+<li>Security advisory: Fixes available for multiple vulnerabilities affecting LXD</li>
+<li>Ubuntu Stats</li>
+<li>Hot in Support</li>
+<li>Other Meeting Reports</li>
+<li>Upcoming Meetings and Events</li>
+<li>Ubuntu Circles! (LoCo) News</li>
+<li>Ubuntu @ Everything Open 2027 Australia</li>
+<li>Ubuntu @ PyCon Namibia 2027</li>
+<li>Ubuntu Circles! (LoCo) Events</li>
+<li>Ubuntu Discourse</li>
+<li>Call for testing: ubuntu-frame (24, 26 tracks), mesa-2404, mesa-2604</li>
+<li>Greenfield development: small investments that helped our team</li>
+<li>Edubuntu transition</li>
+<li>Future of Edubuntu</li>
+<li>Ubuntu Studio’s transition team</li>
+<li>Giving Ubuntu Core a face – An Ubuntu Core concept image (Part 3)</li>
+<li>Ubuntu Summit 26.10 is a wrap. Here’s to 27.04!</li>
+<li>Localization of The Ubuntu OS Documentation</li>
+<li>Other Community News</li>
+<li>Ubuntu Cloud News</li>
+<li>Canonical News</li>
+<li>In the Blogosphere</li>
+<li>Security and Updates for Ubuntu 22.04, 24.04, 26.04 and 26.10</li>
+<li>And much more!</li>
+</ul>
+<h2><a name="p-240929-general-community-news-4" class="anchor" href="https://discourse.ubuntu.com#p-240929-general-community-news-4" aria-label="Heading link"></a>General Community News</h2>
+<h3><a name="p-240929-tenacious-snapshot-2-released-5" class="anchor" href="https://discourse.ubuntu.com#p-240929-tenacious-snapshot-2-released-5" aria-label="Heading link"></a>Tenacious Snapshot 2 released</h3>
+<p>Utkarsh Gupta on behalf of the Ubuntu Release team tells us that the second monthly Tenacious snapshot can be downloaded for testing. We’re given links, reminded these images aren’t production-ready, and given additional details.</p>
+<p><a href="https://discourse.ubuntu.com/t/tenacious-snapshot-2-released/93347">https://discourse.ubuntu.com/t/tenacious-snapshot-2-released/93347</a></p>
+<ul>
+<li>Ubuntu 27.04 Snapshot 2 Released For Testing - <a href="https://www.phoronix.com/news/Ubuntu-27.04-Snapshot-2">https://www.phoronix.com/news/Ubuntu-27.04-Snapshot-2</a></li>
+</ul>
+<h3><a name="p-240929-ubuntu-membership-board-elections-2026-postponed-until-january-17th-2027-6" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-membership-board-elections-2026-postponed-until-january-17th-2027-6" aria-label="Heading link"></a>Ubuntu Membership Board Elections 2026 Postponed Until January 17th 2027</h3>
+<p>Wild_Man (Larry) on behalf of the Ubuntu Community Council reminds us that Ubuntu Membership Board elections were suspended; Larry provides a link to remind us why, and tells us the election will restart on January 17, 2027. He offers an apology for any inconvenience.</p>
+<p><a href="https://discourse.ubuntu.com/t/ubuntu-membership-board-elections-2026-postponed-until-january-17th-2027/93355">https://discourse.ubuntu.com/t/ubuntu-membership-board-elections-2026-postponed-until-january-17th-2027/93355</a></p>
+<h3><a name="p-240929-security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd-7" class="anchor" href="https://discourse.ubuntu.com#p-240929-security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd-7" aria-label="Heading link"></a>Security advisory: Fixes available for multiple vulnerabilities affecting LXD</h3>
+<p>Julian Pelizäus gives us a Security Advisory advising of fixes being available for multiple vulnerabilities affecting LXD. This extensive post discusses the fixes, provides us with some update notes and fixed snap versions, and includes brief details of the many vulnerability disclosures, including CVE details.</p>
+<p><a href="https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377/">https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377/</a></p>
+<h2><a name="p-240929-ubuntu-stats-8" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-stats-8" aria-label="Heading link"></a>Ubuntu Stats</h2>
+<h3><a name="p-240929-bug-stats-9" class="anchor" href="https://discourse.ubuntu.com#p-240929-bug-stats-9" aria-label="Heading link"></a>Bug Stats</h3>
+<ul>
+<li>Open: 156603 (+199)</li>
+<li>Critical: 295 (-1)</li>
+<li>Unconfirmed: 91902 (+146)</li>
+</ul>
+<p>As always, the Bug Squad needs more help. If you want to get started, please see: <a href="https://wiki.ubuntu.com/BugSquad">https://wiki.ubuntu.com/BugSquad</a></p>
+<h3><a name="p-240929-translations-10" class="anchor" href="https://discourse.ubuntu.com#p-240929-translations-10" aria-label="Heading link"></a>Translations</h3>
+<ul>
+<li>Swedish: 100.00% (0/4816)</li>
+<li>Albanian: 98.38% (6165/0)</li>
+<li>Ukrainian: 89.30% (40787/1331)</li>
+<li>German: 87.04% (49400/575)</li>
+<li>French: 86.02% (53322/6512)</li>
+</ul>
+<h2><a name="p-240929-hot-in-support-11" class="anchor" href="https://discourse.ubuntu.com#p-240929-hot-in-support-11" aria-label="Heading link"></a>Hot in Support</h2>
+<h3><a name="p-240929-ubuntu-community-discourse-trending-top-5-threads-12" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-community-discourse-trending-top-5-threads-12" aria-label="Heading link"></a>Ubuntu Community Discourse Trending Top 5 Threads</h3>
+<ul>
+<li>Audio popping sound and speaker silence on Ubuntu 24.04 (Huawei MateBook D15 / ES8336 - <a href="https://discourse.ubuntu.com/t/audio-popping-sound-and-speaker-silence-on-ubuntu-24-04-huawei-matebook-d15-es8336/93178">https://discourse.ubuntu.com/t/audio-popping-sound-and-speaker-silence-on-ubuntu-24-04-huawei-matebook-d15-es8336/93178</a></li>
+<li>Minor Bluetooth issues - <a href="https://discourse.ubuntu.com/t/minor-bluetooth-issues/93267">https://discourse.ubuntu.com/t/minor-bluetooth-issues/93267</a></li>
+<li>Issue updating Ubuntu Mate from 24.04 to 26.04 - <a href="https://discourse.ubuntu.com/t/issue-updating-ubuntu-mate-from-24-04-to-26-04/93381">https://discourse.ubuntu.com/t/issue-updating-ubuntu-mate-from-24-04-to-26-04/93381</a></li>
+<li>Bluetooth mouse jitters and stutters - <a href="https://discourse.ubuntu.com/t/bluetooth-mouse-jitters-and-stutters/93405">https://discourse.ubuntu.com/t/bluetooth-mouse-jitters-and-stutters/93405</a></li>
+<li>Xubuntu: upgrade 24.04 to 26.04.1 fails - <a href="https://discourse.ubuntu.com/t/xubuntu-upgrade-24-04-to-26-04-1-fails/93419">https://discourse.ubuntu.com/t/xubuntu-upgrade-24-04-to-26-04-1-fails/93419</a></li>
+</ul>
+<p>Find more support at: <a href="https://discourse.ubuntu.com/c/support-and-help/306">https://discourse.ubuntu.com/c/support-and-help/306</a></p>
+<h3><a name="p-240929-ask-ubuntu-top-questions-13" class="anchor" href="https://discourse.ubuntu.com#p-240929-ask-ubuntu-top-questions-13" aria-label="Heading link"></a>Ask Ubuntu Top Questions</h3>
+<ul>
+<li>I forgot the disk unlock password on a new install - <a href="https://askubuntu.com/questions/1574442/i-forgot-the-disk-unlock-password-on-a-new-install">https://askubuntu.com/questions/1574442/i-forgot-the-disk-unlock-password-on-a-new-install</a></li>
+<li>How to type capital ç? - <a href="https://askubuntu.com/questions/1574484/how-to-type-capital-%c3%a7">https://askubuntu.com/questions/1574484/how-to-type-capital-ç</a></li>
+<li>How to workaround the issue that core-utils have become much slower in 26.04 than in 24.04? - <a href="https://askubuntu.com/questions/1574434/how-to-workaround-the-issue-that-core-utils-have-become-much-slower-in-26-04-tha">https://askubuntu.com/questions/1574434/how-to-workaround-the-issue-that-core-utils-have-become-much-slower-in-26-04-tha</a></li>
+<li>How do I specify a more user-friendly name for a USB thumb drive? - <a href="https://askubuntu.com/questions/1574425/how-do-i-specify-a-more-user-friendly-name-for-a-usb-thumb-drive">https://askubuntu.com/questions/1574425/how-do-i-specify-a-more-user-friendly-name-for-a-usb-thumb-drive</a></li>
+<li>Ubuntu 26.10 problem with PPAs - <a href="https://askubuntu.com/questions/1574444/ubuntu-26-10-problem-with-ppas">https://askubuntu.com/questions/1574444/ubuntu-26-10-problem-with-ppas</a></li>
+</ul>
+<p>Ask (and answer!) questions at: <a href="https://askubuntu.com/">https://askubuntu.com/</a></p>
+<h2><a name="p-240929-other-meeting-reports-14" class="anchor" href="https://discourse.ubuntu.com#p-240929-other-meeting-reports-14" aria-label="Heading link"></a>Other Meeting Reports</h2>
+<ul>
+<li>[daily] Server Triage Reports - <a href="https://discourse.ubuntu.com/c/project/server/17">https://discourse.ubuntu.com/c/project/server/17</a></li>
+<li>+1 Maintenance Report from 2026-12-07 to 2026-12-11 - <a href="https://discourse.ubuntu.com/t/1-maintenance-report-from-2026-12-07-to-2026-12-11/93212">https://discourse.ubuntu.com/t/1-maintenance-report-from-2026-12-07-to-2026-12-11/93212</a></li>
+<li>On the road to glibc 2.45 in tenacious - <a href="https://discourse.ubuntu.com/t/on-the-road-to-glibc-2-45-in-tenacious/93252">https://discourse.ubuntu.com/t/on-the-road-to-glibc-2-45-in-tenacious/93252</a></li>
+<li>+1 Maintenance report from 2026-12-14 to 2026-12-17 - <a href="https://discourse.ubuntu.com/t/1-maintenance-report-from-2026-12-14-to-2026-12-17/93357">https://discourse.ubuntu.com/t/1-maintenance-report-from-2026-12-14-to-2026-12-17/93357</a></li>
+<li>+1 Maintenance report from 2026-12-15 to 2026-12-18 - <a href="https://discourse.ubuntu.com/t/1-maintenance-report-from-2026-12-15-to-2026-12-18/93386">https://discourse.ubuntu.com/t/1-maintenance-report-from-2026-12-15-to-2026-12-18/93386</a></li>
+</ul>
+<h2><a name="p-240929-upcoming-meetings-and-events-15" class="anchor" href="https://discourse.ubuntu.com#p-240929-upcoming-meetings-and-events-15" aria-label="Heading link"></a>Upcoming Meetings and Events</h2>
+<ul>
+<li>Ubuntu HPC weekly community call: Wednesday, 23 December, 4:30 - 5:00 PM - <a href="https://meet.jit.si/Ubuntu-HPC">https://meet.jit.si/Ubuntu-HPC</a> | <a href="https://matrix.to/#/#hpc:ubuntu.com" rel="noopener nofollow ugc">https://matrix.to/#/#hpc:ubuntu.com</a></li>
+<li>Lubuntu Weekly Standup: Thursday 24 December, 9:00 - 10:00 PM - <a href="https://matrix.to/#/#lubuntu-devel:ubuntu.com" rel="noopener nofollow ugc">https://matrix.to/#/#lubuntu-devel:ubuntu.com</a> | <a href="https://discourse.ubuntu.com/t/lubuntu-weekly-standup/43699">https://discourse.ubuntu.com/t/lubuntu-weekly-standup/43699</a></li>
+<li>Documentation Community Hour: Friday, 25 December, 4:00 - 5:00 PM BST - <a href="https://discourse.ubuntu.com/t/community-hour/42771">https://discourse.ubuntu.com/t/community-hour/42771</a> | <a href="https://meet.google.com/zcy-onjk-smi">https://meet.google.com/zcy-onjk-smi</a></li>
+</ul>
+<p>Times shown are UTC unless otherwise specified. For more details and further dates please visit: <a href="https://discourse.ubuntu.com/upcoming-events">https://discourse.ubuntu.com/upcoming-events</a></p>
+<h2><a name="p-240929-ubuntu-circles-loco-news-16" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-circles-loco-news-16" aria-label="Heading link"></a>Ubuntu Circles! (LoCo) News</h2>
+<h3><a name="p-240929-ubuntu-everything-open-2027-australia-17" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-everything-open-2027-australia-17" aria-label="Heading link"></a>Ubuntu @ Everything Open 2027 Australia</h3>
+<p>Mauro Gaspari posts for an event with Ubuntu at Everything Open 2027, giving us details of this event on January 20-22, 2027 in Brisbane Australia. This posts gives us some brief details on Ubuntu’s engagement, and provides a link to the Everything Open AU website for more.</p>
+<p><a href="https://discourse.ubuntu.com/t/ubuntu-everything-open-2027/93253">https://discourse.ubuntu.com/t/ubuntu-everything-open-2027/93253</a></p>
+<h3><a name="p-240929-ubuntu-pycon-namibia-2027-18" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-pycon-namibia-2027-18" aria-label="Heading link"></a>Ubuntu @ PyCon Namibia 2027</h3>
+<p>Mauro Gaspari posts this event notification with Ubuntu at PyCon Namibia 2027. We’re given details such as it being on from February 26 through March 5, 2027, told where in Namibia, a link to the Namibia Pycon Org website, and more.</p>
+<p><a href="https://discourse.ubuntu.com/t/ubuntu-pycon-namibia-2027/93265">https://discourse.ubuntu.com/t/ubuntu-pycon-namibia-2027/93265</a></p>
+<h2><a name="p-240929-ubuntu-circles-loco-events-19" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-circles-loco-events-19" aria-label="Heading link"></a>Ubuntu Circles! (LoCo) Events</h2>
+<p>The following LoCo team events are currently scheduled in the next two weeks:</p>
+<ul>
+<li>Atlanta Linux Enthusiasts: Linux Help Session (Online) - Jitsi; 27 December, 3 PM CT - <a href="https://www.heylo.com/event/654bd171-66d1-4317-830f-02f0bda99b8b">https://www.heylo.com/event/654bd171-66d1-4317-830f-02f0bda99b8b</a></li>
+<li>Arizona LoCo: Virtual Installfest/Linux Workshop on line; 02 January, 1000-1600 - Big Blue Button, <a href="https://bbb.azloco.net">https://bbb.azloco.net</a> (co-hosted with the Phoenix Linux User Group)</li>
+<li>Arizona LoCo: AZLOCO Team Meeting on IRC.libera.chat; 03 January, 2100-2130 - IRC channel: <span class="hashtag-raw">#ubuntu.us.az</span></li>
+</ul>
+<p>Looking beyond the next two weeks? Visit the respective Circles!/LoCo team calendar to browse upcoming events.</p>
+<p>Please also see:</p>
+<ul>
+<li>Atlanta Linux Enthusiasts: <a href="https://ale.org/">https://ale.org/</a></li>
+<li>Ubuntu Arizona LoCo: <a href="https://discourse.ubuntu.com/t/upcoming-events-for-azloco/38466">https://discourse.ubuntu.com/t/upcoming-events-for-azloco/38466</a></li>
+<li>Registered LoCo contacts: <a href="https://discourse.ubuntu.com/c/locos/129">https://discourse.ubuntu.com/c/locos/129</a></li>
+</ul>
+<h2><a name="p-240929-ubuntu-discourse-20" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-discourse-20" aria-label="Heading link"></a>Ubuntu Discourse</h2>
+<h3><a name="p-240929-call-for-testing-ubuntu-frame-24-26-tracks-mesa-2404-mesa-2604-21" class="anchor" href="https://discourse.ubuntu.com#p-240929-call-for-testing-ubuntu-frame-24-26-tracks-mesa-2404-mesa-2604-21" aria-label="Heading link"></a>Call for testing: ubuntu-frame (24, 26 tracks), mesa-2404, mesa-2604</h3>
+<p>Michał Sawicz lists a number of mesa and ubuntu-frame snaps that are getting updated. This post gives us the reason for it, and package details of what is now in the candidate track. We’re invited to test them (using them normally), and told they’ll advance to stable in the new year (2027) if problems aren’t reported.</p>
+<p><a href="https://discourse.ubuntu.com/t/call-for-testing-ubuntu-frame-24-26-tracks-mesa-2404-mesa-2604/93204">https://discourse.ubuntu.com/t/call-for-testing-ubuntu-frame-24-26-tracks-mesa-2404-mesa-2604/93204</a></p>
+<h3><a name="p-240929-greenfield-development-small-investments-that-helped-our-team-22" class="anchor" href="https://discourse.ubuntu.com#p-240929-greenfield-development-small-investments-that-helped-our-team-22" aria-label="Heading link"></a>Greenfield development: small investments that helped our team</h3>
+<p>Marina Takara tells us she loves “the freedom that comes with working on a greenfield project”, with this post outlining tools and tips she found helpful in “the early stages of a greenfield project”. After Marina has given us her and team tips, we’re invited to respond with our experiences in our own projects.</p>
+<p><a href="https://discourse.ubuntu.com/t/greenfield-development-small-investments-that-helped-our-team/93226">https://discourse.ubuntu.com/t/greenfield-development-small-investments-that-helped-our-team/93226</a></p>
+<h3><a name="p-240929-edubuntu-transition-23" class="anchor" href="https://discourse.ubuntu.com#p-240929-edubuntu-transition-23" aria-label="Heading link"></a>Edubuntu transition</h3>
+<p>Merlijn Sebrechts of the Ubuntu Community Council updates us on the status of Edubuntu (and Ubuntu Studio) informing us that Aaron Prisk is the new lead for Edubuntu. No transition team had been selected at the time of writing for Ubuntu Studio [see subsequent post in this issue for detail on that. However, co-leads have currently been selected.]</p>
+<p><a href="https://discourse.ubuntu.com/t/call-for-contributors-ubuntu-studio-and-edubuntu/93082/25">https://discourse.ubuntu.com/t/call-for-contributors-ubuntu-studio-and-edubuntu/93082/25</a></p>
+<h3><a name="p-240929-future-of-edubuntu-24" class="anchor" href="https://discourse.ubuntu.com#p-240929-future-of-edubuntu-24" aria-label="Heading link"></a>Future of Edubuntu</h3>
+<p>Aaron Prisk, as the new lead of the Edubuntu project, thanks both Amy and Erich Eickmeyer for their prior stewardship of the Edubuntu project. Aaron reminds us where computing has been in the ‘education world’, and some aims found on the early Edubuntu CD from the Ship-It program long ago, and says the vision remains true today. We’re then shown a ‘view ahead’ with some goals of the Edubuntu project, before we’re told of a new Edubuntu advisory team (if we’re interested in joining, we’re told how), and more.</p>
+<p><a href="https://discourse.ubuntu.com/t/future-of-edubuntu/93353/">https://discourse.ubuntu.com/t/future-of-edubuntu/93353/</a></p>
+<h3><a name="p-240929-ubuntu-studios-transition-team-25" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-studios-transition-team-25" aria-label="Heading link"></a>Ubuntu Studio’s transition team</h3>
+<p>Merlijn Sebrechts of the Ubuntu Community Council reports that Eylul Dogrue (eylul) and Viktor Pashaiev ( steelf) are co-leads in Ubuntu Studio’s transition.</p>
+<p><a href="https://discourse.ubuntu.com/t/call-for-contributors-ubuntu-studio-and-edubuntu/93082/35">https://discourse.ubuntu.com/t/call-for-contributors-ubuntu-studio-and-edubuntu/93082/35</a></p>
+<p>They’re already hard at work, as evidenced in the following (discussion can be found <a href="https://discourse.ubuntu.com/t/ubuntu-studio-27-04-tenacious-roadmap-discussion/93266">here on this site</a>)</p>
+<ul>
+<li>Ubuntu Studio/dev/roadmap - <a href="https://wiki.ubuntu.com/Ubuntu_Studio/dev/roadmap">https://wiki.ubuntu.com/Ubuntu_Studio/dev/roadmap</a></li>
+<li>Ubuntu Studio/dev/access - <a href="https://wiki.ubuntu.com/Ubuntu_Studio/dev/access">https://wiki.ubuntu.com/Ubuntu_Studio/dev/access</a></li>
+<li>Ubuntu Studio: New Co-Leads and 27.04 Plans - <a href="https://discourse.ubuntu.com/t/ubuntu-studio-new-co-leads-and-27-04-plans/93448">https://discourse.ubuntu.com/t/ubuntu-studio-new-co-leads-and-27-04-plans/93448</a></li>
+</ul>
+<h3><a name="p-240929-giving-ubuntu-core-a-face-an-ubuntu-core-concept-image-part-3-26" class="anchor" href="https://discourse.ubuntu.com#p-240929-giving-ubuntu-core-a-face-an-ubuntu-core-concept-image-part-3-26" aria-label="Heading link"></a>Giving Ubuntu Core a face – An Ubuntu Core concept image (Part 3)</h3>
+<p>Oliver Grawert (ogra) continues his series on Ubuntu Core. Oliver mentions tools/demos he creates to show off features, discussing some of the great capabilities some Ubuntu tools provide. Oliver now switches to discussing the new Ubuntu Core Manager, telling us its a GUI on top of ubuntu-frame. We’re shown a screenshot, and told there is a planned toggle to be able to control it via web interface (allowing headless operation). We’re given details, a link so we can download a Ubuntu Core USM Concept image, before he requests we help test it, sharing feedback or any bug reports.</p>
+<p><a href="https://discourse.ubuntu.com/t/giving-ubuntu-core-a-face-an-ubuntu-core-concept-image-part-3/93269">https://discourse.ubuntu.com/t/giving-ubuntu-core-a-face-an-ubuntu-core-concept-image-part-3/93269</a></p>
+<ul>
+<li>Ubuntu Core Manager To Help In Managing Snap-Focused Ubuntu Core Setups - <a href="https://www.phoronix.com/news/Ubuntu-Core-Manager">https://www.phoronix.com/news/Ubuntu-Core-Manager</a></li>
+</ul>
+<h2><a name="p-240929-the-planet-27" class="anchor" href="https://discourse.ubuntu.com#p-240929-the-planet-27" aria-label="Heading link"></a>The Planet</h2>
+<h3><a name="p-240929-ubuntu-summit-2610-is-a-wrap-heres-to-2704-28" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-summit-2610-is-a-wrap-heres-to-2704-28" aria-label="Heading link"></a>Ubuntu Summit 26.10 is a wrap. Here’s to 27.04!</h3>
+<p>Graham Morrison writes that Ubuntu Summit 26.10 “is a wrap”, reminding us what the Summit was, where held and that we could stream it from wherever we were. We’re reminded of the twenty talks, some highlighted with mention of AI, and pointed to Ubuntu 27.04 and the next Summit which will be Ubuntu Summit 27.04. Some photos from the summit are included.</p>
+<p><a href="https://ubuntu.com/blog/ubuntu-summit-26-10-is-a-wrap-heres-to-27-04">https://ubuntu.com/blog/ubuntu-summit-26-10-is-a-wrap-heres-to-27-04</a></p>
+<h3><a name="p-240929-localization-of-the-ubuntu-os-documentation-29" class="anchor" href="https://discourse.ubuntu.com#p-240929-localization-of-the-ubuntu-os-documentation-29" aria-label="Heading link"></a>Localization of The Ubuntu OS Documentation</h3>
+<p>Haowei Hsu of ‘Localize your docs’ announces the ubuntu-os-docs-l10n project and gives us links. We’re told the goal of the project, and invited to come and help with the translation work, or to read the official announcement if we want to learn more.</p>
+<p><a href="https://discourse.ubuntu.com/t/localization-of-the-ubuntu-os-documentation/93429">https://discourse.ubuntu.com/t/localization-of-the-ubuntu-os-documentation/93429</a></p>
+<h2><a name="p-240929-other-community-news-30" class="anchor" href="https://discourse.ubuntu.com#p-240929-other-community-news-30" aria-label="Heading link"></a>Other Community News</h2>
+<h3><a name="p-240929-xfce-422-wallpaper-contest-31" class="anchor" href="https://discourse.ubuntu.com#p-240929-xfce-422-wallpaper-contest-31" aria-label="Heading link"></a>Xfce 4.22 Wallpaper Contest</h3>
+<p>Brian Tarricone calls out for new wallpapers for the Xfce 4.22 release. Details of what is required are given, with the submission deadline on January 10, 2027.</p>
+<p><a href="https://mail.xfce.org/pipermail/xfce-announce/2026-December/001721.html">https://mail.xfce.org/pipermail/xfce-announce/2026-December/001721.html</a></p>
+<h3><a name="p-240929-survey-how-do-you-use-multipass-32" class="anchor" href="https://discourse.ubuntu.com#p-240929-survey-how-do-you-use-multipass-32" aria-label="Heading link"></a>Survey - How do you use Multipass?</h3>
+<p>Celine Noel of the Multipass team at Canonical tells us they’re trying to understand how people use Multipass, in hopes of learning how it can be improved. If you’re willing to help them, we’re asked to spend a few minutes and take a short survey.</p>
+<p><a href="https://discourse.ubuntu.com/t/survey-how-do-you-use-multipass/93369">https://discourse.ubuntu.com/t/survey-how-do-you-use-multipass/93369</a></p>
+<h3><a name="p-240929-ubuntu-matrix-homeserver-upgrade-and-downtime-33" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-matrix-homeserver-upgrade-and-downtime-33" aria-label="Heading link"></a>Ubuntu Matrix homeserver: Upgrade and Downtime</h3>
+<p>Minh Phan Nguyen reports on the completion of a Matrix homeserver upgrade (<a href="https://discourse.ubuntu.com/t/ubuntu-matrix-homeserver-upgrade-and-downtime/45896/52">Daniel Van Nguyen had reported the start</a> of the upgrade beforehand), with details of the version upgrade, some bugs fixed, and a notice that mentioning someone’s name in ‘plain text’ no longer pings them (and how to do it if required). A link to the upstream changelog is provided too.</p>
+<p><a href="https://discourse.ubuntu.com/t/ubuntu-matrix-homeserver-upgrade-and-downtime/45896/53">https://discourse.ubuntu.com/t/ubuntu-matrix-homeserver-upgrade-and-downtime/45896/53</a></p>
+<h2><a name="p-240929-ubuntu-cloud-news-34" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-cloud-news-34" aria-label="Heading link"></a>Ubuntu Cloud News</h2>
+<ul>
+<li>Introducing Ubuntu images optimized for Google Cloud Accelerator-optimized machine family, powered by NVIDIA GPUs - <a href="https://ubuntu.com/blog/introducing-ubuntu-images-optimized-for-google-cloud-accelerator-optimized-machine-family-powered-by-nvidia-gpus">https://ubuntu.com/blog/introducing-ubuntu-images-optimized-for-google-cloud-accelerator-optimized-machine-family-powered-by-nvidia-gpus</a></li>
+</ul>
+<h2><a name="p-240929-canonical-news-35" class="anchor" href="https://discourse.ubuntu.com#p-240929-canonical-news-35" aria-label="Heading link"></a>Canonical News</h2>
+<ul>
+<li>Canonical launches the Ubuntu Certified Security Scanner Program <a href="https://canonical.com/blog/canonical-launches-the-ubuntu-certified-security-scanner-program">https://canonical.com/blog/canonical-launches-the-ubuntu-certified-security-scanner-program</a></li>
+<li>Ubuntu for robotics demo part 2: how to manage robot fleets and updates on Ubuntu - <a href="https://ubuntu.com/blog/ubuntu-for-robotics-demo-part-2-how-to-manage-robot-fleets-and-updates-on-ubuntu">https://ubuntu.com/blog/ubuntu-for-robotics-demo-part-2-how-to-manage-robot-fleets-and-updates-on-ubuntu</a></li>
+</ul>
+<h2><a name="p-240929-in-the-blogosphere-36" class="anchor" href="https://discourse.ubuntu.com#p-240929-in-the-blogosphere-36" aria-label="Heading link"></a>In the Blogosphere</h2>
+<h3><a name="p-240929-ubuntu-touch-ota-23-based-on-ubuntu-2404-lts-is-out-with-improvements-37" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-touch-ota-23-based-on-ubuntu-2404-lts-is-out-with-improvements-37" aria-label="Heading link"></a>Ubuntu Touch OTA 2.3 Based on Ubuntu 24.04 LTS Is Out with Improvements</h3>
+<p>Marcus Nestor reports on the UBports Foundation releasing Ubuntu Touch OTA 2.3 (24.04-2.3) based on Ubuntu 24.04 LTS. We’re given some details of the improvements found in this release, plus a link to the official release announcement. For those not using OTA 2.0, details are also given of the OTA 1.7 (24.04-1.7) release that also took place. As well we are given a list of supported devices.</p>
+<p><a href="https://9to5linux.com/ubuntu-touch-ota-2-3-based-on-ubuntu-24-04-lts-is-out-with-improvements">https://9to5linux.com/ubuntu-touch-ota-2-3-based-on-ubuntu-24-04-lts-is-out-with-improvements</a></p>
+<h3><a name="p-240929-polo-a-wayland-compositor-for-mate-moves-to-the-official-github-38" class="anchor" href="https://discourse.ubuntu.com#p-240929-polo-a-wayland-compositor-for-mate-moves-to-the-official-github-38" aria-label="Heading link"></a>Polo, a Wayland compositor for MATE, moves to the official GitHub</h3>
+<p>Joey Sneddon tells us that Polo, a “community-built Wayland compositor for the MATE desktop”, is now being developed as part of the MATE project. [See <a href="https://discourse.ubuntu.com/t/introducing-polo-a-mate-wayland-compositor/91698">here</a> for an introduction] Joey mentions many more recent features and improvements, gives a link to the official MATE GitHub, and more. Joey also tells us that MATE isn’t considering dropping Xorg/X11 support [yet].</p>
+<p><a href="https://www.omgubuntu.co.uk/2026/12/polo-mate-wayland-compositor-official-github">https://www.omgubuntu.co.uk/2026/12/polo-mate-wayland-compositor-official-github</a></p>
+<ul>
+<li>Polo is now under MATE Desktop’s GitHub - <a href="https://discourse.ubuntu.com/t/introducing-polo-a-mate-wayland-compositor/91698/17">https://discourse.ubuntu.com/t/introducing-polo-a-mate-wayland-compositor/91698/17</a></li>
+</ul>
+<h3><a name="p-240929-firefox-makes-it-easier-to-switch-to-deb-from-snap-on-ubuntu-39" class="anchor" href="https://discourse.ubuntu.com#p-240929-firefox-makes-it-easier-to-switch-to-deb-from-snap-on-ubuntu-39" aria-label="Heading link"></a>Firefox makes it easier to switch to DEB from Snap on Ubuntu</h3>
+<p>Joey Sneddon informs us that Mozilla has a new command line script that makes installing <code>Firefox</code> on Linux much easier, and will let Ubuntu users easily run the deb packaged version instead of snap packaged. We’re given details of this, warned Ubuntu Desktop doesn’t include <code>curl</code> [some Ubuntu flavors do] and told a little about how it’ll work, and the <code>--channel</code> option it has.</p>
+<p><a href="https://www.omgubuntu.co.uk/2026/12/firefox-install-script-linux">https://www.omgubuntu.co.uk/2026/12/firefox-install-script-linux</a></p>
+<h3><a name="p-240929-valve-releases-new-steam-client-update-with-linux-fixes-many-improvements-40" class="anchor" href="https://discourse.ubuntu.com#p-240929-valve-releases-new-steam-client-update-with-linux-fixes-many-improvements-40" aria-label="Heading link"></a>Valve Releases New Steam Client Update with Linux Fixes, Many Improvements</h3>
+<p>Marcus Nestor writes about the release of a new Steam Client from Valve. We’re told it contains “much-needed fixes for Linux gamers”. In the details we are given a link to the release notes, and more.</p>
+<p><a href="https://9to5linux.com/valve-releases-new-steam-client-update-with-linux-fixes-many-improvements">https://9to5linux.com/valve-releases-new-steam-client-update-with-linux-fixes-many-improvements</a></p>
+<h3><a name="p-240929-systemd-263-released-with-initial-rust-code-other-new-additions-41" class="anchor" href="https://discourse.ubuntu.com#p-240929-systemd-263-released-with-initial-rust-code-other-new-additions-41" aria-label="Heading link"></a>systemd 263 Released With Initial Rust Code &amp; Other New Additions</h3>
+<p>Michael Larabel reports that Systemd 263 is out and ‘stable’, and that it allows programs to be written in the Rust programming language. Michael gives a list and some technical details of what is new in this new release.</p>
+<p><a href="https://www.phoronix.com/news/systemd-263">https://www.phoronix.com/news/systemd-263</a></p>
+<h2><a name="p-240929-security-and-updates-for-ubuntu-2204-2404-2604-and-2610-42" class="anchor" href="https://discourse.ubuntu.com#p-240929-security-and-updates-for-ubuntu-2204-2404-2604-and-2610-42" aria-label="Heading link"></a>Security and Updates for Ubuntu 22.04, 24.04, 26.04 and 26.10</h2>
+<h3><a name="p-240929-security-updates-43" class="anchor" href="https://discourse.ubuntu.com#p-240929-security-updates-43" aria-label="Heading link"></a>Security Updates</h3>
+<ul>
+<li>[USN-9764-1] libaec vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012358.html" class="inline-onebox">[USN-9764-1] libaec vulnerability</a></li>
+<li>[USN-9761-1] libarchive vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012359.html" class="inline-onebox">[USN-9761-1] libarchive vulnerability</a></li>
+<li>[USN-9791-1] Samba vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012360.html" class="inline-onebox">[USN-9791-1] Samba vulnerability</a></li>
+<li>[USN-9793-1] GCC vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012361.html" class="inline-onebox">[USN-9793-1] GCC vulnerability</a></li>
+<li>[USN-9794-1] GNU binutils vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012366.html" class="inline-onebox">[USN-9794-1] GNU binutils vulnerability</a></li>
+<li>[USN-9796-1] nginx vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012362.html" class="inline-onebox">[USN-9796-1] nginx vulnerabilities</a></li>
+<li>[USN-9797-1] Puppet vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012363.html" class="inline-onebox">[USN-9797-1] Puppet vulnerabilities</a></li>
+<li>[USN-9795-1] Mbed TLS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012364.html" class="inline-onebox">[USN-9795-1] Mbed TLS vulnerabilities</a></li>
+<li>[USN-9798-1] WavPack vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012367.html" class="inline-onebox">[USN-9798-1] WavPack vulnerabilities</a></li>
+<li>[USN-9792-1] Pango vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012373.html" class="inline-onebox">[USN-9792-1] Pango vulnerabilities</a></li>
+<li>[USN-9799-1] OpenCV vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012368.html" class="inline-onebox">[USN-9799-1] OpenCV vulnerabilities</a></li>
+<li>[USN-9800-1] uutils coreutils vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012369.html" class="inline-onebox">[USN-9800-1] uutils coreutils vulnerabilities</a></li>
+<li>[USN-9789-1] uriparser vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012371.html" class="inline-onebox">[USN-9789-1] uriparser vulnerabilities</a></li>
+<li>[USN-9790-1] libva vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012372.html" class="inline-onebox">[USN-9790-1] libva vulnerabilities</a></li>
+<li>[USN-9788-1] game-music-emu vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012370.html" class="inline-onebox">[USN-9788-1] game-music-emu vulnerability</a></li>
+<li>[USN-9801-1] OpenRefine vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012375.html" class="inline-onebox">[USN-9801-1] OpenRefine vulnerability</a></li>
+<li>[USN-9802-1] Axis vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012377.html" class="inline-onebox">[USN-9802-1] Axis vulnerabilities</a></li>
+<li>[USN-9803-1] Lua vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012374.html" class="inline-onebox">[USN-9803-1] Lua vulnerability</a></li>
+<li>[USN-9805-1] UnRAR vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012378.html" class="inline-onebox">[USN-9805-1] UnRAR vulnerabilities</a></li>
+<li>[USN-9804-1] Sudo vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012376.html" class="inline-onebox">[USN-9804-1] Sudo vulnerabilities</a></li>
+<li>[USN-9807-1] xdg-dbus-proxy vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012379.html" class="inline-onebox">[USN-9807-1] xdg-dbus-proxy vulnerabilities</a></li>
+<li>[USN-9709-2] Varnish regression - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012380.html" class="inline-onebox">[USN-9709-2] Varnish regression</a></li>
+<li>[USN-9809-1] Certbot update - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012381.html" class="inline-onebox">[USN-9809-1] Certbot update</a></li>
+<li>[USN-9808-1] LibBPF vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012382.html" class="inline-onebox">[USN-9808-1] LibBPF vulnerability</a></li>
+<li>[USN-9810-1] GNU patch vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012383.html" class="inline-onebox">[USN-9810-1] GNU patch vulnerability</a></li>
+<li>[USN-8685-2] bzip2 vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012385.html" class="inline-onebox">[USN-8685-2] bzip2 vulnerability</a></li>
+<li>[USN-9811-1] Wget vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012384.html" class="inline-onebox">[USN-9811-1] Wget vulnerabilities</a></li>
+<li>[USN-9806-1] Perl vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012386.html" class="inline-onebox">[USN-9806-1] Perl vulnerabilities</a></li>
+<li>[USN-9812-1] GDCM vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012387.html" class="inline-onebox">[USN-9812-1] GDCM vulnerabilities</a></li>
+<li>[USN-9813-1] uriparser vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012388.html" class="inline-onebox">[USN-9813-1] uriparser vulnerability</a></li>
+<li>[USN-9815-1] dpkg vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012389.html" class="inline-onebox">[USN-9815-1] dpkg vulnerability</a></li>
+<li>[USN-9037-3] HPLIP regression - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012390.html" class="inline-onebox">[USN-9037-3] HPLIP regression</a></li>
+<li>[USN-9809-2] Certbot update - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012391.html" class="inline-onebox">[USN-9809-2] Certbot update</a></li>
+<li>[USN-9222-2] rsync regression - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012392.html" class="inline-onebox">[USN-9222-2] rsync regression</a></li>
+<li>[USN-9847-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012393.html" class="inline-onebox">[USN-9847-1] Linux kernel vulnerabilities</a></li>
+<li>[USN-9848-1] Linux kernel vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012394.html" class="inline-onebox">[USN-9848-1] Linux kernel vulnerability</a></li>
+<li>[USN-9849-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012395.html" class="inline-onebox">[USN-9849-1] Linux kernel vulnerabilities</a></li>
+<li>[USN-9850-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012396.html" class="inline-onebox">[USN-9850-1] Linux kernel vulnerabilities</a></li>
+<li>[USN-9814-1] GStreamer Base Plugins vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012397.html" class="inline-onebox">[USN-9814-1] GStreamer Base Plugins vulnerabilities</a></li>
+<li>[USN-9816-1] Tomcat vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012418.html" class="inline-onebox">[USN-9816-1] Tomcat vulnerabilities</a></li>
+<li>[USN-9827-1] mixin-deep vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012398.html" class="inline-onebox">[USN-9827-1] mixin-deep vulnerabilities</a></li>
+<li>[USN-9821-1] DeepDiff vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012419.html" class="inline-onebox">[USN-9821-1] DeepDiff vulnerabilities</a></li>
+<li>[USN-9819-1] EJS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012399.html" class="inline-onebox">[USN-9819-1] EJS vulnerabilities</a></li>
+<li>[USN-9818-1] Apache Commons Text vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012420.html" class="inline-onebox">[USN-9818-1] Apache Commons Text vulnerability</a></li>
+<li>[USN-9817-1] asciidoctor-include-ext vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012400.html" class="inline-onebox">[USN-9817-1] asciidoctor-include-ext vulnerability</a></li>
+<li>[USN-9829-1] pass vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012401.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012401.html</a></li>
+<li>[USN-9823-1] deep-extend vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012429.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012429.html</a></li>
+<li>[USN-9826-1] growl vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012402.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012402.html</a></li>
+<li>[USN-9825-1] HTML::Gumbo vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012430.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012430.html</a></li>
+<li>[USN-9832-1] Rope vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012403.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012403.html</a></li>
+<li>[USN-9834-1] TinTin++ vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012404.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012404.html</a></li>
+<li>[USN-9836-1] toxcore vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012405.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012405.html</a></li>
+<li>[USN-9835-1] F*EX vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012406.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012406.html</a></li>
+<li>[USN-9828-1] Redis vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012407.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012407.html</a></li>
+<li>[USN-9837-1] libgeotiff vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012408.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012408.html</a></li>
+<li>[USN-9838-1] GD Graphics Library vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012431.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012431.html</a></li>
+<li>[USN-9839-1] libjxl vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012421.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012421.html</a></li>
+<li>[USN-9824-1] Lua BitOp vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012409.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012409.html</a></li>
+<li>[USN-9831-1] UglifyJS vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012410.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012410.html</a></li>
+<li>[USN-9830-1] Fast C++ CSV Parser vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012432.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012432.html</a></li>
+<li>[USN-9822-1] macaddress vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012422.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012422.html</a></li>
+<li>[USN-9820-1] PGObject::Util::DBAdmin vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012411.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012411.html</a></li>
+<li>[USN-9840-1] Setuptools vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012423.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012423.html</a></li>
+<li>[USN-9833-1] extend vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012424.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012424.html</a></li>
+<li>[USN-9841-1] Avahi vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012425.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012425.html</a></li>
+<li>[USN-9842-1] GDK-PixBuf vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012412.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012412.html</a></li>
+<li>[USN-9843-1] Tomb vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012413.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012413.html</a></li>
+<li>[USN-9844-1] SSSD vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012426.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012426.html</a></li>
+<li>[USN-9845-1] pkgconf vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012414.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012414.html</a></li>
+<li>[USN-9846-1] Vim vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012416.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012416.html</a></li>
+<li>[USN-8101-2] Vim regression - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012427.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012427.html</a></li>
+<li>[USN-8549-2] idna vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012417.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012417.html</a></li>
+<li>[USN-9852-1] pip vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012428.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012428.html</a></li>
+<li>[USN-9851-1] Python vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012415.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012415.html</a></li>
+<li>[USN-9853-1] Neat VNC vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012433.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012433.html</a></li>
+<li>[USN-9854-1] RRDtool vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012434.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012434.html</a></li>
+<li>[USN-9857-1] Recon-ng vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012442.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012442.html</a></li>
+<li>[USN-9856-1] CommonMarker vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012435.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012435.html</a></li>
+<li>[USN-9855-1] mawk vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012436.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012436.html</a></li>
+<li>[USN-9858-1] RMySQL vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012437.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012437.html</a></li>
+<li>[USN-9859-1] getobject vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012443.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012443.html</a></li>
+<li>[USN-9861-1] wcmatch vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012444.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012444.html</a></li>
+<li>[USN-9860-1] python-semver vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012445.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012445.html</a></li>
+<li>[USN-9862-1] PyDrive2 vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012446.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012446.html</a></li>
+<li>[USN-9863-1] elfutils vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012438.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012438.html</a></li>
+<li>[USN-9864-1] matrix-nio vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012439.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012439.html</a></li>
+<li>[USN-9866-1] pydicom vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012440.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012440.html</a></li>
+<li>[USN-9868-1] sh vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012441.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012441.html</a></li>
+<li>[USN-9872-1] kafka-python vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012447.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012447.html</a></li>
+<li>[USN-9867-1] shadow vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012448.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012448.html</a></li>
+<li>[USN-9876-1] Keystone Middleware vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012449.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012449.html</a></li>
+<li>[USN-9877-1] kdcproxy vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012450.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012450.html</a></li>
+<li>[USN-9873-1] pylxd vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012452.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012452.html</a></li>
+<li>[USN-9870-1] cookie-signature vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012458.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012458.html</a></li>
+<li>[USN-9871-1] rtslib-fb vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012459.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012459.html</a></li>
+<li>[USN-9869-1] nvi vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012460.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012460.html</a></li>
+<li>[USN-9874-1] Murano Client vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012453.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012453.html</a></li>
+<li>[USN-9865-1] game-music-emu vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012454.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012454.html</a></li>
+<li>[USN-9875-1] GNU Chess vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012456.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012456.html</a></li>
+<li>[USN-9878-1] GStreamer vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012451.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012451.html</a></li>
+<li>[USN-9880-1] Qt vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012457.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012457.html</a></li>
+<li>[USN-9879-1] Qt vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012455.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012455.html</a></li>
+<li>[USN-9881-1] talloc vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012461.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012461.html</a></li>
+<li>[USN-9882-1] ldb vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012462.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012462.html</a></li>
+<li>[USN-9786-1] .NET vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012463.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012463.html</a></li>
+<li>[USN-9884-1] Perl vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012464.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012464.html</a></li>
+<li>[USN-9885-1] Samba vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012465.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012465.html</a></li>
+<li>[USN-9886-1] curl vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012466.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012466.html</a></li>
+<li>[USN-9883-1] OpenEXR vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012467.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012467.html</a></li>
+</ul>
+<h3><a name="p-240929-ubuntu-2204-2404-2604-2610-updates-44" class="anchor" href="https://discourse.ubuntu.com#p-240929-ubuntu-2204-2404-2604-2610-updates-44" aria-label="Heading link"></a>Ubuntu 22.04, 24.04, 26.04 &amp; 26.10 Updates</h3>
+<p>The Release Update Listings have become unwieldy so we’re providing links.</p>
+<p><strong>Ubuntu 22.04 LTS</strong> Activity: <a href="https://lists.ubuntu.com/archives/jammy-changes/2026-December/">https://lists.ubuntu.com/archives/jammy-changes/2026-December/</a><br>
+End of Standard Support: April 2027</p>
+<p><strong>Ubuntu 24.04 LTS</strong> Activity: <a href="https://lists.ubuntu.com/archives/noble-changes/2026-December/">https://lists.ubuntu.com/archives/noble-changes/2026-December/</a><br>
+End of standard support: April 2029</p>
+<p><strong>Ubuntu 26.04 LTS</strong> Activity: <a href="https://lists.ubuntu.com/archives/resolute-changes/2026-December/">https://lists.ubuntu.com/archives/resolute-changes/2026-December/</a><br>
+End of Standard Support: April 2031</p>
+<p><strong>Ubuntu 26.10</strong> Activity: <a href="https://lists.ubuntu.com/archives/stonking-changes/2026-December/">https://lists.ubuntu.com/archives/stonking-changes/2026-December/</a><br>
+End of Life: July 2027</p>
+<h2><a name="p-240929-subscribe-45" class="anchor" href="https://discourse.ubuntu.com#p-240929-subscribe-45" aria-label="Heading link"></a>Subscribe</h2>
+<p>Get your copy of the Ubuntu Weekly Newsletter delivered each week to you via email at: <a href="https://lists.ubuntu.com/mailman/listinfo/ubuntu-news">https://lists.ubuntu.com/mailman/listinfo/ubuntu-news</a></p>
+<p>Or follow us via our various social media presences:</p>
+<ul>
+<li><a href="https://www.facebook.com/UbuntuWeeklyNewsletter">https://www.facebook.com/UbuntuWeeklyNewsletter</a></li>
+<li><a href="https://twitter.com/Ubuntu_News">https://twitter.com/Ubuntu_News</a></li>
+<li><a href="https://t.me/ubuntunewsletter">https://t.me/ubuntunewsletter</a> (Telegram)</li>
+<li><a href="https://ubuntu.social/">https://ubuntu.social/</a> (Mastodon)</li>
+<li><a href="https://discourse.ubuntu.com/c/uwn/uwn-issues/419.rss">https://discourse.ubuntu.com/c/uwn/uwn-issues/419.rss</a> (our RSS feed)</li>
+</ul>
+<h2><a name="p-240929-archives-46" class="anchor" href="https://discourse.ubuntu.com#p-240929-archives-46" aria-label="Heading link"></a>Archives</h2>
+<p>For recent issues of the Ubuntu Weekly Newsletter <a href="https://discourse.ubuntu.com/c/uwn/uwn-issues/419">Issue 786 &amp; later please visit our Discourse page:</a> or <a href="https://ubuntu.com/community/uwn/">our Portal page:</a> that is easier to read.</p>
+<h2><a name="p-240929-further-news-47" class="anchor" href="https://discourse.ubuntu.com#p-240929-further-news-47" aria-label="Heading link"></a>Further News</h2>
+<p>As always you can find more Ubuntu news and announcements at:</p>
+<ul>
+<li><a href="https://ubuntu.com/blog/">https://ubuntu.com/blog/</a></li>
+<li><a href="https://ubuntu.com/community">https://ubuntu.com/community</a></li>
+</ul>
+<h2><a name="p-240929-conclusion-48" class="anchor" href="https://discourse.ubuntu.com#p-240929-conclusion-48" aria-label="Heading link"></a>Conclusion</h2>
+<p>Thank you for reading the Ubuntu Weekly Newsletter.</p>
+<p>See you next week!</p>
+<h2><a name="p-240929-credits-49" class="anchor" href="https://discourse.ubuntu.com#p-240929-credits-49" aria-label="Heading link"></a>Credits</h2>
+<p>The Ubuntu Weekly Newsletter is brought to you by:</p>
+<ul>
+<li>Krytarik Raido</li>
+<li>Bashing-om</li>
+<li>Chris Guiver</li>
+<li>Wild Man</li>
+<li>irihapeti</li>
+<li>And many others</li>
+</ul>
+<h2><a name="p-240929-glossary-of-terms-50" class="anchor" href="https://discourse.ubuntu.com#p-240929-glossary-of-terms-50" aria-label="Heading link"></a>Glossary of Terms</h2>
+<p>Other acronyms can be found at: <a href="https://discourse.ubuntu.com/t/glossary-uwn/42405">https://discourse.ubuntu.com/t/glossary-uwn/42405</a></p>
+<h2><a name="p-240929-get-involved-51" class="anchor" href="https://discourse.ubuntu.com#p-240929-get-involved-51" aria-label="Heading link"></a>Get Involved</h2>
+<p>The Ubuntu community consists of individuals and teams, working on different aspects of the distribution, giving advice and technical support, and helping to promote Ubuntu to a wider audience. No contribution is too small, and anyone can help. It’s your chance to get in on all the community fun associated with developing and promoting Ubuntu. More on this at: <a href="https://ubuntu.com/community/docs/contribute">https://ubuntu.com/community/docs/contribute</a></p>
+<p>Or get involved with the Ubuntu Weekly Newsletter team! We always need summary writers and editors, if you’re interested, learn more at: <a href="https://discourse.ubuntu.com/t/joining-the-ubuntu-weekly-newsletter-team/40929">https://discourse.ubuntu.com/t/joining-the-ubuntu-weekly-newsletter-team/40929</a></p>
+<h2><a name="p-240929-feedback-52" class="anchor" href="https://discourse.ubuntu.com#p-240929-feedback-52" aria-label="Heading link"></a>Feedback</h2>
+<p>This document is maintained by the Ubuntu Weekly News Team. If you have a story idea or suggestions for the Weekly Newsletter, join the Ubuntu News Team mailing list at <a href="https://lists.ubuntu.com/mailman/listinfo/Ubuntu-news-team">https://lists.ubuntu.com/mailman/listinfo/Ubuntu-news-team</a> and submit it. Ideas can also be added to the wiki at <a href="https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-ideas/40053/">https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-ideas/40053/</a> . If you’d like to contribute to a future issue of the Ubuntu Weekly Newsletter, please feel free to edit the appropriate wiki page. If you have any technical support questions, please check <a href="https://community.ubuntu.com/help-information/">https://community.ubuntu.com/help-information/</a> for more information on where to get help.</p>
+<p>Except where otherwise noted, this issue of the Ubuntu Weekly Newsletter is licensed under a Creative Commons Attribution ShareAlike 3.0 License.</p>
+<p><img src="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/d/b/dbf59da03627b1c1aed30432a2467c245b8cfbf1.png" alt="CCL" data-base62-sha1="vnQNj6QVCJUCgWWL8t8nrPszYqJ" width="88" height="31"></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-issue-975/93187">Read full topic</a></p>]]></description>
+      <source url="https://discourse.ubuntu.com/c/uwn/uwn-issues/419.rss">Ubuntu Weekly News</source>
     </item>
     <item>
       <title>GCVE support in AppStream</title>
@@ -163,525 +525,6 @@ FingerprintHash			SHA256
 </ul>
 <p>Basically, as long as none of the hosts run anything older than OpenSSH 9.2 (Bookworm), the above keywords can be included in the configuration. The three algorithms accept values similar to <b>HostKeyAlgorithms</b> while, for <b>RequiredRSASize</b>, 3072 matches the minimum for CNSA 1.0 compliance.</p>]]></description>
       <source url="http://q-funk.blogspot.com/feeds/posts/default/-/Ubuntu">Martin-Éric Racine</source>
-    </item>
-    <item>
-      <title>Ubuntu Weekly Newsletter Issue 974</title>
-      <link>https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-issue-974/92920</link>
-      <guid isPermaLink="true">https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-issue-974/92920</guid>
-      <pubDate>Tue, 08 Dec 2026 00:20:50 GMT</pubDate>
-      <description><![CDATA[<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/8/8/8831ee40a8aa53ba3972751d598fefba8ac7d279.png" data-download-href="/uploads/short-url/jqPUxySZDw2bO39PWjRKSjyjhDr.png?dl=1" title="header"><img src="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/8/8/8831ee40a8aa53ba3972751d598fefba8ac7d279.png" alt="header" data-base62-sha1="jqPUxySZDw2bO39PWjRKSjyjhDr" width="522" height="111"></a></div><p></p>
-<h1><a name="p-240152-ubuntu-weekly-news-1" class="anchor" href="https://discourse.ubuntu.com#p-240152-ubuntu-weekly-news-1" aria-label="Heading link"></a>Ubuntu Weekly News</h1>
-<h2><a name="p-240152-uwn-issue-974-december-6-12-2026-2" class="anchor" href="https://discourse.ubuntu.com#p-240152-uwn-issue-974-december-6-12-2026-2" aria-label="Heading link"></a>UWN Issue 974 December 6-12 2026.</h2>
-<p>Welcome to the Ubuntu Weekly Newsletter, Issue 974 for the week of December 6 - 12, 2026.</p>
-<h2><a name="p-240152-in-this-issue-3" class="anchor" href="https://discourse.ubuntu.com#p-240152-in-this-issue-3" aria-label="Heading link"></a>In this Issue</h2>
-<ul>
-<li>Upgrades from Ubuntu 26.04 LTS to Ubuntu 26.10 now enabled</li>
-<li>Welcome New Members and Developers</li>
-<li>Ubuntu Stats</li>
-<li>Hot in Support</li>
-<li>Other Meeting Reports</li>
-<li>Upcoming Meetings and Events</li>
-<li>Ubuntu Circles! (LoCo) Events</li>
-<li>Ubuntu Discourse</li>
-<li>Better testing for better software</li>
-<li>New Ubuntu community ticketing system</li>
-<li>Edubuntu and Ubuntu Studio core team changes</li>
-<li>Call for contributors: Ubuntu Studio and Edubuntu</li>
-<li>Early preview: Post-quantum cryptography PPA for Ubuntu 24.04 LTS (Noble)</li>
-<li>Other Community News</li>
-<li>Ubuntu Cloud News</li>
-<li>Canonical News</li>
-<li>In the Press</li>
-<li>In the Blogosphere</li>
-<li>Other Articles of Interest</li>
-<li>Featured Audio and Video</li>
-<li>Security and Updates for Ubuntu 22.04, 24.04, 26.04 and 26.10</li>
-<li>Credits</li>
-<li>And much more!</li>
-</ul>
-<h2><a name="p-240152-general-community-news-4" class="anchor" href="https://discourse.ubuntu.com#p-240152-general-community-news-4" aria-label="Heading link"></a>General Community News</h2>
-<h3><a name="p-240152-upgrades-from-ubuntu-2604-lts-to-ubuntu-2610-now-enabled-5" class="anchor" href="https://discourse.ubuntu.com#p-240152-upgrades-from-ubuntu-2604-lts-to-ubuntu-2610-now-enabled-5" aria-label="Heading link"></a>Upgrades from Ubuntu 26.04 LTS to Ubuntu 26.10 now enabled</h3>
-<p>Skia from the Ubuntu Release team announces that upgrades from Ubuntu 26.04 LTS to Ubuntu 26.10 are now enabled. We’re given some reasons for the delay in enabling the upgrade, plus some clues on upgrading to Ubuntu 26.10 if we want to. Links are provided for more info and to the documentation, including where we can get support if needed.</p>
-<p><a href="https://discourse.ubuntu.com/t/upgrades-from-ubuntu-26-04-lts-to-ubuntu-26-10-now-enabled/92975">https://discourse.ubuntu.com/t/upgrades-from-ubuntu-26-04-lts-to-ubuntu-26-10-now-enabled/92975</a></p>
-<ul>
-<li>You Can Now Upgrade Ubuntu 26.04 LTS to Ubuntu 26.10, Here’s How - <a href="https://9to5linux.com/you-can-now-upgrade-ubuntu-26-04-lts-to-ubuntu-26-10-heres-how">https://9to5linux.com/you-can-now-upgrade-ubuntu-26-04-lts-to-ubuntu-26-10-heres-how</a></li>
-</ul>
-<h3><a name="p-240152-welcome-new-members-and-developers-6" class="anchor" href="https://discourse.ubuntu.com#p-240152-welcome-new-members-and-developers-6" aria-label="Heading link"></a>Welcome New Members and Developers</h3>
-<ul>
-<li>Finn Rayk Gartne (finnrg); Core Developer - <a href="https://lists.ubuntu.com/archives/ubuntu-devel/2026-December/043687.html">https://lists.ubuntu.com/archives/ubuntu-devel/2026-December/043687.html</a></li>
-</ul>
-<p>Congratulations to this contributor!</p>
-<h2><a name="p-240152-ubuntu-stats-7" class="anchor" href="https://discourse.ubuntu.com#p-240152-ubuntu-stats-7" aria-label="Heading link"></a>Ubuntu Stats</h2>
-<h3><a name="p-240152-bug-stats-8" class="anchor" href="https://discourse.ubuntu.com#p-240152-bug-stats-8" aria-label="Heading link"></a>Bug Stats</h3>
-<ul>
-<li>Open: 156404 (+198)</li>
-<li>Critical: 296 (0)</li>
-<li>Unconfirmed: 91756 (+152)</li>
-</ul>
-<p>As always, the Bug Squad needs more help. If you want to get started, please see: <a href="https://wiki.ubuntu.com/BugSquad">https://wiki.ubuntu.com/BugSquad</a></p>
-<h3><a name="p-240152-translations-9" class="anchor" href="https://discourse.ubuntu.com#p-240152-translations-9" aria-label="Heading link"></a>Translations</h3>
-<ul>
-<li>Swedish: 100.00% (0/4771)</li>
-<li>Albanian: 98.38% (6165/0)</li>
-<li>Ukrainian: 89.29% (40848/1340)</li>
-<li>German: 87.04% (49403/651)</li>
-<li>French: 85.99% (53430/6545)</li>
-</ul>
-<h2><a name="p-240152-hot-in-support-10" class="anchor" href="https://discourse.ubuntu.com#p-240152-hot-in-support-10" aria-label="Heading link"></a>Hot in Support</h2>
-<h3><a name="p-240152-ubuntu-community-discourse-trending-top-5-threads-11" class="anchor" href="https://discourse.ubuntu.com#p-240152-ubuntu-community-discourse-trending-top-5-threads-11" aria-label="Heading link"></a>Ubuntu Community Discourse Trending Top 5 Threads</h3>
-<ul>
-<li>Secure boot install of 26.04 on HP - <a href="https://discourse.ubuntu.com/t/secure-boot-install-of-26-04-on-hp/92894">https://discourse.ubuntu.com/t/secure-boot-install-of-26-04-on-hp/92894</a></li>
-<li>Failed connection to Canonical server on apt update - <a href="https://discourse.ubuntu.com/t/failed-connection-to-canonical-server-on-apt-update/92942">https://discourse.ubuntu.com/t/failed-connection-to-canonical-server-on-apt-update/92942</a></li>
-<li>Upgrade 26.04 to 26.10 - <a href="https://discourse.ubuntu.com/t/upgrade-26-04-to-26-10/93044">https://discourse.ubuntu.com/t/upgrade-26-04-to-26-10/93044</a></li>
-<li>Partial upgrade from 26.04.1 to 26.10 - <a href="https://discourse.ubuntu.com/t/partial-upgrade-from-26-04-1-to-26-10/93089">https://discourse.ubuntu.com/t/partial-upgrade-from-26-04-1-to-26-10/93089</a></li>
-<li>HTTP 403 Forbidden on Launchpad for days - <a href="https://discourse.ubuntu.com/t/http-403-forbidden-on-launchpad-for-days/93129">https://discourse.ubuntu.com/t/http-403-forbidden-on-launchpad-for-days/93129</a></li>
-</ul>
-<p>Find more support at: <a href="https://discourse.ubuntu.com/c/support-and-help/306">https://discourse.ubuntu.com/c/support-and-help/306</a></p>
-<h3><a name="p-240152-ask-ubuntu-top-questions-12" class="anchor" href="https://discourse.ubuntu.com#p-240152-ask-ubuntu-top-questions-12" aria-label="Heading link"></a>Ask Ubuntu Top Questions</h3>
-<ul>
-<li>How to eliminate “reading database” lines from unattended-upgrade email output? - <a href="https://askubuntu.com/questions/1573315/how-to-eliminate-reading-database-lines-from-unattended-upgrade-email-output">https://askubuntu.com/questions/1573315/how-to-eliminate-reading-database-lines-from-unattended-upgrade-email-output</a></li>
-<li>Virsh hook script causes host machine to crash - <a href="https://askubuntu.com/questions/1574357/virsh-hook-script-causes-host-machine-to-crash">https://askubuntu.com/questions/1574357/virsh-hook-script-causes-host-machine-to-crash</a></li>
-<li>Not getting new kernels with 26.04 - <a href="https://askubuntu.com/questions/1573320/not-getting-new-kernels-with-26-04">https://askubuntu.com/questions/1573320/not-getting-new-kernels-with-26-04</a></li>
-<li>How to get the Kyocera FS-1120MFP scanner working on Ubuntu (Kyocera SANE driver won’t install) - <a href="https://askubuntu.com/questions/1574365/how-to-get-the-kyocera-fs-1120mfp-scanner-working-on-ubuntu-kyocera-sane-driver">https://askubuntu.com/questions/1574365/how-to-get-the-kyocera-fs-1120mfp-scanner-working-on-ubuntu-kyocera-sane-driver</a></li>
-<li>Why did Snap upgrade me to Firefox 162 before its stable release? - <a href="https://askubuntu.com/questions/1573289/why-did-snap-upgrade-me-to-firefox-162-before-its-stable-release">https://askubuntu.com/questions/1573289/why-did-snap-upgrade-me-to-firefox-162-before-its-stable-release</a></li>
-</ul>
-<p>Ask (and answer!) questions at: <a href="https://askubuntu.com/">https://askubuntu.com/</a></p>
-<h2><a name="p-240152-other-meeting-reports-13" class="anchor" href="https://discourse.ubuntu.com#p-240152-other-meeting-reports-13" aria-label="Heading link"></a>Other Meeting Reports</h2>
-<ul>
-<li>[daily] Server Triage Reports - <a href="https://discourse.ubuntu.com/c/project/server/17">https://discourse.ubuntu.com/c/project/server/17</a></li>
-<li>The Rockcrafter’s Diary: [07/12/26] Found a rock in a box…an AI sandbox - <a href="https://discourse.ubuntu.com/t/the-rockcrafter-s-diary-07-12-26-found-a-rock-in-a-box-an-ai-sandbox/92888">https://discourse.ubuntu.com/t/the-rockcrafter-s-diary-07-12-26-found-a-rock-in-a-box-an-ai-sandbox/92888</a></li>
-<li>+1 Maintenance report from 2026-11-23 to 2026-12-04 - <a href="https://discourse.ubuntu.com/t/1-maintenance-report-from-2026-11-23-to-2026-12-04/92892">https://discourse.ubuntu.com/t/1-maintenance-report-from-2026-11-23-to-2026-12-04/92892</a></li>
-<li>Ubuntu distro-work update: 2026, weeks 48 and 49 - <a href="https://discourse.ubuntu.com/t/ubuntu-distro-work-update-2026-weeks-48-and-49/93075/">https://discourse.ubuntu.com/t/ubuntu-distro-work-update-2026-weeks-48-and-49/93075/</a></li>
-</ul>
-<h2><a name="p-240152-upcoming-meetings-and-events-14" class="anchor" href="https://discourse.ubuntu.com#p-240152-upcoming-meetings-and-events-14" aria-label="Heading link"></a>Upcoming Meetings and Events</h2>
-<ul>
-<li>Ubuntu HPC weekly community call: Wednesday, 16 December, 4:30 - 5:00 PM - <a href="https://meet.jit.si/Ubuntu-HPC">https://meet.jit.si/Ubuntu-HPC</a> | <a href="https://matrix.to/#/#hpc:ubuntu.com" rel="noopener nofollow ugc">https://matrix.to/#/#hpc:ubuntu.com</a></li>
-<li>Lubuntu Weekly Standup: Thursday 17 December, 9:00 - 10:00 PM - <a href="https://matrix.to/#/#lubuntu-devel:ubuntu.com" rel="noopener nofollow ugc">https://matrix.to/#/#lubuntu-devel:ubuntu.com</a> | <a href="https://discourse.ubuntu.com/t/lubuntu-weekly-standup/43699">https://discourse.ubuntu.com/t/lubuntu-weekly-standup/43699</a></li>
-</ul>
-<p>Times shown are UTC unless otherwise specified. For more details and further dates please visit: <a href="https://discourse.ubuntu.com/upcoming-events">https://discourse.ubuntu.com/upcoming-events</a></p>
-<h2><a name="p-240152-ubuntu-circles-loco-events-15" class="anchor" href="https://discourse.ubuntu.com#p-240152-ubuntu-circles-loco-events-15" aria-label="Heading link"></a>Ubuntu Circles! (LoCo) Events</h2>
-<p>The following LoCo team events are currently scheduled in the next two weeks:</p>
-<ul>
-<li>Arizona LoCo: Virtual Installfest/Linux Workshop on line; 19 December, 1000-1600 - Big Blue Button, <a href="https://bbb.azloco.net">https://bbb.azloco.net</a> (co-hosted with the Phoenix Linux User Group)</li>
-<li>Atlanta Linux Enthusiasts: Linux Help Session (Online) - Jitsi; 20 December, 3 PM CT - <a href="https://www.heylo.com/event/6de8976b-3efa-4ecd-885d-16770ac434c0">https://www.heylo.com/event/6de8976b-3efa-4ecd-885d-16770ac434c0</a></li>
-</ul>
-<p>Looking beyond the next two weeks? Visit the respective Circles!/LoCo team calendar to browse upcoming events.</p>
-<p>Please also see:</p>
-<ul>
-<li>Ubuntu Arizona LoCo: <a href="https://discourse.ubuntu.com/t/upcoming-events-for-azloco/38466">https://discourse.ubuntu.com/t/upcoming-events-for-azloco/38466</a></li>
-<li>Atlanta Linux Enthusiasts: <a href="https://ale.org/">https://ale.org/</a></li>
-<li>Registered LoCo contacts: <a href="https://discourse.ubuntu.com/c/locos/129">https://discourse.ubuntu.com/c/locos/129</a></li>
-</ul>
-<h2><a name="p-240152-ubuntu-discourse-16" class="anchor" href="https://discourse.ubuntu.com#p-240152-ubuntu-discourse-16" aria-label="Heading link"></a>Ubuntu Discourse</h2>
-<h3><a name="p-240152-better-testing-for-better-software-17" class="anchor" href="https://discourse.ubuntu.com#p-240152-better-testing-for-better-software-17" aria-label="Heading link"></a>Better testing for better software</h3>
-<p>Jon Seager writes about software testing, and tells us why he feels we can have “better software with agents”. Jon covers traditional &amp; contemporary testing techniques, property-based testing, deterministic simulation testing, model-based testing, and proofs, in this quite extensive blog.</p>
-<p><a href="https://discourse.ubuntu.com/t/better-testing-for-better-software/92889/">https://discourse.ubuntu.com/t/better-testing-for-better-software/92889/</a></p>
-<h3><a name="p-240152-new-ubuntu-community-ticketing-system-18" class="anchor" href="https://discourse.ubuntu.com#p-240152-new-ubuntu-community-ticketing-system-18" aria-label="Heading link"></a>New Ubuntu community ticketing system</h3>
-<p>Aaron Prisk informs us that <a href="http://rt.ubuntu.com">rt.ubuntu.com</a> will be powered down on 7 January 2027, with a new process replacing it. We’re given details of this change, told the replacement request form is already live and given the link. Additionally, we are told the old link will redirect there on 7 January. We’re also told what we should do with any tickets on the old site, as they will not be migrated.</p>
-<p><a href="https://discourse.ubuntu.com/t/new-ubuntu-community-ticketing-system/92909">https://discourse.ubuntu.com/t/new-ubuntu-community-ticketing-system/92909</a></p>
-<h3><a name="p-240152-edubuntu-and-ubuntu-studio-core-team-changes-19" class="anchor" href="https://discourse.ubuntu.com#p-240152-edubuntu-and-ubuntu-studio-core-team-changes-19" aria-label="Heading link"></a>Edubuntu and Ubuntu Studio core team changes</h3>
-<p>Merlijn Sebrechts, of the Ubuntu Community Council, tells us the technical lead of Edubuntu and Ubuntu Studio has “abruptly decided to leave the Ubuntu project”, and informs us of some of the immediate effects of this decision. We’re told both these projects (Edubuntu and Ubuntu Studio) are important, and of some of the initial works in keeping those projects alive. We’re told existing releases of those products will be supported, with new volunteers being sought to take over those projects.</p>
-<p><a href="https://discourse.ubuntu.com/t/edubuntu-and-ubuntu-studio-core-team-changes/93080">https://discourse.ubuntu.com/t/edubuntu-and-ubuntu-studio-core-team-changes/93080</a></p>
-<ul>
-<li>Ubuntu Studio’s lead quit – and took the website offline - <a href="https://www.omgubuntu.co.uk/2026/12/ubuntu-studio-edubuntu-lead-dev-quits">https://www.omgubuntu.co.uk/2026/12/ubuntu-studio-edubuntu-lead-dev-quits</a></li>
-</ul>
-<p>Erich expressed his view on this matter here:</p>
-<ul>
-<li>Why I Stepped-Down from Ubuntu - <a href="https://ericheickmeyer.com/2026/12/12/why-i-stepped-down-from-ubuntu/">https://ericheickmeyer.com/2026/12/12/why-i-stepped-down-from-ubuntu/</a></li>
-</ul>
-<h3><a name="p-240152-call-for-contributors-ubuntu-studio-and-edubuntu-20" class="anchor" href="https://discourse.ubuntu.com#p-240152-call-for-contributors-ubuntu-studio-and-edubuntu-20" aria-label="Heading link"></a>Call for contributors: Ubuntu Studio and Edubuntu</h3>
-<p>Merlijn Sebrechts, of the Ubuntu Community Council, in this post makes a call for contributors to the Ubuntu Studio and Edubuntu flavors. We’re given some details of what is required, and for anyone interested to get in touch. There are already replies on this thread, for example Aaron Prisk - who gives us his public education background and expresses interest in helping lead the Edubuntu project.</p>
-<p><a href="https://discourse.ubuntu.com/t/call-for-contributors-ubuntu-studio-and-edubuntu/93082">https://discourse.ubuntu.com/t/call-for-contributors-ubuntu-studio-and-edubuntu/93082</a></p>
-<h3><a name="p-240152-early-preview-post-quantum-cryptography-ppa-for-ubuntu-2404-lts-noble-21" class="anchor" href="https://discourse.ubuntu.com#p-240152-early-preview-post-quantum-cryptography-ppa-for-ubuntu-2404-lts-noble-21" aria-label="Heading link"></a>Early preview: Post-quantum cryptography PPA for Ubuntu 24.04 LTS (Noble)</h3>
-<p>Rui Marques tells us the “Ubuntu Crypto Squad has started an effort to bring post-quantum resistant cryptography to Ubuntu 24.04 LTS (Noble Numbat), and our first testing PPA is now live”. We’re told why this is being done, what is in the PPA, and how we can try it. Plus we are also told what they’re working on in the next six months. If we discover any bugs or compatibility issues, we’re told where to file bug reports.</p>
-<p><a href="https://discourse.ubuntu.com/t/early-preview-post-quantum-cryptography-ppa-for-ubuntu-24-04-lts-noble/93084">https://discourse.ubuntu.com/t/early-preview-post-quantum-cryptography-ppa-for-ubuntu-24-04-lts-noble/93084</a></p>
-<ul>
-<li>Canonical Working To Bring Post-Quantum Cryptography To Ubuntu 24.04 LTS - <a href="https://www.phoronix.com/news/Ubuntu-24.04-LTS-PQC-Preview">https://www.phoronix.com/news/Ubuntu-24.04-LTS-PQC-Preview</a></li>
-</ul>
-<h2><a name="p-240152-other-community-news-22" class="anchor" href="https://discourse.ubuntu.com#p-240152-other-community-news-22" aria-label="Heading link"></a>Other Community News</h2>
-<h3><a name="p-240152-kaichat-10-released-kdes-native-ai-client-with-mcp-support-23" class="anchor" href="https://discourse.ubuntu.com#p-240152-kaichat-10-released-kdes-native-ai-client-with-mcp-support-23" aria-label="Heading link"></a>KAIChat 1.0 Released: KDE’s Native AI Client with MCP Support</h3>
-<p>This post tells us of the release of KAIChat 1.0 by KDE developer Laurent Montel. We’re told this code is native using modern Qt libraries (not an Electron app), and given some details of the app including what the client supports. The adoption of the Model Context Protocol (MCP) component is covered, we are given some details of the app design, and told of what we’ll have in the next KAIChat 1.1 that is being worked on currently.</p>
-<p><a href="https://www.linuxandubuntu.com/home/kaichat-1-0-released-kde-s-native-ai-client-with-mcp-support/">https://www.linuxandubuntu.com/home/kaichat-1-0-released-kde-s-native-ai-client-with-mcp-support/</a></p>
-<h2><a name="p-240152-ubuntu-cloud-news-24" class="anchor" href="https://discourse.ubuntu.com#p-240152-ubuntu-cloud-news-24" aria-label="Heading link"></a>Ubuntu Cloud News</h2>
-<ul>
-<li>A journey to zero-trust security in Charmed Apache Spark with Istio - <a href="https://ubuntu.com/blog/zero-trust-security-in-charmed-apache-spark-with-istio">https://ubuntu.com/blog/zero-trust-security-in-charmed-apache-spark-with-istio</a></li>
-</ul>
-<h2><a name="p-240152-canonical-news-25" class="anchor" href="https://discourse.ubuntu.com#p-240152-canonical-news-25" aria-label="Heading link"></a>Canonical News</h2>
-<ul>
-<li>Ubuntu for robotics demo part 1: installing and running a robot with ROS &amp; snaps - <a href="https://ubuntu.com/blog/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-with-ros-snaps">https://ubuntu.com/blog/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-with-ros-snaps</a></li>
-<li>Anbox Cloud now supports multiple displays - <a>https:/ubuntu.com/blog/anbox-cloud-now-supports-multiple-displays</a></li>
-</ul>
-<h2><a name="p-240152-in-the-press-26" class="anchor" href="https://discourse.ubuntu.com#p-240152-in-the-press-26" aria-label="Heading link"></a>In the Press</h2>
-<h3><a name="p-240152-gnome-512-desktop-environment-released-with-security-fixes-27" class="anchor" href="https://discourse.ubuntu.com#p-240152-gnome-512-desktop-environment-released-with-security-fixes-27" aria-label="Heading link"></a>GNOME 51.2 Desktop Environment Released With Security Fixes</h3>
-<p>Bobby Borisov writes about the release of GNOME 51.2 by the GNOME Project. We’re told it addresses “several security vulnerabilities alongside fixes for GNOME Shell, Mutter, Nautilus, and other core components”. Bobby gives us the CVE details on the fixed flaws, a brief coverage of the other fixes, plus links to the official release announcement and complete changelog should we need more.</p>
-<p><a href="https://linuxiac.com/gnome-51-2-desktop-environment-released-with-security-fixes/">https://linuxiac.com/gnome-51-2-desktop-environment-released-with-security-fixes/</a></p>
-<h3><a name="p-240152-it-sort-of-doesnt-matter-what-you-think-ubuntu-is-going-all-in-on-ai-28" class="anchor" href="https://discourse.ubuntu.com#p-240152-it-sort-of-doesnt-matter-what-you-think-ubuntu-is-going-all-in-on-ai-28" aria-label="Heading link"></a>‘It Sort of Doesn’t Matter What You Think’: Ubuntu Is Going All-In on AI</h3>
-<p>Chris Hoffman addresses AI features and Linux, and tells us Canonical is committed to doing it the “right way” with Ubuntu. Chris provides quotes from Jon Seager, and some decent coverage of the Myna speech-to-text tool. Usage of cloud versus open-weight is covered, as well as a “kill switch”. Chris covers more than I’ll mention here, with Chris expressing other views he has.</p>
-<p><a href="https://www.pcmag.com/opinions/it-sort-of-doesnt-matter-what-you-think-ubuntu-is-going-all-in-on-ai">https://www.pcmag.com/opinions/it-sort-of-doesnt-matter-what-you-think-ubuntu-is-going-all-in-on-ai</a></p>
-<h2><a name="p-240152-in-the-blogosphere-29" class="anchor" href="https://discourse.ubuntu.com#p-240152-in-the-blogosphere-29" aria-label="Heading link"></a>In the Blogosphere</h2>
-<h3><a name="p-240152-linux-patches-posted-today-for-dozens-of-critical-high-rated-kernel-bugs-30" class="anchor" href="https://discourse.ubuntu.com#p-240152-linux-patches-posted-today-for-dozens-of-critical-high-rated-kernel-bugs-30" aria-label="Heading link"></a>Linux Patches Posted Today For Dozens Of Critical &amp; High Rated Kernel Bugs</h3>
-<p>Michael Larabel informs us that Google engineer Lee Jones has posted “dozens” of Linux kernel patches addressing various bugs rated ‘critical’ or ‘high’. We’re given details, which include quotes from the kernel mailing list.</p>
-<p><a href="https://www.phoronix.com/news/Dozens-Critical-Linux-Patches">https://www.phoronix.com/news/Dozens-Critical-Linux-Patches</a></p>
-<h3><a name="p-240152-mesa-2632-released-with-dozens-of-graphics-driver-fixes-31" class="anchor" href="https://discourse.ubuntu.com#p-240152-mesa-2632-released-with-dozens-of-graphics-driver-fixes-31" aria-label="Heading link"></a>Mesa 26.3.2 Released With Dozens Of Graphics Driver Fixes</h3>
-<p>Michael Larabel writes about the release of Mesa 26.3.2 and gives us brief details of the graphics driver fixes within it. We’re told it’s mostly “small fixes”, and provided a link to the <a href="http://freedesktop.org">freedesktop.org</a> mailing list announcement.</p>
-<p><a href="https://www.phoronix.com/news/Mesa-26.3.2-Released">https://www.phoronix.com/news/Mesa-26.3.2-Released</a></p>
-<h3><a name="p-240152-kde-gear-2612-software-suite-is-out-with-many-improvements-for-kde-apps-32" class="anchor" href="https://discourse.ubuntu.com#p-240152-kde-gear-2612-software-suite-is-out-with-many-improvements-for-kde-apps-32" aria-label="Heading link"></a>KDE Gear 26.12 Software Suite Is Out with Many Improvements for KDE Apps</h3>
-<p>Marcus Nestor tells us of KDE Gear 26.12 being released. We’re told of some improvements to KDE’s file manager, Kate, Okular, Calligra productivity suite, and other improved apps. We are given links to the release announcement and full changelog, too.</p>
-<p><a href="https://9to5linux.com/kde-gear-26-12-software-suite-is-out-with-many-improvements-for-kde-apps">https://9to5linux.com/kde-gear-26-12-software-suite-is-out-with-many-improvements-for-kde-apps</a></p>
-<h3><a name="p-240152-kde-frameworks-633-is-out-now-to-speed-up-icon-loading-in-all-kde-apps-33" class="anchor" href="https://discourse.ubuntu.com#p-240152-kde-frameworks-633-is-out-now-to-speed-up-icon-loading-in-all-kde-apps-33" aria-label="Heading link"></a>KDE Frameworks 6.33 Is Out Now to Speed Up Icon Loading in All KDE Apps</h3>
-<p>Marcus Nestor tells us this time about the KDE Project release of KDE Frameworks 6.33. We’re told how Kirigami-based apps &amp; windows will appear, that it has been improved, faster file copying in KIO, and more. Marcus includes a link to the full changelog too.</p>
-<p><a href="https://9to5linux.com/kde-frameworks-6-33-is-out-now-to-speed-up-icon-loading-in-all-kde-apps">https://9to5linux.com/kde-frameworks-6-33-is-out-now-to-speed-up-icon-loading-in-all-kde-apps</a></p>
-<h2><a name="p-240152-other-articles-of-interest-34" class="anchor" href="https://discourse.ubuntu.com#p-240152-other-articles-of-interest-34" aria-label="Heading link"></a>Other Articles of Interest</h2>
-<ul>
-<li>UP WCL Review – A Wildcat Lake credit card-sized, industrial SBC tested with Ubuntu 26.04 - <a href="https://www.cnx-software.com/2026/12/12/up-wcl-review-a-wildcat-lake-credit-card-sized-industrial-sbc-tested-with-ubuntu-26-04/">https://www.cnx-software.com/2026/12/12/up-wcl-review-a-wildcat-lake-credit-card-sized-industrial-sbc-tested-with-ubuntu-26-04/</a></li>
-</ul>
-<h2><a name="p-240152-featured-audio-and-video-35" class="anchor" href="https://discourse.ubuntu.com#p-240152-featured-audio-and-video-35" aria-label="Heading link"></a>Featured Audio and Video</h2>
-<h3><a name="p-240152-ubuntu-onair-mir-office-hours-9th-december-2026-36" class="anchor" href="https://discourse.ubuntu.com#p-240152-ubuntu-onair-mir-office-hours-9th-december-2026-36" aria-label="Heading link"></a>Ubuntu OnAir: Mir Office Hours 9th December 2026</h3>
-<p>Agenda:</p>
-<ol>
-<li>Actions / scheduling</li>
-<li>Release 2.32</li>
-</ol>
-<ul>
-<li>fixed support for Lomiri’s input methods (thanks Henrik!)</li>
-<li>customizing Server-Side Decorations</li>
-</ul>
-<ol start="3">
-<li>Alfred: graphics stack on libhybris</li>
-<li><a class="mention" href="https://discourse.ubuntu.com/u/alan_g">@alan_g</a>: Miriway 26.11</li>
-<li><span class="mention">@mattkae</span>: Miracle 0.12.</li>
-</ol>
-<p><a href="https://www.youtube.com/watch?v=gevrA2YiczM">https://www.youtube.com/watch?v=gevrA2YiczM</a> | <a href="https://discourse.ubuntu.com/t/mir-office-hours-2026-12-09-15-15utc/92599/">https://discourse.ubuntu.com/t/mir-office-hours-2026-12-09-15-15utc/92599/</a></p>
-<h2><a name="p-240152-security-and-updates-for-ubuntu-2204-2404-2604-and-2610-37" class="anchor" href="https://discourse.ubuntu.com#p-240152-security-and-updates-for-ubuntu-2204-2404-2604-and-2610-37" aria-label="Heading link"></a>Security and Updates for Ubuntu 22.04, 24.04, 26.04 and 26.10</h2>
-<h3><a name="p-240152-security-updates-38" class="anchor" href="https://discourse.ubuntu.com#p-240152-security-updates-38" aria-label="Heading link"></a>Security Updates</h3>
-<ul>
-<li>[USN-9528-1] Redis vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012082.html" class="inline-onebox">[USN-9528-1] Redis vulnerabilities</a></li>
-<li>[USN-9530-1] Expat vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012083.html" class="inline-onebox">[USN-9530-1] Expat vulnerability</a></li>
-<li>[USN-9532-1] MySQL vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012084.html" class="inline-onebox">[USN-9532-1] MySQL vulnerabilities</a></li>
-<li>[USN-9534-1] 7-Zip vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012086.html" class="inline-onebox">[USN-9534-1] 7-Zip vulnerabilities</a></li>
-<li>[USN-9535-1] Apache Log4j vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012087.html" class="inline-onebox">[USN-9535-1] Apache Log4j vulnerability</a></li>
-<li>[USN-9537-1] Batik vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012123.html" class="inline-onebox">[USN-9537-1] Batik vulnerabilities</a></li>
-<li>[USN-9540-1] Botan vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012124.html" class="inline-onebox">[USN-9540-1] Botan vulnerabilities</a></li>
-<li>[USN-9539-1] BlueZ vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012125.html" class="inline-onebox">[USN-9539-1] BlueZ vulnerabilities</a></li>
-<li>[USN-9538-1] GNU binutils vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012126.html" class="inline-onebox">[USN-9538-1] GNU binutils vulnerabilities</a></li>
-<li>[USN-9542-1] Cinder vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012088.html" class="inline-onebox">[USN-9542-1] Cinder vulnerabilities</a></li>
-<li>[USN-9541-1] Bouncy Castle vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012127.html" class="inline-onebox">[USN-9541-1] Bouncy Castle vulnerabilities</a></li>
-<li>[USN-9544-1] Corosync vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012089.html" class="inline-onebox">[USN-9544-1] Corosync vulnerabilities</a></li>
-<li>[USN-9543-1] HTCondor vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012128.html" class="inline-onebox">[USN-9543-1] HTCondor vulnerabilities</a></li>
-<li>[USN-9545-1] cpp-httplib vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012090.html" class="inline-onebox">[USN-9545-1] cpp-httplib vulnerabilities</a></li>
-<li>[USN-9546-1] CrackLib vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012091.html" class="inline-onebox">[USN-9546-1] CrackLib vulnerability</a></li>
-<li>[USN-9548-1] Cron vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012129.html" class="inline-onebox">[USN-9548-1] Cron vulnerabilities</a></li>
-<li>[USN-9549-1] DBus vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012130.html" class="inline-onebox">[USN-9549-1] DBus vulnerability</a></li>
-<li>[USN-9547-1] CRM shell vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012092.html" class="inline-onebox">[USN-9547-1] CRM shell vulnerability</a></li>
-<li>[USN-9551-1] dnspython vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012131.html" class="inline-onebox">[USN-9551-1] dnspython vulnerability</a></li>
-<li>[USN-9550-1] OpenStack Designate vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012132.html" class="inline-onebox">[USN-9550-1] OpenStack Designate vulnerability</a></li>
-<li>[USN-9552-1] Dojo vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012133.html" class="inline-onebox">[USN-9552-1] Dojo vulnerabilities</a></li>
-<li>[USN-9555-1] GNOME Web vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012093.html" class="inline-onebox">[USN-9555-1] GNOME Web vulnerabilities</a></li>
-<li>[USN-9553-1] DOMPurify vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012094.html" class="inline-onebox">[USN-9553-1] DOMPurify vulnerabilities</a></li>
-<li>[USN-9556-1] Erlang vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012134.html" class="inline-onebox">[USN-9556-1] Erlang vulnerabilities</a></li>
-<li>[USN-9557-1] Evolution Data Server vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012135.html" class="inline-onebox">[USN-9557-1] Evolution Data Server vulnerability</a></li>
-<li>[USN-9558-1] Exim vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012136.html" class="inline-onebox">[USN-9558-1] Exim vulnerabilities</a></li>
-<li>[USN-9559-1] FAAD2 vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012137.html" class="inline-onebox">[USN-9559-1] FAAD2 vulnerabilities</a></li>
-<li>[USN-9560-1] FastNetMon vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012095.html" class="inline-onebox">[USN-9560-1] FastNetMon vulnerabilities</a></li>
-<li>[USN-9561-1] Firejail vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012096.html" class="inline-onebox">[USN-9561-1] Firejail vulnerabilities</a></li>
-<li>[USN-9562-1] Flex vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012138.html" class="inline-onebox">[USN-9562-1] Flex vulnerability</a></li>
-<li>[USN-9563-1] FORT Validator vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012139.html" class="inline-onebox">[USN-9563-1] FORT Validator vulnerabilities</a></li>
-<li>[USN-9565-1] FreeRADIUS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012140.html" class="inline-onebox">[USN-9565-1] FreeRADIUS vulnerabilities</a></li>
-<li>[USN-9566-1] FUSE vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012097.html" class="inline-onebox">[USN-9566-1] FUSE vulnerability</a></li>
-<li>[USN-9567-1] GPT fdisk vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012141.html" class="inline-onebox">[USN-9567-1] GPT fdisk vulnerabilities</a></li>
-<li>[USN-9568-1] GDM vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012142.html" class="inline-onebox">[USN-9568-1] GDM vulnerabilities</a></li>
-<li>[USN-9569-1] OpenStack Glance vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012143.html" class="inline-onebox">[USN-9569-1] OpenStack Glance vulnerabilities</a></li>
-<li>[USN-9570-1] Gnuplot vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012144.html" class="inline-onebox">[USN-9570-1] Gnuplot vulnerabilities</a></li>
-<li>[USN-9571-1] Go Cryptography vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012145.html" class="inline-onebox">[USN-9571-1] Go Cryptography vulnerabilities</a></li>
-<li>[USN-9572-1] GOsa vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012098.html" class="inline-onebox">[USN-9572-1] GOsa vulnerabilities</a></li>
-<li>[USN-9573-1] GPSd vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012146.html" class="inline-onebox">[USN-9573-1] GPSd vulnerabilities</a></li>
-<li>[USN-9574-1] GraphicsMagick vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012147.html" class="inline-onebox">[USN-9574-1] GraphicsMagick vulnerabilities</a></li>
-<li>[USN-9575-1] gSOAP vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012099.html" class="inline-onebox">[USN-9575-1] gSOAP vulnerabilities</a></li>
-<li>[USN-9577-1] Guile vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012148.html" class="inline-onebox">[USN-9577-1] Guile vulnerabilities</a></li>
-<li>[USN-9578-1] GVfs vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012149.html" class="inline-onebox">[USN-9578-1] GVfs vulnerabilities</a></li>
-<li>[USN-9579-1] HAProxy vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012150.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012150.html</a></li>
-<li>[USN-9576-1] GStreamer Ugly Plugins vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012100.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012100.html</a></li>
-<li>[USN-9580-1] Heimdal vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012151.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012151.html</a></li>
-<li>[USN-9581-1] OpenStack Horizon vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012221.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012221.html</a></li>
-<li>[USN-9582-1] HSQLDB vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012152.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012152.html</a></li>
-<li>[USN-9583-1] http-parser vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012153.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012153.html</a></li>
-<li>[USN-9586-1] JasPer vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012154.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012154.html</a></li>
-<li>[USN-9585-1] ImageMagick vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012155.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012155.html</a></li>
-<li>[USN-9588-1] Jetty vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012101.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012101.html</a></li>
-<li>[USN-9587-1] jbig2dec vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012156.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012156.html</a></li>
-<li>[USN-8856-2] Kdenlive vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012157.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012157.html</a></li>
-<li>[USN-9589-1] kitty vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012158.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012158.html</a></li>
-<li>[USN-9590-1] Knot Resolver vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012159.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012159.html</a></li>
-<li>[USN-9591-1] Kerberos vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012160.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012160.html</a></li>
-<li>[USN-9592-1] Krita vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012102.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012102.html</a></li>
-<li>[USN-9593-1] Lasso vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012161.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012161.html</a></li>
-<li>[USN-9594-1] Leptonica vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012103.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012103.html</a></li>
-<li>[USN-8902-2] libarchive vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012162.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012162.html</a></li>
-<li>[USN-9595-1] mod-auth-mellon vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012104.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012104.html</a></li>
-<li>[USN-9644-1] NSS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012163.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012163.html</a></li>
-<li>[USN-9645-1] Okular vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012164.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012164.html</a></li>
-<li>[USN-9648-1] OpenSC vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012165.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012165.html</a></li>
-<li>[USN-9650-1] OpenVPN vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012105.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012105.html</a></li>
-<li>[USN-9647-1] Open-iSCSI vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012166.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012166.html</a></li>
-<li>[USN-9646-1] Open Build Service vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012167.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012167.html</a></li>
-<li>[USN-9651-1] Open vSwitch vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012168.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012168.html</a></li>
-<li>[USN-9517-2] Orthanc vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012106.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012106.html</a></li>
-<li>[USN-9652-1] pam-mysql vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012169.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012169.html</a></li>
-<li>[USN-9653-1] Pandoc vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012170.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012170.html</a></li>
-<li>[USN-9654-1] Paramiko vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012107.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012107.html</a></li>
-<li>[USN-9655-1] Parted vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012171.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012171.html</a></li>
-<li>[USN-9656-1] PCRE2 vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012172.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012172.html</a></li>
-<li>[USN-9657-1] Horde vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012173.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012173.html</a></li>
-<li>[USN-9659-1] Gollem vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012108.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012108.html</a></li>
-<li>[USN-9658-1] Horde Core vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012222.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012222.html</a></li>
-<li>[USN-9660-1] Kronolith vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012174.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012174.html</a></li>
-<li>[USN-9661-1] Horde Text Filter vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012109.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012109.html</a></li>
-<li>[USN-9662-1] Trean vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012175.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012175.html</a></li>
-<li>[USN-9663-1] MongoDB PHP driver vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012176.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012176.html</a></li>
-<li>[USN-9664-1] phpseclib vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012177.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012177.html</a></li>
-<li>[USN-9666-1] phpBB vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012110.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012110.html</a></li>
-<li>[USN-9667-1] phpseclib vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012178.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012178.html</a></li>
-<li>[USN-9668-1] Poetry vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012111.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012111.html</a></li>
-<li>[USN-9665-1] Twig vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012112.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012112.html</a></li>
-<li>[USN-9670-1] poppler vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012113.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012113.html</a></li>
-<li>[USN-9671-1] PostfixAdmin vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012114.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012114.html</a></li>
-<li>[USN-9672-1] Potrace vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012179.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012179.html</a></li>
-<li>[USN-9673-1] ProFTPD vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012180.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012180.html</a></li>
-<li>[USN-9674-1] Pure-FTPd vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012181.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012181.html</a></li>
-<li>[USN-9676-1] PyMongo vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012182.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012182.html</a></li>
-<li>[USN-9675-1] PuTTY vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012183.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012183.html</a></li>
-<li>[USN-9677-1] Authlib vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012184.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012184.html</a></li>
-<li>[USN-9679-1] httplib2 vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012115.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012115.html</a></li>
-<li>[USN-9678-1] html-sanitizer vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012185.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012185.html</a></li>
-<li>[USN-9680-1] PyMySQL vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012186.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012186.html</a></li>
-<li>[USN-9681-1] RDFLib vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012187.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012187.html</a></li>
-<li>[USN-9682-1] GraphQL Ruby vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012188.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012188.html</a></li>
-<li>[USN-9149-2] MiniMagick regression - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012189.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012189.html</a></li>
-<li>[USN-9683-1] rxvt vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012190.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012190.html</a></li>
-<li>[USN-9375-3] ircII vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012116.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012116.html</a></li>
-<li>[USN-9685-1] Shibboleth vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012191.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012191.html</a></li>
-<li>[USN-9684-1] shadow vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012192.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012192.html</a></li>
-<li>[USN-9686-1] Slurm vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012193.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012193.html</a></li>
-<li>[USN-9687-1] Smarty vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012194.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012194.html</a></li>
-<li>[USN-9688-1] SPICE vdagent vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012195.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012195.html</a></li>
-<li>[USN-8504-2] SOGo regression - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012117.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012117.html</a></li>
-<li>[USN-9690-1] sslh vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012196.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012196.html</a></li>
-<li>[USN-9692-1] SWFTools vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012197.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012197.html</a></li>
-<li>[USN-9689-1] SQLAlchemy vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012198.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012198.html</a></li>
-<li>[USN-9691-1] Sudo vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012199.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012199.html</a></li>
-<li>[USN-9694-1] Sympa vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012200.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012200.html</a></li>
-<li>[USN-9693-1] OpenStack Swift vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012201.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012201.html</a></li>
-<li>[USN-9695-1] syslog-ng vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012118.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012118.html</a></li>
-<li>[USN-9696-1] systemd vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012202.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012202.html</a></li>
-<li>[USN-9697-1] TagLib vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012203.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012203.html</a></li>
-<li>[USN-9698-1] tcpdump vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012204.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012204.html</a></li>
-<li>[USN-9699-1] Telegram Desktop vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012205.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012205.html</a></li>
-<li>[USN-9701-1] transfig vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012119.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012119.html</a></li>
-<li>[USN-9700-1] TightVNC vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012206.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012206.html</a></li>
-<li>[USN-9702-1] Transmission vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012120.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012120.html</a></li>
-<li>[USN-9403-2] trapperkeeper-authorization vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012207.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012207.html</a></li>
-<li>[USN-9703-1] Tryton Server vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012208.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012208.html</a></li>
-<li>[USN-9704-1] Twisted vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012209.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012209.html</a></li>
-<li>[USN-9705-1] UDisks vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012210.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012210.html</a></li>
-<li>[USN-9706-1] Undertow vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012211.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012211.html</a></li>
-<li>[USN-9707-1] UPX vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012212.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012212.html</a></li>
-<li>[USN-9710-1] ViewVC vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012213.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012213.html</a></li>
-<li>[USN-9709-1] Varnish vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012214.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012214.html</a></li>
-<li>[USN-9708-1] usbmuxd vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012215.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012215.html</a></li>
-<li>[USN-9711-1] Waitress vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012216.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012216.html</a></li>
-<li>[USN-9712-1] wolfSSL vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012217.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012217.html</a></li>
-<li>[USN-9713-1] wpa_supplicant and hostapd vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012218.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012218.html</a></li>
-<li>[USN-9714-1] xrdp vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012219.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012219.html</a></li>
-<li>[USN-9715-1] OpenZFS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012220.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012220.html</a></li>
-<li>[USN-9716-1] zlib vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012223.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012223.html</a></li>
-<li>[USN-9717-1] ZZIPlib vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012224.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012224.html</a></li>
-<li>[USN-9554-1] Eye of GNOME vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012228.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012228.html</a></li>
-<li>[USN-9596-1] mod_perl vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012225.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012225.html</a></li>
-<li>[USN-9564-1] FreeCAD vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012229.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012229.html</a></li>
-<li>[USN-9487-2] libbson-xs-perl vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012226.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012226.html</a></li>
-<li>[USN-9597-1] Cpanel-JSON-XS vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012230.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012230.html</a></li>
-<li>[USN-9598-1] Data::Entropy vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012260.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012260.html</a></li>
-<li>[USN-9599-1] Perl DBI module vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012231.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012231.html</a></li>
-<li>[USN-9600-1] Libextractor vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012232.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012232.html</a></li>
-<li>[USN-9601-1] libgsf vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012233.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012233.html</a></li>
-<li>[USN-9602-1] libmodbus vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012234.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012234.html</a></li>
-<li>[USN-9603-1] libmtp vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012235.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012235.html</a></li>
-<li>[USN-9604-1] Net::DNS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012261.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012261.html</a></li>
-<li>[USN-9606-1] ADOdb vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012236.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012236.html</a></li>
-<li>[USN-9607-1] libplist vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012237.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012237.html</a></li>
-<li>[USN-9605-1] LIBNFS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012238.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012238.html</a></li>
-<li>[USN-9608-1] PoDoFo vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012227.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012227.html</a></li>
-<li>[USN-9610-1] Libreswan vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012239.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012239.html</a></li>
-<li>[USN-9609-1] LibRaw vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012270.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012270.html</a></li>
-<li>[USN-9613-1] SDL_image vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012266.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012266.html</a></li>
-<li>[USN-9612-1] Simple DirectMedia Layer vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012267.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012267.html</a></li>
-<li>[USN-9615-1] Libtasn1 vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012240.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012240.html</a></li>
-<li>[USN-9616-1] libu2f-host vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012241.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012241.html</a></li>
-<li>[USN-9617-1] libupnp vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012268.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012268.html</a></li>
-<li>[USN-9618-1] libvirt vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012269.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012269.html</a></li>
-<li>[USN-9619-1] libvisio vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012271.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012271.html</a></li>
-<li>[USN-9620-1] LibVNCServer vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012242.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012242.html</a></li>
-<li>[USN-9611-1] libsamplerate vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012272.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012272.html</a></li>
-<li>[USN-9622-1] libvpx vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012243.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012243.html</a></li>
-<li>[USN-9621-1] libvorbis vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012244.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012244.html</a></li>
-<li>[USN-9623-1] libwmf vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012273.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012273.html</a></li>
-<li>[USN-9626-1] libxvmc vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012245.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012245.html</a></li>
-<li>[USN-9627-1] Zstandard vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012246.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012246.html</a></li>
-<li>[USN-9628-1] libzypp vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012247.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012247.html</a></li>
-<li>[USN-9625-1] XStream vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012248.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012248.html</a></li>
-<li>[USN-9630-1] Lrzsz vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012274.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012274.html</a></li>
-<li>[USN-9624-1] libXpm vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012249.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012249.html</a></li>
-<li>[USN-9631-1] Mono vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012250.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012250.html</a></li>
-<li>[USN-8427-2] Mesa vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012251.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012251.html</a></li>
-<li>[USN-9629-1] Long Range ZIP vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012252.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012252.html</a></li>
-<li>[USN-9633-1] mrxvt vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012275.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012275.html</a></li>
-<li>[USN-9636-1] GNOME Files vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012276.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012276.html</a></li>
-<li>[USN-9632-1] mpg123 vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012253.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012253.html</a></li>
-<li>[USN-9634-1] Nagios vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012277.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012277.html</a></li>
-<li>[USN-9637-1] net-tools vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012262.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012262.html</a></li>
-<li>[USN-9640-1] nfs-utils vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012278.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012278.html</a></li>
-<li>[USN-9639-1] Nextcloud Desktop vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012279.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012279.html</a></li>
-<li>[USN-9635-1] NagVis vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012263.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012263.html</a></li>
-<li>[USN-9054-2] Babel vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012254.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012254.html</a></li>
-<li>[USN-9641-1] DOMPurify vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012264.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012264.html</a></li>
-<li>[USN-9643-1] Nova vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012255.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012255.html</a></li>
-<li>[USN-9642-1] Tar for Node.js vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012256.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012256.html</a></li>
-<li>[USN-9649-1] OpenSSH vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012257.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012257.html</a></li>
-<li>[USN-9669-1] polkit vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012258.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012258.html</a></li>
-<li>[USN-9720-1] Expat vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012280.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012280.html</a></li>
-<li>[USN-9584-1] ICU vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012281.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012281.html</a></li>
-<li>[USN-9536-1] Barbican vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012265.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012265.html</a></li>
-<li>[USN-9614-1] Sodium vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012259.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012259.html</a></li>
-<li>[USN-9719-1] HarfBuzz vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012282.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012282.html</a></li>
-<li>[USN-9718-1] ncurses vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012283.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012283.html</a></li>
-<li>[USN-9718-1] ncurses vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012299.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012299.html</a></li>
-<li>[USN-9638-1] OpenStack Neutron vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012284.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012284.html</a></li>
-<li>[USN-9722-1] OpenJPEG vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012285.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012285.html</a></li>
-<li>[USN-9721-1] Qt, Qt6Base, Qt5Compat vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012286.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012286.html</a></li>
-<li>[USN-9533-1] PostgreSQL vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012287.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012287.html</a></li>
-<li>[USN-9723-1] Git LFS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012288.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012288.html</a></li>
-<li>[USN-9529-1] ansi2html vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012289.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012289.html</a></li>
-<li>[USN-9531-1] Python vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012290.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012290.html</a></li>
-<li>[USN-9220-1] libsndfile vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012293.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012293.html</a></li>
-<li>[USN-9726-1] Manila vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012291.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012291.html</a></li>
-<li>[USN-9725-1] SSSD vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012292.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012292.html</a></li>
-<li>[USN-9727-1] TinyXML2 vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012294.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012294.html</a></li>
-<li>[USN-9730-1] GNU C Library vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012295.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012295.html</a></li>
-<li>[USN-9731-1] sudo-rs vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012296.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012296.html</a></li>
-<li>[USN-9728-1] D-Bus vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012297.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012297.html</a></li>
-<li>[USN-9729-1] GStreamer Base Plugins vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012298.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012298.html</a></li>
-<li>[USN-9732-1] 389 Directory Server vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012311.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012311.html</a></li>
-<li>[USN-9734-1] calibre vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012301.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012301.html</a></li>
-<li>[USN-9733-1] Ansible vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012302.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012302.html</a></li>
-<li>[USN-9735-1] ClamAV vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012312.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012312.html</a></li>
-<li>[USN-9736-1] Docker vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012303.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012303.html</a></li>
-<li>[USN-9737-1] Drupal vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012313.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012313.html</a></li>
-<li>[USN-9738-1] EDK II vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012304.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012304.html</a></li>
-<li>[USN-9739-1] Exempi vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012300.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012300.html</a></li>
-<li>[USN-9741-1] OpenStack Keystone vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012305.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012305.html</a></li>
-<li>[USN-9740-1] GStreamer Bad Plugins vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012314.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012314.html</a></li>
-<li>[USN-9742-1] mod_auth_openidc vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012306.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012306.html</a></li>
-<li>[USN-9743-1] Libav vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012316.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012316.html</a></li>
-<li>[USN-9744-1] Prosody vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012315.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012315.html</a></li>
-<li>[USN-9745-1] rdesktop vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012317.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012317.html</a></li>
-<li>[USN-9746-1] Redmine vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012307.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012307.html</a></li>
-<li>[USN-9747-1] Salt vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012308.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012308.html</a></li>
-<li>[USN-9749-1] Suricata vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012309.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012309.html</a></li>
-<li>[USN-9750-1] GLib vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012310.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012310.html</a></li>
-<li>[USN-9748-1] strongSwan vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012318.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012318.html</a></li>
-<li>[USN-9751-1] GDCM vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012319.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012319.html</a></li>
-<li>[USN-9185-2] PHP regression - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012320.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012320.html</a></li>
-<li>[USN-9724-1] popt vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012321.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012321.html</a></li>
-<li>[USN-9728-2] D-Bus vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012322.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012322.html</a></li>
-<li>[USN-9752-1] libheif vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012324.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012324.html</a></li>
-<li>[USN-9753-1] CUPS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012323.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012323.html</a></li>
-<li>[USN-9754-1] Icinga 2 vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012325.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012325.html</a></li>
-<li>[USN-9755-1] tar vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012326.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012326.html</a></li>
-<li>[USN-9756-1] libXi vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012327.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012327.html</a></li>
-<li>[USN-9757-1] DCMTK vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012328.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012328.html</a></li>
-<li>[USN-8913-2] libx11 vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012329.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012329.html</a></li>
-<li>[USN-9760-1] AsyncSSH vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012330.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012330.html</a></li>
-<li>[USN-9770-1] Linux kernel (NVIDIA) vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012331.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012331.html</a></li>
-<li>[USN-9769-1] Linux kernel (Low Latency) vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012332.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012332.html</a></li>
-<li>[USN-9771-1] Linux kernel (NVIDIA) vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012333.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012333.html</a></li>
-<li>[USN-9773-1] Linux kernel (Azure CVM) vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012334.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012334.html</a></li>
-<li>[USN-9774-1] Linux kernel (NVIDIA) vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012335.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012335.html</a></li>
-<li>[USN-9775-1] Linux kernel (NVIDIA Tegra IGX) vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012336.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012336.html</a></li>
-<li>[USN-9765-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012337.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012337.html</a></li>
-<li>[USN-9776-1] Linux kernel (NVIDIA Tegra) vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012338.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012338.html</a></li>
-<li>[USN-9767-1] Linux kernel (NVIDIA) vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012339.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012339.html</a></li>
-<li>[USN-9772-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012340.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012340.html</a></li>
-<li>[USN-9766-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012341.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012341.html</a></li>
-<li>[USN-9768-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012342.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012342.html</a></li>
-<li>[USN-9781-1] Linux kernel vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012343.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012343.html</a></li>
-<li>[USN-9780-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012344.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012344.html</a></li>
-<li>[USN-9779-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012345.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012345.html</a></li>
-<li>[USN-9778-1] Linux kernel vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012346.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012346.html</a></li>
-<li>[USN-9777-1] ClamAV vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012347.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012347.html</a></li>
-<li>[USN-9782-1] jq vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012348.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012348.html</a></li>
-<li>[USN-9763-1] DjVuLibre vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012349.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012349.html</a></li>
-<li>[USN-9762-1] ImageMagick vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012350.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012350.html</a></li>
-<li>[USN-9785-1] Mbed TLS vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012351.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012351.html</a></li>
-<li>[USN-9753-2] CUPS regression - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012352.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012352.html</a></li>
-<li>[USN-9784-1] Apache HTTP Server vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012353.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012353.html</a></li>
-<li>[USN-9756-2] libXi vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012354.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012354.html</a></li>
-<li>[USN-9758-1] rsyslog vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012355.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012355.html</a></li>
-<li>[USN-9783-1] GNU patch vulnerabilities - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012356.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012356.html</a></li>
-<li>[USN-9787-1] GCC vulnerability - <a href="https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012357.html">https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012357.html</a></li>
-</ul>
-<h3><a name="p-240152-ubuntu-2204-2404-2604-2610-updates-39" class="anchor" href="https://discourse.ubuntu.com#p-240152-ubuntu-2204-2404-2604-2610-updates-39" aria-label="Heading link"></a>Ubuntu 22.04, 24.04, 26.04 &amp; 26.10 Updates</h3>
-<p>The Release Update Listings have become unwieldy so we’re providing links.</p>
-<p><strong>Ubuntu 22.04 LTS</strong> Activity: <a href="https://lists.ubuntu.com/archives/jammy-changes/2026-December/">https://lists.ubuntu.com/archives/jammy-changes/2026-December/</a><br>
-End of Standard Support: April 2027</p>
-<p><strong>Ubuntu 24.04 LTS</strong> Activity: <a href="https://lists.ubuntu.com/archives/noble-changes/2026-December/">https://lists.ubuntu.com/archives/noble-changes/2026-December/</a><br>
-End of standard support: April 2029</p>
-<p><strong>Ubuntu 26.04 LTS</strong> Activity: <a href="https://lists.ubuntu.com/archives/resolute-changes/2026-December/">https://lists.ubuntu.com/archives/resolute-changes/2026-December/</a><br>
-End of Standard Support: April 2031</p>
-<p><strong>Ubuntu 26.10</strong> Activity: <a href="https://lists.ubuntu.com/archives/stonking-changes/2026-December/">https://lists.ubuntu.com/archives/stonking-changes/2026-December/</a><br>
-End of Life: July 2027</p>
-<h2><a name="p-240152-subscribe-40" class="anchor" href="https://discourse.ubuntu.com#p-240152-subscribe-40" aria-label="Heading link"></a>Subscribe</h2>
-<p>Get your copy of the Ubuntu Weekly Newsletter delivered each week to you via email at: <a href="https://lists.ubuntu.com/mailman/listinfo/ubuntu-news">https://lists.ubuntu.com/mailman/listinfo/ubuntu-news</a></p>
-<p>Or follow us via our various social media presences:</p>
-<ul>
-<li><a href="https://www.facebook.com/UbuntuWeeklyNewsletter">https://www.facebook.com/UbuntuWeeklyNewsletter</a></li>
-<li><a href="https://twitter.com/Ubuntu_News">https://twitter.com/Ubuntu_News</a></li>
-<li><a href="https://t.me/ubuntunewsletter">https://t.me/ubuntunewsletter</a> (Telegram)</li>
-<li><a href="https://ubuntu.social/">https://ubuntu.social/</a> (Mastodon)</li>
-<li><a href="https://discourse.ubuntu.com/c/uwn/uwn-issues/419.rss">https://discourse.ubuntu.com/c/uwn/uwn-issues/419.rss</a> (our RSS feed)</li>
-</ul>
-<h2><a name="p-240152-archives-41" class="anchor" href="https://discourse.ubuntu.com#p-240152-archives-41" aria-label="Heading link"></a>Archives</h2>
-<p>For recent issues of the Ubuntu Weekly Newsletter <a href="https://discourse.ubuntu.com/c/uwn/uwn-issues/419">Issue 786 &amp; later please visit our Discourse page:</a> or <a href="https://ubuntu.com/community/uwn/">our Portal page:</a> that is easier to read.</p>
-<h2><a name="p-240152-further-news-42" class="anchor" href="https://discourse.ubuntu.com#p-240152-further-news-42" aria-label="Heading link"></a>Further News</h2>
-<p>As always you can find more Ubuntu news and announcements at:</p>
-<ul>
-<li><a href="https://ubuntu.com/blog/">https://ubuntu.com/blog/</a></li>
-<li><a href="https://ubuntu.com/community">https://ubuntu.com/community</a></li>
-</ul>
-<h2><a name="p-240152-conclusion-43" class="anchor" href="https://discourse.ubuntu.com#p-240152-conclusion-43" aria-label="Heading link"></a>Conclusion</h2>
-<p>Thank you for reading the Ubuntu Weekly Newsletter.</p>
-<p>See you next week!</p>
-<h2><a name="p-240152-credits-44" class="anchor" href="https://discourse.ubuntu.com#p-240152-credits-44" aria-label="Heading link"></a>Credits</h2>
-<p>The Ubuntu Weekly Newsletter is brought to you by:</p>
-<ul>
-<li>Krytarik Raido</li>
-<li>Bashing-om</li>
-<li>Chris Guiver</li>
-<li>Wild Man</li>
-<li>irihapeti</li>
-<li>And many others</li>
-</ul>
-<h2><a name="p-240152-glossary-of-terms-45" class="anchor" href="https://discourse.ubuntu.com#p-240152-glossary-of-terms-45" aria-label="Heading link"></a>Glossary of Terms</h2>
-<p>Other acronyms can be found at: <a href="https://discourse.ubuntu.com/t/glossary-uwn/42405">https://discourse.ubuntu.com/t/glossary-uwn/42405</a></p>
-<h2><a name="p-240152-get-involved-46" class="anchor" href="https://discourse.ubuntu.com#p-240152-get-involved-46" aria-label="Heading link"></a>Get Involved</h2>
-<p>The Ubuntu community consists of individuals and teams, working on different aspects of the distribution, giving advice and technical support, and helping to promote Ubuntu to a wider audience. No contribution is too small, and anyone can help. It’s your chance to get in on all the community fun associated with developing and promoting Ubuntu. More on this at: <a href="https://ubuntu.com/community/docs/contribute">https://ubuntu.com/community/docs/contribute</a></p>
-<p>Or get involved with the Ubuntu Weekly Newsletter team! We always need summary writers and editors, if you’re interested, learn more at: <a href="https://discourse.ubuntu.com/t/joining-the-ubuntu-weekly-newsletter-team/40929">https://discourse.ubuntu.com/t/joining-the-ubuntu-weekly-newsletter-team/40929</a></p>
-<h2><a name="p-240152-feedback-47" class="anchor" href="https://discourse.ubuntu.com#p-240152-feedback-47" aria-label="Heading link"></a>Feedback</h2>
-<p>This document is maintained by the Ubuntu Weekly News Team. If you have a story idea or suggestions for the Weekly Newsletter, join the Ubuntu News Team mailing list at <a href="https://lists.ubuntu.com/mailman/listinfo/Ubuntu-news-team">https://lists.ubuntu.com/mailman/listinfo/Ubuntu-news-team</a> and submit it. Ideas can also be added to the wiki at <a href="https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-ideas/40053/">https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-ideas/40053/</a> . If you’d like to contribute to a future issue of the Ubuntu Weekly Newsletter, please feel free to edit the appropriate wiki page. If you have any technical support questions, please check <a href="https://community.ubuntu.com/help-information/">https://community.ubuntu.com/help-information/</a> for more information on where to get help.</p>
-<p>Except where otherwise noted, this issue of the Ubuntu Weekly Newsletter is licensed under a Creative Commons Attribution ShareAlike 3.0 License.</p>
-<p><img src="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/d/b/dbf59da03627b1c1aed30432a2467c245b8cfbf1.png" alt="CCL" data-base62-sha1="vnQNj6QVCJUCgWWL8t8nrPszYqJ" width="88" height="31"></p>
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://discourse.ubuntu.com/t/ubuntu-weekly-newsletter-issue-974/92920">Read full topic</a></p>]]></description>
-      <source url="https://discourse.ubuntu.com/c/uwn/uwn-issues/419.rss">Ubuntu Weekly News</source>
     </item>
     <item>
       <title>Better testing for better software</title>
@@ -2638,6 +2481,140 @@ ubuntu@security-sshkeysignpwn:~/ssh-keysign-pwn$ </code></pre>
 
 <p class="wp-block-paragraph">I attempted to use new API additions in recent Qt 6 versions to interact with a few real-world REST services. The additions are valuable, but it seems that there are a few places where improvements might be possible. My attempt to make the API feel closer to what developers in other environments might be accustomed to had some success, but I&#8217;m not sure <code>QFuture</code> is really intended to be used this way.<br>Do readers have any feedback? Would using QCoro improve the coroutine experience? Is it very unusual to create an application with QWidgets instead of QML these days? Should I have used PyQt and the python networking APIs?</p>]]></description>
       <source url="https://steveire.wordpress.com/feed/?mrss=off">Stephen Kelly</source>
+    </item>
+    <item>
+      <title>Free software activity in November 2025</title>
+      <link>https://www.chiark.greenend.org.uk/~cjwatson/blog/activity-2025-11.html</link>
+      <guid isPermaLink="true">https://www.chiark.greenend.org.uk/~cjwatson/blog/activity-2025-11.html</guid>
+      <pubDate>Thu, 04 Dec 2025 17:55:59 GMT</pubDate>
+      <description><![CDATA[<p>My Debian contributions this month were all
+<a href="https://www.freexian.com/about/debian-contributions/">sponsored</a> by
+Freexian.  I had a bit less time than usual, because Freexian collaborators
+gathered in Marseille this month for our yearly sprint, doing some planning
+for next&nbsp;year.</p>
+<p>You can also support my work directly via
+<a href="https://liberapay.com/cjwatson">Liberapay</a> or <a href="https://github.com/sponsors/cjwatson">GitHub
+Sponsors</a>.</p>
+<h2>OpenSSH</h2>
+<p>I began preparing for the second stage of the <a href="https://lists.debian.org/debian-devel/2024/04/msg00044.html"><span class="caps">GSS</span>-<span class="caps">API</span> key exchange package
+split</a> (some
+details have changed since that message).  It seems that we&#8217;ll need to wait
+until Ubuntu 26.04 <span class="caps">LTS</span> has been released, but that&#8217;s close enough that it&#8217;s
+worth making sure we&#8217;re ready.  This month I just did some packaging
+cleanups that would otherwise have been annoying to copy, such as removing
+support for direct upgrades from pre-bookworm.  I&#8217;m considering some other
+package rearrangements to make the split easier to manage, but haven&#8217;t made
+any decisions here&nbsp;yet.</p>
+<p>This also led me to start on a long-overdue bug triage pass, mainly
+consisting of applying usertags to lots of our open bugs to sort them by
+which program they apply to, and also closing a few that have been fixed,
+since some bugs will eventually need to be reassigned to <span class="caps">GSS</span>-<span class="caps">API</span> packages
+and it would be helpful to make them easier to find.  At the time of
+writing, about 30% of the bug list remains to be categorized this&nbsp;way.</p>
+<h2>Python&nbsp;packaging</h2>
+<p>I upgraded these packages to new upstream&nbsp;versions:</p>
+<ul>
+<li>aioftp</li>
+<li>basemap (fixing <a href="https://bugs.debian.org/1119728">Cython 3.1
+  compatibility</a>)</li>
+<li>billiard</li>
+<li>black</li>
+<li>django-phonenumber-field</li>
+<li>flask-security</li>
+<li>flufl.i18n</li>
+<li>langtable</li>
+<li>mariadb-connector-python</li>
+<li>peewee (fixing <a href="https://bugs.debian.org/1119757">Cython 3.1
+  compatibility</a>)</li>
+<li>pydantic</li>
+<li>pydantic-core</li>
+<li>pydantic-settings</li>
+<li>pylsqpack</li>
+<li>pymongo</li>
+<li>pymssql</li>
+<li>pyodbc</li>
+<li>python-auditwheel (<a href="https://github.com/pypa/auditwheel/pull/640">contributed follow-up fix
+  upstream</a>)</li>
+<li>python-avro</li>
+<li>python-bleach</li>
+<li>python-btrees</li>
+<li>python-certifi</li>
+<li>python-charset-normalizer</li>
+<li>python-colorlog</li>
+<li>python-django-channels</li>
+<li>python-django-constance</li>
+<li>python-django-contact-form</li>
+<li>python-django-hashids</li>
+<li>python-djvulibre (fixing <a href="https://bugs.debian.org/1119766">Cython 3.1
+  compatibility</a>)</li>
+<li>python-evalidate</li>
+<li>python-legacy-cgi</li>
+<li>python-openstep-plist (fixing <a href="https://bugs.debian.org/1119767">Cython 3.1
+  compatibility</a>)</li>
+<li>python-pytest-run-parallel</li>
+<li>python-pytokens</li>
+<li>python-tblib</li>
+<li>python-webargs</li>
+<li>pyupgrade</li>
+<li>sqlfluff</li>
+<li>trove-classifiers</li>
+<li>ttconv</li>
+<li>wcwidth</li>
+<li>zope.hookable</li>
+<li>zope.i18nmessageid (removing <a href="https://bugs.debian.org/1084014">run-time dependency on
+  setuptools</a>)</li>
+<li>zope.interface</li>
+<li>zope.proxy</li>
+<li>zope.security (removing <a href="https://bugs.debian.org/1084018">run-time dependency on
+  setuptools</a>)</li>
+<li>zope.sqlalchemy</li>
+</ul>
+<p>I packaged <a href="https://bugs.debian.org/1120507">django-pgtransaction</a> and
+backported it to trixie, since we plan to use it in Debusine; and I adopted
+python-certifi for the Python&nbsp;team.</p>
+<p>I fixed or helped to fix several other build/test&nbsp;failures:</p>
+<ul>
+<li><a href="https://bugs.debian.org/1119744">kivy</a></li>
+<li><a href="https://bugs.debian.org/1120242">mypy</a></li>
+<li><a href="https://bugs.debian.org/1114284">pytest-mypy-testing</a> (<a href="https://github.com/davidfritzsche/pytest-mypy-testing/pull/57">contributed
+  upstream</a>)</li>
+<li><a href="https://salsa.debian.org/python-team/packages/python-cytoolz/-/commit/52856c4c1d1bc9fab0241e4c1b0d20d75bdaa99a">python-cytoolz</a></li>
+<li><a href="https://bugs.debian.org/1120725">python-discord</a></li>
+<li><a href="https://bugs.debian.org/1120469">python-ncls</a>, fixing some failures in&nbsp;pyranges</li>
+<li><a href="https://bugs.debian.org/1121095">pyxdg</a></li>
+<li><a href="https://bugs.debian.org/1114415">traitlets</a></li>
+<li><a href="https://bugs.debian.org/1120228">twine</a></li>
+</ul>
+<p>I fixed a couple of other&nbsp;bugs:</p>
+<ul>
+<li><a href="https://bugs.debian.org/1119801">pmix: B-D on python3-all-dev, but not built for all supported Python3&nbsp;versions</a></li>
+<li><a href="https://bugs.debian.org/1064621">python-certifi: Package not compatible with&nbsp;multiarch</a></li>
+</ul>
+<h2>Other bits and&nbsp;pieces</h2>
+<ul>
+<li><a href="https://bugs.debian.org/1087524">cdebconf: Move to&nbsp;/usr/lib/apt/apt-extracttemplates</a></li>
+<li><a href="https://salsa.debian.org/debian/devscripts/-/merge_requests/588">devscripts: Restore dpkg-dev&nbsp;dependency</a></li>
+<li><a href="https://bugs.debian.org/1121577">groff: Missing information about some utilities in the &#8220;contrib&#8221;&nbsp;directory</a></li>
+</ul>
+<h2>Code&nbsp;reviews</h2>
+<ul>
+<li><a href="https://bugs.debian.org/1119914">base-passwd: French translation</a> (merged
+  and&nbsp;uploaded)</li>
+<li><a href="https://salsa.debian.org/installer-team/cdebconf/-/merge_requests/23">cdebconf: Consider using the standard dh sequence in
+  d/rules</a>
+  (merged and&nbsp;uploaded)</li>
+<li><a href="https://bugs.debian.org/430151">cdebconf: Multiple select is not right aligned in
+  Hebrew</a> (patch fails to build; asked
+  reporter for an&nbsp;update)</li>
+<li><a href="https://bugs.debian.org/1078936">cdebconf: Allow building without
+  libglib2.0-dev</a> (merged and&nbsp;uploaded)</li>
+<li><a href="https://bugs.debian.org/1121035">pydantic-core</a> (merged and&nbsp;uploaded)</li>
+<li>pymongo (sponsored adoption by Aryan&nbsp;Karamtoth)</li>
+<li><a href="https://salsa.debian.org/python-team/packages/maturin/-/merge_requests/1">python-maturin: Add missing build
+  dependencies</a>
+  (merged and&nbsp;uploaded)</li>
+</ul>]]></description>
+      <source url="https://www.chiark.greenend.org.uk/~cjwatson/blog/feeds/tag/planet-ubuntu.atom.xml">Colin Watson</source>
     </item>
     <item>
       <title>Why I Won’t Be Attending or Speaking at Ubuntu Summit 25.10</title>
@@ -8458,16 +8435,6 @@ On the reliability front new systems won't be added to the infrastructure if the
 <p>I would like to recommend this person of Microsoft to have a look at the new version  of <a title="guadalinexedu.org" href="http://www.guadalinexedu.org/" target="_blank">Guadalinex Edu</a> (available in few days) and then ask him what do they think is the best for  kids? Perhaps  motivation, enthusiasm and hard work of the entire free software  community can exceed 9.5 billion invested by Microsoft. Don&#8217;t worry about kids, you must be worried about <a title="Ubuntu bug #1" href="https://bugs.launchpad.net/ubuntu/+bug/1" target="_blank">the day</a> when these children reach the professional market and the quality and freedom of the free software used at schools will have more weight than all the investment you are doing in your proprietary software.</p>
 <p>:wq</p>]]></description>
       <source url="http://antoniosanchez.wordpress.com/category/planet-ubuntu/feed/atom">Antonio Sánchez</source>
-    </item>
-    <item>
-      <title>Webling und Android</title>
-      <link>http://blog.diener.li/allgemein/webling-und-android/</link>
-      <guid isPermaLink="true">http://blog.diener.li/allgemein/webling-und-android/</guid>
-      <pubDate>Mon, 09 Nov 2009 14:27:34 GMT</pubDate>
-      <description><![CDATA[<p>Ja ich habe seit Kurzem auch so einen kleinen Alleskönner als Handy. Auch wenn ich meinen <a title="Openmoko Freerunner" href="http://wiki.openmoko.org/wiki/Neo_FreeRunner/de" target="_blank">Freerunner</a> sehr mag, auf mein neues Spielzeug ist einfach mehr Verlass. Da mein altes Handy einem Wasserschaden (kein Kommentar) zum Opfer fiel, besorgte ich mir ein <a title="HTC Hero" href="http://www.htc.com/de/product.aspx" target="_blank">HTC Hero</a> mit <a title="Google Android" href="http://www.google.ch/intl/de_ch/mobile/android/" target="_blank">Google Android</a>. Ein <a title="Apple iPhone" href="http://www.apple.com/de/iphone/" target="_blank">iPhone</a> wollte ich nicht und ich bereue es bis heute nicht. Mein kleiner Held ist nicht nur die Hälfte so teuer, sondern bringt auch alles mit was ich brauche.</p>
-<p>Nun aber zum Wesentlichen. Etwas vom dümmsten an Handys war bislang die Portierung der Kontakte auf das neue Gerät. Umso erfreuter war ich, dass es dieses Mal sehr einfach ging. Da Android nun mal von Google kommt, unterstützt es natürlich auch Synchronisation mit dem Kalender, den Mails und den Kontakten von Google. Wenn man mal die Bedenken bezüglich der &#8222;Datenkrake&#8220; Google aussen vor lässt und sich auf die funktionellen Fakten bezieht, dann ist das mehr als nur optimal. Angenommen man benutzt bereits die genannten Google Dienste bereits, muss man auf dem Android lediglich seine Kontodaten angeben und alles regelt sich von selbst.</p>
-<p>Wie einige von euch wahrscheinlich wissen, bin ich Teilhaber von <a title="uSystems GmbH" href="http://www.usystems.ch/" target="_blank">uSystems GmbH</a>, die unter anderem eine <a title="webling.ch - verwaltet deinen Verein" href="http://www.webling.ch" target="_blank">Vereinsverwaltungssoftware</a> entwickelt. Die nennt sich Webling und kann eigentlich viel mehr, aber in diesem Beispiel brauche ich sie nur als Adressverwaltung. Denn seit einiger Zeit habe ich mir eine persönliche Instanz davon unter den Nagel gerissen und brauche es um die Kontaktdaten meiner Freunde zu verwalten. So habe ich einen zentralen Ort, wo ich von überall darauf Zugriff habe. Warum ich das erwähne? Nun Webling kann Daten nicht nur Importieren, sondern auch in diversen Formaten exportieren. Hier zeigt sich wieder mal, dass gewisse simple und bereits recht alte Standards auch heute noch immer super sind. Denn Webling bietet unter anderem die Möglichkeit in eine <a title="CSV Dateiformat auf Wikipedia DE" href="http://de.wikipedia.org/wiki/CSV_%28Dateiformat%29" target="_blank">CSV-Datei</a> zu exportieren und Google wiederum diese zu importieren. Und da die Google Kontakte ja mit meinem Handy synchronisiert werden, habe ich nun sofort alle meine Kontakte auch auf meinem Handy. Und sollte ich mal einen neuen Kontakt nicht importiert haben, so kann ich jederzeit von überall über den <a title="Webling.ch - News" href="http://www.webling.ch/news.php" target="_blank">neuen</a> Webling Mobile Client auch per Handy auf alle Daten zugreifen. Sehr praktisch sag ich da nur!  <img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f642.png" alt="🙂" class="wp-smiley" style="height: 1em; max-height: 1em;" /> (Auch wenn ich natürlich etwas voreingenommen bin.)</p>]]></description>
-      <source url="http://blog.diener.li/feed">Carlos Diener - emonkey</source>
     </item>
     <item>
       <title>UDS Karmic &amp;#8211; Day One</title>
