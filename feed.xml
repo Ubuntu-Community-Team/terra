@@ -6,9 +6,262 @@
     <description>Fresh posts from the Planet Ubuntu</description>
     <language>en</language>
     <generator>json-to-rss (GitHub Actions)</generator>
-    <lastBuildDate>Wed, 23 Dec 2026 05:08:51 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 05:15:38 GMT</lastBuildDate>
     <ttl>60</ttl>
     <atom:link href="https://ubuntu-community-team.github.io/terra//feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Announcing Incus 7.8</title>
+      <link>https://stgraber.org/2026/12/23/announcing-incus-7-8/</link>
+      <guid isPermaLink="true">https://stgraber.org/2026/12/23/announcing-incus-7-8/</guid>
+      <pubDate>Wed, 23 Dec 2026 15:43:58 GMT</pubDate>
+      <description><![CDATA[<p class="wp-block-paragraph">The Incus team is pleased to announce the release of Incus 7.8!</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="https://linuxcontainers.org/incus/try-it/"><img fetchpriority="high" decoding="async" width="1024" height="449" src="https://stgraber.org/wp-content/uploads/2026/12/image-1024x449.png" alt="" class="wp-image-1937" srcset="https://stgraber.org/wp-content/uploads/2026/12/image-1024x449.png 1024w, https://stgraber.org/wp-content/uploads/2026/12/image-300x132.png 300w, https://stgraber.org/wp-content/uploads/2026/12/image-768x337.png 768w, https://stgraber.org/wp-content/uploads/2026/12/image.png 1194w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
+
+
+
+<p class="wp-block-paragraph">This is our last release of 2026 and a bit of a shorter development cycle due to the holidays. Though even with the shortened development time, we’ve still managed to fit in quite a few useful new features, a lot of performance improvements and a very large dose of security and bug fixes.</p>
+
+
+
+<p class="wp-block-paragraph">The security work started last month kept going at the same pace, once again through a mix of results from Anthropic’s OSS scanner and reports from a number of individual security researchers. To keep things manageable, the issues found by the scanner are grouped into one advisory per area, each of them covering a number of individual fixes.</p>
+
+
+
+<p class="wp-block-paragraph">We’d like to thank everyone who reported issues to us and strongly recommend that all users update as soon as possible.</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-rc2q-6638-4368">CVE-2026-127164</a> (critical) &#8211; Default project profile updates are applied to instances of other projects without restricted project checks</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-234r-wp98-35x8">GHSA-234r-wp98-35&#215;8</a> (critical) &#8211; OVN cross-project addresses, routes and peering</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-66v4-3jhg-897x">GHSA-66v4-3jhg-897x</a> (critical) &#8211; NIC devices and host networking</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-9cjr-66cm-2h82">GHSA-9cjr-66cm-2h82</a> (critical) &#8211; Host root or host files through disk devices, VM disks and ID maps</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-9xfr-whgh-vrvr">GHSA-9xfr-whgh-vrvr</a> (critical) &#8211; Authentication, certificates and authorization drivers</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-mmmh-2pg6-8992">GHSA-mmmh-2pg6-8992</a> (critical) &#8211; Host file access through storage import, migration and backup</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-xhhv-92x4-p6r2">GHSA-xhhv-92&#215;4-p6r2</a> (critical) &#8211; Project restriction bypass</li>
+
+
+
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-g3v3-3jg9-gxh7">CVE-2026-135362</a> (high) &#8211; Fish completion command injection through remote image aliases</li>
+
+
+
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-9gmg-gmgj-437v">CVE-2026-135364</a> (high) &#8211; Fingerprint mismatch bypass in <code>incus remote add</code> for servers with a CA-valid certificate</li>
+
+
+
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-294g-rpgw-rff8">CVE-2026-135366</a> (high) &#8211; PowerShell completion command injection through remote image aliases</li>
+
+
+
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-56hv-f7cx-cvpm">CVE-2026-135371</a> (high) &#8211; <code>incus-migrate</code> sends a certificate trust token after server certificate rotation</li>
+
+
+
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-cwgv-qhvr-87w4">CVE-2026-153038</a> (high) &#8211; Expired CRLs leave revoked client certificates trusted</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-2x97-xcc3-q4gj">GHSA-2&#215;97-xcc3-q4gj</a> (high) &#8211; Cross-project and secret disclosure</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-469m-f5qw-rx5q">GHSA-469m-f5qw-rx5q</a> (high) &#8211; Privileged helpers, syscall interception and local users</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-4pfg-3rf2-jc99">GHSA-4pfg-3rf2-jc99</a> (high) &#8211; Project limits bypass</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-9gwr-j6qf-2wc8">GHSA-9gwr-j6qf-2wc8</a> (high) &#8211; Unauthenticated denial of service</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-fvh3-qwvv-2wm6">GHSA-fvh3-qwvv-2wm6</a> (high) &#8211; Path traversal through custom volume snapshot names on dir storage pools</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-fwpx-m3q8-w5hg">GHSA-fwpx-m3q8-w5hg</a> (high) &#8211; Cross-site request forgery through a browser’s client certificate</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-mqfx-vhgr-84q3">GHSA-mqfx-vhgr-84q3</a> (high) &#8211; Daemon crash by restricted clients</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-q3xj-2226-c9wr">GHSA-q3xj-2226-c9wr</a> (high) &#8211; Custom storage volume access and deletion through instance backup import</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-v565-cxcr-frh4">GHSA-v565-cxcr-frh4</a> (high) &#8211; Custom storage volume deletion through a failed push mode migration</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-xx56-r5vq-5cx4">GHSA-xx56-r5vq-5cx4</a> (high) &#8211; Resource exhaustion and cross-project denial of service</li>
+
+
+
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-rh8m-46jq-v9cq">CVE-2026-135370</a> (medium) &#8211; A system-trusted CA certificate bypasses certificate pinning in the client</li>
+
+
+
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-f6v2-xxrg-97xv">CVE-2026-153036</a> (medium) &#8211; Container-triggered unbounded leak of host-root <code>setxattr</code> helpers</li>
+
+
+
+<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-jrvr-h32r-pqf6">CVE-2026-153037</a> (medium) &#8211; <code>sched_setscheduler</code> interception applies container PIDs in the host PID namespace</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-2g8f-c4c7-2w87">GHSA-2g8f-c4c7-2w87</a> (medium) &#8211; OVN ACL enforcement gaps</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-67fq-gfhh-28qj">GHSA-67fq-gfhh-28qj</a> (medium) &#8211; Sessions and operations surviving access revocation</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-9m59-v4c5-g8vx">GHSA-9m59-v4c5-g8vx</a> (medium) &#8211; Intercepted <code>mount.fuse</code> helper runs in the host’s network, IPC, UTS and cgroup namespaces</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-qhf5-vw86-j8pf">GHSA-qhf5-vw86-j8pf</a> (medium) &#8211; Bridge firewall and ACL bypass</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-wwq2-ffxf-865j">GHSA-wwq2-ffxf-865j</a> (medium) &#8211; Privilege escalation inside the guest</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-x2cc-vq3q-2h3f">GHSA-x2cc-vq3q-2h3f</a> (medium) &#8211; Address conflict check bypass through NIC VLAN properties</li>
+
+
+
+<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-jwrv-m32g-6wv8">GHSA-jwrv-m32g-6wv8</a> (low) &#8211; Empty-resource operations bypass operation-level authorization (cross-project operation read/wait/cancel)</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">On the feature front, the highlights for this release are:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Managed routed networks</li>
+
+
+
+<li>AMD SEV-SNP</li>
+
+
+
+<li>Access control for sensitive configuration keys</li>
+
+
+
+<li>Importing a backup as a copy</li>
+
+
+
+<li>Migration and network peering in restricted projects</li>
+
+
+
+<li>Copying files between instances and volumes</li>
+
+
+
+<li>File information</li>
+
+
+
+<li>Storage volume snapshot state</li>
+
+
+
+<li>Loki tenant ID</li>
+
+
+
+<li>ML-DSA certificate</li>
+
+
+
+<li>Snapshots of running virtual machines without a pause</li>
+
+
+
+<li>Discarding dirty bitmaps</li>
+
+
+
+<li>IncusOS metrics</li>
+
+
+
+<li>Image alias descriptions on upload</li>
+
+
+
+<li>Line-based progress reporting</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">The full announcement and changelog can be <a href="https://discuss.linuxcontainers.org/t/incus-7-8-has-been-released/27763" target="_blank" rel="noopener">found here</a>.<br>And for those who prefer videos, here&#8217;s the release <a href="https://www.youtube.com/watch?v=Xto-cwy-qDA" target="_blank" rel="noopener">overview video</a>:</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe title="Introducing Incus 7.8!" width="640" height="360" src="https://www.youtube.com/embed/Xto-cwy-qDA?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">You can take the latest release of Incus up for a spin through our online demo service at: <a href="https://linuxcontainers.org/incus/try-it/" target="_blank" rel="noreferrer noopener">https://linuxcontainers.org/incus/try-it/</a></p>
+
+
+
+<p class="wp-block-paragraph">And as always, my company is offering commercial support on Incus, ranging from by-the-hour support contracts to one-off services on things like initial migration from LXD, review of your deployment to squeeze the most out of Incus or even feature sponsorship. You&#8217;ll find all details of that here: <a href="https://zabbly.com/incus">https://zabbly.com/incus</a></p>
+
+
+
+<p class="wp-block-paragraph">Zabbly is currently running early-access to its Incus hosting service, effectively selling spare capacity on its clusters as Incus projects for anyone interested. There is a 50% off discount available up until the end of 2026 with details <a href="https://discuss.linuxcontainers.org/t/early-access-to-zabbly-incus-cloud-environment/27694">available here</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Donations towards my work on this and other open source projects is also always appreciated, you can  find me on <a href="https://github.com/sponsors/stgraber">Github Sponsors</a>, <a href="https://patreon.com/stgraber">Patreon</a> and <a href="https://ko-fi.com/stgraber">Ko-fi</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Enjoy!</p>
+
+
+<p><!-- /wp:post-content --></p>]]></description>
+      <source url="https://stgraber.org/category/planet-ubuntu/feed/">Stéphane Graber</source>
+    </item>
     <item>
       <title>Ubuntu for robotics demo part 2: how to manage robot fleets and updates on Ubuntu</title>
       <link>https://ubuntu.com//blog/ubuntu-for-robotics-demo-part-2-how-to-manage-robot-fleets-and-updates-on-ubuntu</link>
@@ -800,319 +1053,6 @@ O website é produzido por Tiago Carrondo e o <a href="https://gitlab.com/podcas
 Os separadores de péssima qualidade foram tocados ao vivo e sem rede pelo Miguel, pelo que pedimos desculpa pelos incómodos causados. Os efeitos sonoros têm os seguintes créditos: We Wish You A Merry Christmas by rhodesmas &ndash; <a href="https://freesound.org/s/322275/">https://freesound.org/s/322275/</a> &ndash; License: Attribution 4.0; Run &amp; Fall - Wooden surface by Vrymaa &ndash; <a href="https://freesound.org/s/810885/">https://freesound.org/s/810885/</a> &ndash; License: Creative Commons 0; OperationRoom_SP.wav by uniuniversal &ndash; <a href="https://freesound.org/s/631905/">https://freesound.org/s/631905/</a> &ndash; License: Attribution NonCommercial 4.0; flatline_02 by Tommy6969 &ndash; <a href="https://freesound.org/s/730279/">https://freesound.org/s/730279/</a> &ndash; License: Creative Commons 0.
 A arte para este episódio foi criada especificamente pelo Miguel, só pela graçola. Pronto, é assim, é gente com muito tempo livre&hellip;</p>]]></description>
       <source url="https://podcastubuntuportugal.org/feed/podcast/index.xml">Podcast Ubuntu Portugal</source>
-    </item>
-    <item>
-      <title>Announcing Incus 7.7</title>
-      <link>https://stgraber.org/2026/11/30/announcing-incus-7-7/</link>
-      <guid isPermaLink="true">https://stgraber.org/2026/11/30/announcing-incus-7-7/</guid>
-      <pubDate>Mon, 30 Nov 2026 21:46:20 GMT</pubDate>
-      <description><![CDATA[<p class="wp-block-paragraph">The Incus team is pleased to announce the release of Incus 7.7!</p>
-
-
-
-<figure class="wp-block-image size-large"><a href="https://linuxcontainers.org/incus/try-it/"><img fetchpriority="high" decoding="async" width="1024" height="467" src="https://stgraber.org/wp-content/uploads/2026/11/image-2-1024x467.png" alt="" class="wp-image-1923" srcset="https://stgraber.org/wp-content/uploads/2026/11/image-2-1024x467.png 1024w, https://stgraber.org/wp-content/uploads/2026/11/image-2-300x137.png 300w, https://stgraber.org/wp-content/uploads/2026/11/image-2-768x350.png 768w, https://stgraber.org/wp-content/uploads/2026/11/image-2.png 1196w" sizes="(max-width: 1024px) 100vw, 1024px" /></a></figure>
-
-
-
-<p class="wp-block-paragraph">A slightly less busy release on the feature front though with still quite a few interesting new capabilities. However what this release may lack in new features, it makes up for in bugfixes and especially security fixes with a large number of issues resolved across the board.</p>
-
-
-
-<p class="wp-block-paragraph">This release fixes 46 security issues. This month has been particularly busy on the security front. That’s due to a mix of results from Anthropic’s OSS scanner, other entities performing AI assisted scanning of the code base and the contributions of a number of individual security researchers.</p>
-
-
-
-<p class="wp-block-paragraph">We’d like to thank everyone who reported issues to us and strongly recommend that all users update as soon as possible.</p>
-
-
-
-<ul class="wp-block-list">
-<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-hfwr-h8hx-pw2g">CVE-2026-115843</a> (critical) &#8211; Restricted project users can create volume snapshots at arbitrary host paths through unvalidated snapshot names in migration</li>
-
-
-
-<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-f5f6-6x9q-gh3f">CVE-2026-127154</a> (critical) &#8211; Restricted project users can redirect image extraction to an arbitrary host directory through a <code>rootfs</code> symlink in the image metadata tarball</li>
-
-
-
-<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-f886-r3x9-fp2r">CVE-2026-127156</a> (critical) &#8211; Device nodes in images give unprivileged containers raw access to host block devices</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-28m6-7v43-rr8m">GHSA-28m6-7v43-rr8m</a> (critical) &#8211; Instance-controlled files and container root can reach the host through the file API helper, syscall interception and hot-plugged disks</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-42x8-664j-84w8">GHSA-42&#215;8-664j-84w8</a> (critical) &#8211; Host file read and write through backups, images, storage volumes and migration</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-4375-qwr5-8vjj">GHSA-4375-qwr5-8vjj</a> (critical) &#8211; Restricted projects can reach host files and host root through disk devices and virtual machine disks</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-992p-fqxp-43w6">GHSA-992p-fqxp-43w6</a> (critical) &#8211; Restricted project users can mount data over any host path through an optimized ZFS import</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367">GHSA-9m5m-cr24-m367</a> (critical) &#8211; Restricted and revoked TLS clients can gain unrestricted access through certificate trust handling</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-cm79-v2v8-5grh">GHSA-cm79-v2v8-5grh</a> (critical) &#8211; Restricted projects can set <code>block.create_options</code> on an instance’s root volume</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-fg2p-r659-c4q8">GHSA-fg2p-r659-c4q8</a> (critical) &#8211; Restricted projects and instances can manipulate host interfaces, other projects’ networks and DNS</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-hm9p-jjr8-3jp8">GHSA-hm9p-jjr8-3jp8</a> (critical) &#8211; Restricted clients can create custom volumes in the default project through an instance backup import</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-hw96-p258-g4jg">GHSA-hw96-p258-g4jg</a> (critical) &#8211; Instance and image environment variables reach the root container start helper</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-mmh3-jfjc-6vc2">GHSA-mmh3-jfjc-6vc2</a> (critical) &#8211; Images and instance configuration can inject container runtime configuration and bypass project restrictions</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-xw8w-vwh3-9w5v">GHSA-xw8w-vwh3-9w5v</a> (critical) &#8211; Restricted project users can read and write host devices through the file transfer API</li>
-
-
-
-<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-25w7-6vhq-9xqg">CVE-2026-127162</a> (high) &#8211; Instances can inject arbitrary labels into the <code>/1.0/metrics</code> output and break metrics scraping</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-37v2-35hc-m379">GHSA-37v2-35hc-m379</a> (high) &#8211; <code>incus webui</code> exposes its access token to other local users through the process list</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-44g3-g988-46rg">GHSA-44g3-g988-46rg</a> (high) &#8211; Credentials and other projects’ details disclosed to lower-privileged clients</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-48vp-j46r-q79m">GHSA-48vp-j46r-q79m</a> (high) &#8211; Instances can intercept and deny a neighbour’s traffic despite <code>security.mac_filtering</code></li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-4j59-4pqh-f3qm">GHSA-4j59-4pqh-f3qm</a> (high) &#8211; Restricted clients can read, replace and destroy other projects’ images</li>
-
-
-
-<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-5jh2-v77p-jr6q">GHSA-5jh2-v77p-jr6q</a> (high) &#8211; Client-side arbitrary file write through a short image fingerprint when exporting an image from a malicious server</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-5pf7-5wqc-rp52">GHSA-5pf7-5wqc-rp52</a> (high) &#8211; Restricted projects can bypass their restrictions through instance moves, imports, received snapshots and volatile keys</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-63p9-v6jg-fvvp">GHSA-63p9-v6jg-fvvp</a> (high) &#8211; Guest API answers a connection as another instance after a pid is reused</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-6g98-m9m8-cggj">GHSA-6g98-m9m8-cggj</a> (high) &#8211; Restricted project users can write into other projects’ instances and delete host files through a symlink in a btrfs optimized backup</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-8553-6xmq-7g3g">GHSA-8553-6xmq-7g3g</a> (high) &#8211; Project and per-object authorization bypasses on instances, snapshots and images</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-8m9x-vx2q-7f9q">GHSA-8m9x-vx2q-7f9q</a> (high) &#8211; Project and per-object authorization bypasses on storage volumes, backups and buckets</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-cp5w-98j2-x2hv">GHSA-cp5w-98j2-x2hv</a> (high) &#8211; OIDC tokens are not bound to the Incus client or to a verified user</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-gg58-ppxh-6h48">GHSA-gg58-ppxh-6h48</a> (high) &#8211; Backup import accepts a snapshot named <code>..</code>, deleting other projects’ instance snapshots on directory pools</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-j5qp-xv8h-whfp">GHSA-j5qp-xv8h-whfp</a> (high) &#8211; Live migration state secret exposed to event and operation viewers (incomplete fix of GHSA-h2j8-4crh-vhfc)</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-p8fx-6xxm-25wh">GHSA-p8fx-6xxm-25wh</a> (high) &#8211; Local users can gain root on the host through transfer sockets, instance directories and disk staging mounts</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-r69f-pwfc-cwrr">GHSA-r69f-pwfc-cwrr</a> (high) &#8211; Restricted projects can inject QEMU configuration through a virtual machine disk device path</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-wgg4-rrw6-c64w">GHSA-wgg4-rrw6-c64w</a> (high) &#8211; Container TPM resource manager node can refer to another TPM</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-whqq-3g5w-5p5w">GHSA-whqq-3g5w-5p5w</a> (high) &#8211; Arbitrary file write during recursive file pull on case-insensitive file systems</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-wm96-rxh7-f5w2">GHSA-wm96-rxh7-f5w2</a> (high) &#8211; NBD commands expose volume and VM disks to every local user through an unauthenticated loopback listener</li>
-
-
-
-<li><a href="https://github.com/canonical/lxd/security/advisories/GHSA-m976-4gjw-7vhp">CVE-2026-115842</a> (medium) &#8211; <code>restricted.snapshots</code> not enforced on copy, migration and import</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-23fc-ggg4-5r2r">GHSA-23fc-ggg4-5r2r</a> (medium) &#8211; Instances can exhaust the memory, CPU and other resources of the Incus daemon and its helpers</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-3c9p-936j-gv99">GHSA-3c9p-936j-gv99</a> (medium) &#8211; Restricted clients can read default project resources their projects don’t inherit (incomplete fix of GHSA-8r3h-vc36-6xpx)</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-3jgx-fpg2-x499">GHSA-3jgx-fpg2-x499</a> (medium) &#8211; Servers chosen by a client can exhaust the memory of the Incus daemon or stall it</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-537m-jhcr-hxmm">GHSA-537m-jhcr-hxmm</a> (medium) &#8211; Bucket key holders can crash <code>incusd</code> through oversized <code>aws-chunked</code> chunks</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-7643-2vqq-56p3">GHSA-7643-2vqq-56p3</a> (medium) &#8211; Restricted clients can change the description of any trust store entry</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-92jx-73cc-wf5v">GHSA-92jx-73cc-wf5v</a> (medium) &#8211; Bucket GET and bucket list disclose default-project bucket S3 keys to clients of projects inheriting them (incomplete fix of GHSA-pf5w-m8m6-5265)</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-9pvj-5r2h-r873">GHSA-9pvj-5r2h-r873</a> (medium) &#8211; Project limits can be bypassed</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-chhj-pwx6-9cx3">GHSA-chhj-pwx6-9cx3</a> (medium) &#8211; Restricted projects can make the server connect to arbitrary URLs through push mode migration, backup uploads and image exports</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-cwm9-v375-rgvv">GHSA-cwm9-v375-rgvv</a> (medium) &#8211; Restricted projects can add arbitrary host routes through bridged NICs</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-cxqx-x785-5926">GHSA-cxqx-x785-5926</a> (medium) &#8211; Restricted clients can exhaust <code>incusd</code> memory through unbounded request bodies on upload endpoints</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-r69q-f272-2qmr">GHSA-r69q-f272-2qmr</a> (medium) &#8211; Migration peers can force unbounded memory allocation on the receiving daemon</li>
-
-
-
-<li><a href="https://github.com/lxc/incus/security/advisories/GHSA-v855-hxm9-5pwg">GHSA-v855-hxm9-5pwg</a> (medium) &#8211; Restricted clients can crash, exhaust or stall the Incus daemon</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">On the feature front, the highlights for this release are:</p>
-
-
-
-<ul class="wp-block-list">
-<li>Direct kernel boot for virtual machines</li>
-
-
-
-<li>Importing custom volume backups from a URL</li>
-
-
-
-<li>Network ACLs on routed NICs</li>
-
-
-
-<li>Shared OVN parent networks</li>
-
-
-
-<li>Disabling DNS domain and search list</li>
-
-
-
-<li>Asymmetric private VLANs</li>
-
-
-
-<li>Network allocations improvements</li>
-
-
-
-<li>systemd health reporting</li>
-
-
-
-<li>PCIe resizable BAR</li>
-
-
-
-<li>Default cluster group in restricted projects</li>
-
-
-
-<li>Directory listing for instances and volumes</li>
-
-
-
-<li>Monitoring a specific cluster member</li>
-
-
-
-<li>incus webui with a local UI</li>
-
-
-
-<li>Improved incus shell alias</li>
-
-
-
-<li>Other CLI improvements</li>
-
-
-
-<li>Access checks on long-running operations</li>
-
-
-
-<li>Image volume size hint</li>
-</ul>
-
-
-
-<p class="wp-block-paragraph">The full announcement and changelog can be <a href="https://discuss.linuxcontainers.org/t/incus-7-7-has-been-released/27595" target="_blank" rel="noopener">found here</a>.<br>And for those who prefer videos, here&#8217;s the release <a href="https://www.youtube.com/watch?v=wQv70235o8g" target="_blank" rel="noopener">overview video</a>:</p>
-
-
-
-<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
-<iframe title="Introducing Incus 7.7!" width="640" height="360" src="https://www.youtube.com/embed/wQv70235o8g?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div></figure>
-
-
-
-<p class="wp-block-paragraph">You can take the latest release of Incus up for a spin through our online demo service at: <a href="https://linuxcontainers.org/incus/try-it/" target="_blank" rel="noreferrer noopener">https://linuxcontainers.org/incus/try-it/</a></p>
-
-
-
-<p class="wp-block-paragraph">And as always, my company is offering commercial support on Incus, ranging from by-the-hour support contracts to one-off services on things like initial migration from LXD, review of your deployment to squeeze the most out of Incus or even feature sponsorship. You&#8217;ll find all details of that here: <a href="https://zabbly.com/incus">https://zabbly.com/incus</a></p>
-
-
-
-<p class="wp-block-paragraph">Donations towards my work on this and other open source projects is also always appreciated, you can  find me on <a href="https://github.com/sponsors/stgraber">Github Sponsors</a>, <a href="https://patreon.com/stgraber">Patreon</a> and <a href="https://ko-fi.com/stgraber">Ko-fi</a>.</p>
-
-
-
-<p class="wp-block-paragraph">Enjoy!</p>
-
-
-<p><!-- /wp:post-content --></p>]]></description>
-      <source url="https://stgraber.org/category/planet-ubuntu/feed/">Stéphane Graber</source>
     </item>
     <item>
       <title>Introducing apt-core-json</title>
@@ -2923,7 +2863,7 @@ believe they&#8217;re now seen as sub-par.</p>]]></description>
       <link>https://ograblog.wordpress.com/2025/05/16/rooming-with-mark/</link>
       <guid isPermaLink="true">https://ograblog.wordpress.com/2025/05/16/rooming-with-mark/</guid>
       <pubDate>Fri, 16 May 2025 11:17:23 GMT</pubDate>
-      <description><![CDATA[<p class="has-black-color has-text-color has-link-color wp-elements-46088db9ef993c5ecc5629835e2d0dbd wp-block-paragraph">Yesterday, exactly twenty years ago my mobile rang while I was walking the dog. <br><br>I had just returned from Sydney about a week ago (still battling with the last remains of my Jet-lag (I had never left Europe before!)) where I had attended the UbuntuDownUnder summit and had a 30min interview on the last day (that was literally rather like having a coffee with friends after lunch) with Mark Shuttleworth and Matt Zimmerman (back then Canonicals CTO) on a nice hotel terrace directly under a tree with a colony of flying foxes sleeping above our heads.<br><br>There was Jane Silber (CEO) on the phone, telling me: &#8220;I&#8217;m so happy to tell you you are hired! In your new role we want you to create an educational flavor of Ubuntu, there will be a debian-edu/skolelinux gathering in Bergen in Norway from the 10th to 12th of June, are you okay flying there with Mark?&#8221;<br><br>I rushed back home and told my girlfriend: &#8220;I&#8217;m hired, and I&#8217;ll fly Canonical One on my first business trip next month!&#8221; (Canonical One was the name of Marks plane). I learned the next weeks that Canonical had indeed booked a generic scheduled flight for me and we&#8217;d only meet at the venue <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f642.png" alt="🙂" class="wp-smiley" style="height: 1em; max-height: 1em;" /><br><br>The flight was a disaster, after we were boarding that small 20-seater 2 prop plane that was supposed to get us from Cologne to Amsterdam and the pilot started the engine my window all of a sudden was soaked in oil. We had to stay in the plane out on the filed while the mechanics were fixing the engine for like 2-3h so indeed I missed the connection in Amsterdam and had to stay for the night instead of arriving in Bergen the evening before the event started.<br><br>When I arrived at the venue everyone was already busy hacking on stuff and I jumped right in alongside, finally meeting some users of LTSP (Linux Terminal Server Project) which I was upstream for at that time and working with them on the problems they faced in debian with it, tinkering with moodle as a teaching support system and looking at other edu software, meanwhile Mark was sitting on a bar-stool in a corner with his laptop hacking on launchpad code.<br><br>When we went to our hotel in the evening it turned out they did not have our booking at all and were completely overbooked due to a jewelry exhibition they had in the house for that week. I talked like 15min to the lady behind the counter, showed her my booking confirmation PDF on the laptop, begged and flirted a lot and eventually she told us &#8220;We do have an exhibition room that we keep as spare, it only has one bed but you can have it and we will add a folding bed&#8221;. The room was actually a normal hotel room but completely set up with wallpaper tables all around the walls. <br><br>Mark insisted to take the folding bed and I can tell you, he does not snore &#8230; (well, he didn&#8217;t back then)<br><br>This was only the first of a plethora of adventures that followed in the upcoming 20 years, that phone call clearly changed my life and the company gave me the opportunity to work with the brightest, sharpest and most intelligent people on the planet in and outside of Canonical.<br><br>It surely changed a lot over these years (when I started we were building the distro with 18 people in the distro team and did that for quite a few years before it actually got split into server, foundations, kernel and desktop teams) but it never lost its special spirit of having these exceptional people with such a high focus on bringing opensource to everyone and making it accessible to everyone. <br>Indeed, with growth comes the requirement to make more money to pay the people, the responsibility to give your employees a certain amount of security and persistence grows, but Canonical and especially Mark have always managed to keep the balance to not lose that focus and do the right thing in the end.<br><br>Ten years ago I said &#8220;onward to the next ten!!&#8221;, I won&#8217;t really say &#8220;onward to the next 20!&#8221; today, not because I ever plan to resign but simply because I doubt I still want to work full time when I&#8217;m 75 <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f609.png" alt="😉" class="wp-smiley" style="height: 1em; max-height: 1em;" /><br><br>Thank you Mark for dragging me into this adventure and thank you for still having me! I still love the ride!!</p>
+      <description><![CDATA[<p class="has-black-color has-text-color has-link-color wp-elements-2 wp-block-paragraph">Yesterday, exactly twenty years ago my mobile rang while I was walking the dog. <br><br>I had just returned from Sydney about a week ago (still battling with the last remains of my Jet-lag (I had never left Europe before!)) where I had attended the UbuntuDownUnder summit and had a 30min interview on the last day (that was literally rather like having a coffee with friends after lunch) with Mark Shuttleworth and Matt Zimmerman (back then Canonicals CTO) on a nice hotel terrace directly under a tree with a colony of flying foxes sleeping above our heads.<br><br>There was Jane Silber (CEO) on the phone, telling me: &#8220;I&#8217;m so happy to tell you you are hired! In your new role we want you to create an educational flavor of Ubuntu, there will be a debian-edu/skolelinux gathering in Bergen in Norway from the 10th to 12th of June, are you okay flying there with Mark?&#8221;<br><br>I rushed back home and told my girlfriend: &#8220;I&#8217;m hired, and I&#8217;ll fly Canonical One on my first business trip next month!&#8221; (Canonical One was the name of Marks plane). I learned the next weeks that Canonical had indeed booked a generic scheduled flight for me and we&#8217;d only meet at the venue <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f642.png" alt="🙂" class="wp-smiley" style="height: 1em; max-height: 1em;" /><br><br>The flight was a disaster, after we were boarding that small 20-seater 2 prop plane that was supposed to get us from Cologne to Amsterdam and the pilot started the engine my window all of a sudden was soaked in oil. We had to stay in the plane out on the filed while the mechanics were fixing the engine for like 2-3h so indeed I missed the connection in Amsterdam and had to stay for the night instead of arriving in Bergen the evening before the event started.<br><br>When I arrived at the venue everyone was already busy hacking on stuff and I jumped right in alongside, finally meeting some users of LTSP (Linux Terminal Server Project) which I was upstream for at that time and working with them on the problems they faced in debian with it, tinkering with moodle as a teaching support system and looking at other edu software, meanwhile Mark was sitting on a bar-stool in a corner with his laptop hacking on launchpad code.<br><br>When we went to our hotel in the evening it turned out they did not have our booking at all and were completely overbooked due to a jewelry exhibition they had in the house for that week. I talked like 15min to the lady behind the counter, showed her my booking confirmation PDF on the laptop, begged and flirted a lot and eventually she told us &#8220;We do have an exhibition room that we keep as spare, it only has one bed but you can have it and we will add a folding bed&#8221;. The room was actually a normal hotel room but completely set up with wallpaper tables all around the walls. <br><br>Mark insisted to take the folding bed and I can tell you, he does not snore &#8230; (well, he didn&#8217;t back then)<br><br>This was only the first of a plethora of adventures that followed in the upcoming 20 years, that phone call clearly changed my life and the company gave me the opportunity to work with the brightest, sharpest and most intelligent people on the planet in and outside of Canonical.<br><br>It surely changed a lot over these years (when I started we were building the distro with 18 people in the distro team and did that for quite a few years before it actually got split into server, foundations, kernel and desktop teams) but it never lost its special spirit of having these exceptional people with such a high focus on bringing opensource to everyone and making it accessible to everyone. <br>Indeed, with growth comes the requirement to make more money to pay the people, the responsibility to give your employees a certain amount of security and persistence grows, but Canonical and especially Mark have always managed to keep the balance to not lose that focus and do the right thing in the end.<br><br>Ten years ago I said &#8220;onward to the next ten!!&#8221;, I won&#8217;t really say &#8220;onward to the next 20!&#8221; today, not because I ever plan to resign but simply because I doubt I still want to work full time when I&#8217;m 75 <img src="https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/1f609.png" alt="😉" class="wp-smiley" style="height: 1em; max-height: 1em;" /><br><br>Thank you Mark for dragging me into this adventure and thank you for still having me! I still love the ride!!</p>
 
 
 
